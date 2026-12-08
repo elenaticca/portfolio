@@ -183,12 +183,16 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 .nav-links a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .exp-header:hover{outline:1px solid var(--border2);outline-offset:5px;border-radius:4px}
 @media(max-width:540px){.deliverable-grid{grid-template-columns:1fr}.action-row{gap:8px}.action-row>a{max-width:100%;white-space:normal;text-align:left;justify-content:space-between}}
-</style><script defer src="portfolio-analytics.js"></script></head>
+</style><script defer src="portfolio-analytics.js"></script><style>/* Keep previously shared section links working. */
+.legacy-anchor{display:block;height:0;overflow:hidden;scroll-margin-top:100px}
+section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
+@media(max-width:600px){.legacy-anchor,section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:135px}}
+</style><style>@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}</style></head>
 <body>
 <header>
 <nav>
 <a class="logo" href="#top" data-portfolio-click="click-home-top" data-portfolio-title="Click: Home / top">Elena Ticca</a>
-<div class="nav-links"><a href="#about" onclick="event.preventDefault();document.getElementById('about').scrollIntoView({behavior:'smooth'})" data-portfolio-click="click-home-about" data-portfolio-title="Click: Home / about">About</a><a href="#experience" onclick="event.preventDefault();document.getElementById('experience').scrollIntoView({behavior:'smooth'})" data-portfolio-click="click-home-experience" data-portfolio-title="Click: Home / experience">Experience</a><a href="#capabilities" onclick="event.preventDefault();document.getElementById('capabilities').scrollIntoView({behavior:'smooth'})" data-portfolio-click="click-home-capabilities" data-portfolio-title="Click: Home / capabilities">Case Studies &amp; Deliverables</a><a href="#projects" onclick="event.preventDefault();document.getElementById('projects').scrollIntoView({behavior:'smooth'})" data-portfolio-click="click-home-projects" data-portfolio-title="Click: Home / projects">My Approach</a></div>
+<div class="nav-links"><a href="#about" data-portfolio-click="click-home-about" data-portfolio-title="Click: Home / about">About</a><a href="#professional-experience" data-portfolio-click="click-home-experience" data-portfolio-title="Click: Home / experience">Experience</a><a href="#case-studies-and-deliverables" data-portfolio-click="click-home-capabilities" data-portfolio-title="Click: Home / capabilities">Case Studies &amp; Deliverables</a><a href="#my-approach" data-portfolio-click="click-home-projects" data-portfolio-title="Click: Home / projects">My Approach</a></div>
 </nav>
 </header>
 <main id="top">
@@ -250,7 +254,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 </div>
 </section>
 <!-- EXPERIENCE -->
-<section class="divider" id="experience" data-portfolio-view="view-home-experience" data-portfolio-title="home: Professional Experience">
+<section class="divider" id="professional-experience" data-portfolio-view="view-home-experience" data-portfolio-title="home: Professional Experience"><span id="experience" class="legacy-anchor" aria-hidden="true"></span>
 <div class="wrap">
 <h2 class="fade-up">Professional Experience</h2>
 <p class="section-sub fade-up">A career spanning product-led SaaS, configurable enterprise platforms and client-facing digital transformation.</p>
@@ -324,7 +328,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 </div>
 </section>
 <!-- CAPABILITIES -->
-<section class="divider" id="capabilities" data-portfolio-view="view-home-capabilities" data-portfolio-title="home: Projects &amp; Deliverables">
+<section class="divider" id="case-studies-and-deliverables" data-portfolio-view="view-home-capabilities" data-portfolio-title="home: Projects &amp; Deliverables"><span id="capabilities" class="legacy-anchor" aria-hidden="true"></span>
 <div class="wrap">
 <h2 class="fade-up">Case Studies &amp; Professional Deliverables</h2>
 <p class="section-sub fade-up">Worked examples showing product judgement, scope decisions, system behaviour and validation, supported by reusable requirements artefacts.</p>
@@ -336,13 +340,13 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 <p>I lead product discovery, requirements engineering, functional design and iterative prototyping in collaboration with a veterinary oncologist.</p>
 <p>AI-assisted clinical reasoning is a planned capability and has not been clinically validated.</p>
 <div class="chip-group"><span class="chip">Product Discovery</span><span class="chip">Requirements Engineering</span><span class="chip">Document Intelligence</span><span class="chip">Information Governance</span><span class="chip">AI Governance</span></div>
-<div class="action-row"><a class="action-primary" href="./case-study-vetdx.html" data-portfolio-click="click-vetdx" data-portfolio-title="Click: VetDx">Explore public case study <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./case-study-vetdx.html#prototype" data-portfolio-click="click-vetdx-prototype" data-portfolio-title="Click: VetDx / prototype"><svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Request prototype access</a></div>
+<div class="action-row"><a class="action-primary" href="./case-study-vetdx.html" data-portfolio-click="click-vetdx" data-portfolio-title="Click: VetDx">Explore public case study <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./case-study-vetdx.html#interactive-prototype-and-ux-design" data-portfolio-click="click-vetdx-prototype" data-portfolio-title="Click: VetDx / prototype"><svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Request prototype access</a></div>
 <p style="margin-top:22px">Project deliverables</p>
 <div class="deliverable-grid">
-<a class="deliverable-link" href="./case-study-vetdx.html#workflows" data-portfolio-click="click-vetdx-workflows" data-portfolio-title="Click: VetDx / workflows"><span><strong>Clinical Workflow Modelling</strong><small>Conceptual overview</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="deliverable-link" href="./case-study-vetdx.html#sources" data-portfolio-click="click-vetdx-sources" data-portfolio-title="Click: VetDx / sources"><span><strong>Knowledge &amp; Source Register</strong><small>Register structure and review principles</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="deliverable-link" href="./case-study-vetdx.html#traceability" data-portfolio-click="click-vetdx-traceability" data-portfolio-title="Click: VetDx / traceability"><span><strong>Requirements Engineering &amp; Traceability</strong><small>Generic illustrative examples</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="deliverable-link" href="./case-study-vetdx.html#roadmap" data-portfolio-click="click-vetdx-roadmap" data-portfolio-title="Click: VetDx / roadmap"><span><strong>Product Scope &amp; Development Status</strong><small>High-level overview</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#clinical-workflow-modelling" data-portfolio-click="click-vetdx-workflows" data-portfolio-title="Click: VetDx / workflows"><span><strong>Clinical Workflow Modelling</strong><small>Conceptual overview</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#knowledge-and-source-register" data-portfolio-click="click-vetdx-sources" data-portfolio-title="Click: VetDx / sources"><span><strong>Knowledge &amp; Source Register</strong><small>Register structure and review principles</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#requirements-engineering-and-traceability" data-portfolio-click="click-vetdx-traceability" data-portfolio-title="Click: VetDx / traceability"><span><strong>Requirements Engineering &amp; Traceability</strong><small>Generic illustrative examples</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#product-scope-and-development-status" data-portfolio-click="click-vetdx-roadmap" data-portfolio-title="Click: VetDx / roadmap"><span><strong>Product Scope &amp; Development Status</strong><small>High-level overview</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
 <article class="proj-card fade-up" style="margin-bottom:24px">
@@ -419,7 +423,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 </div>
 </div>
 </section>
-<section class="divider" id="projects" data-portfolio-view="view-home-projects" data-portfolio-title="home: My Approach">
+<section class="divider" id="my-approach" data-portfolio-view="view-home-projects" data-portfolio-title="home: My Approach"><span id="projects" class="legacy-anchor" aria-hidden="true"></span>
 <div class="wrap">
 <h2 class="fade-up">My Approach</h2>
 <p class="section-sub fade-up">My approach to combining requirements engineering, professional judgement and AI-assisted analysis.</p>
@@ -438,7 +442,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 <li><strong style="color:var(--text);font-weight:600">AI Tools &amp; Workflow Automation</strong> — Integrating AI assistance into the analysis and delivery lifecycle.</li>
 <li><strong style="color:var(--text);font-weight:600">Interactive Business Analysis Case</strong> — Explore the methodology through practical business scenarios.</li>
 </ul>
-<div class="action-row"><a class="action-primary" href="./ai-augmented-requirements-engineering.html" data-portfolio-click="click-methodology" data-portfolio-title="Click: Working methodology">Explore methodology <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./ai-augmented-requirements-engineering.html#sandbox" data-portfolio-click="click-methodology-sandbox" data-portfolio-title="Click: Working methodology / sandbox">Try the interactive case <span class="nav-arrow" aria-hidden="true">→</span></a></div>
+<div class="action-row"><a class="action-primary" href="./ai-enabled-business-analysis-and-requirements-engineering.html" data-portfolio-click="click-methodology" data-portfolio-title="Click: Working methodology">Explore methodology <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./ai-enabled-business-analysis-and-requirements-engineering.html#interactive-business-analysis-case" data-portfolio-click="click-methodology-sandbox" data-portfolio-title="Click: Working methodology / sandbox">Try the interactive case <span class="nav-arrow" aria-hidden="true">→</span></a></div>
 </article>
 </div>
 </div>
