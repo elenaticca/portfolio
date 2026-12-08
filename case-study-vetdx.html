@@ -199,7 +199,23 @@ section[id]{scroll-margin-top:90px}.vet-figure{background:var(--surface);border:
 .prototype-access #prototype-access-status[data-state=error]{color:#9f302b}
 .prototype-access #prototype-access-status[data-state=success]{color:#235f44;font-weight:500}
 .prototype-access .btn-row{margin-bottom:0}
-.prototype-access [hidden]{display:none!important}</style></head>
+.prototype-access [hidden]{display:none!important}</style><style>
+/* Clear navigation affordances */
+a.rel-card{position:relative;border-color:#a8b4cb;padding-right:46px}
+a.rel-card::after{content:"→";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:1.2rem;font-weight:600}
+a.rel-card:hover{border-color:var(--accent);background:#e9edf6}
+a.rel-card:focus-visible,a.back-link:focus-visible,.section-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a.back-link{border:1px solid #a8b4cb;background:var(--surface);border-radius:5px;padding:7px 12px;color:var(--accent);font-weight:600;min-height:38px}
+a.back-link:hover{border-color:var(--accent);background:#e9edf6}
+.btn-secondary{border-color:#a8b4cb;color:var(--accent);font-weight:500}
+.btn-secondary:hover{border-color:var(--accent);background:#e9edf6;color:var(--accent)}
+.section-nav a{border-color:#a8b4cb;color:var(--accent);font-weight:600;min-height:38px;display:inline-flex;align-items:center}
+.section-nav a:hover{border-color:var(--accent);background:#e9edf6}
+.section-nav a[href="#sandbox"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.section-nav a[href="#sandbox"]:hover{background:var(--accent-dim);color:#fff}
+.nav-icon{flex-shrink:0}
+@media print{a.rel-card::after{display:none}a.back-link{border:0}}
+</style></head>
 <body>
 <nav class="top-nav">
   <a class="back-link" href="index.html#capabilities">← Back to portfolio</a>
@@ -291,7 +307,7 @@ section[id]{scroll-margin-top:90px}.vet-figure{background:var(--surface);border:
     <p>I use Google Stitch to explore interface concepts, test functional assumptions and translate requirements into reviewable designs. The prototype uses synthetic data and simulated interactions; it is not intended for clinical use.</p>
     <p>A guided demonstration may be arranged following an individual access request.</p>
     <div class="prototype-access">
-      <button type="button" class="btn btn-primary" id="prototype-access-open" aria-expanded="false" aria-controls="prototype-access-form">Request prototype access →</button>
+      <button type="button" class="btn btn-primary" id="prototype-access-open" aria-expanded="false" aria-controls="prototype-access-form"><svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Request prototype access</button>
       <form id="prototype-access-form" action="https://formspree.io/f/xyejznqd" method="POST" hidden>
         <p>The interactive prototype has been withdrawn from the public portfolio. Enter your email address to request an individual demonstration.</p>
         <label for="prototype-access-email">Your email address</label>
