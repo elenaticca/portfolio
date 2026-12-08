@@ -200,7 +200,23 @@ footer{
 <style>
 .case-objective{margin:16px 0 20px;padding:12px 15px;border-left:3px solid #7991b6;background:#f1f5fa}.case-objective p,#request{margin:5px 0 0}.case-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:18px 0}.case-steps li::before{content:none;counter-increment:none}.case-steps li{margin:0;padding:10px;border:1px solid #d4dae3;border-radius:5px;background:#f7f8fa;color:#536073;line-height:1.4}.case-steps strong,.case-steps small{display:block}.case-steps strong{font-size:.79rem}.case-steps small{font-size:.73rem;margin-top:5px}.case-steps li.case-current{border:2px solid #5676a3;padding:9px;background:#edf3fa;color:#253e5d}.case-steps li.case-done{background:#eef6f0;border-color:#83a48e;color:#32553c}.case-steps li.case-done strong:after{content:" · Done";font-size:.68rem;font-weight:400}.case-steps li.case-revisit{border-color:#b19759;background:#faf4e7;color:#6b5429}.stage summary{cursor:pointer;font-weight:600}#decision-stage,#draft-panel,#change-stage{scroll-margin-top:90px}
 @media(max-width:700px){.case-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><style>.revision-panel h4{margin:0 0 10px}.revision-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.revision-grid>div{border:1px solid var(--border2);border-radius:5px;padding:12px;background:white}.revision-grid>div+div{border-color:#83a48e;background:#f2f8f4}.revision-grid h5{font-size:.75rem;margin:10px 0 5px;color:var(--muted)}.revision-grid p{font-size:.82rem;margin:0 0 8px}.revision-panel textarea{margin-bottom:12px}@media(max-width:650px){.revision-grid{grid-template-columns:1fr}}</style></head>
+</style><style>.revision-panel h4{margin:0 0 10px}.revision-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.revision-grid>div{border:1px solid var(--border2);border-radius:5px;padding:12px;background:white}.revision-grid>div+div{border-color:#83a48e;background:#f2f8f4}.revision-grid h5{font-size:.75rem;margin:10px 0 5px;color:var(--muted)}.revision-grid p{font-size:.82rem;margin:0 0 8px}.revision-panel textarea{margin-bottom:12px}@media(max-width:650px){.revision-grid{grid-template-columns:1fr}}</style><style>
+/* Clear navigation affordances */
+a.rel-card{position:relative;border-color:#a8b4cb;padding-right:46px}
+a.rel-card::after{content:"→";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:1.2rem;font-weight:600}
+a.rel-card:hover{border-color:var(--accent);background:#e9edf6}
+a.rel-card:focus-visible,a.back-link:focus-visible,.section-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a.back-link{border:1px solid #a8b4cb;background:var(--surface);border-radius:5px;padding:7px 12px;color:var(--accent);font-weight:600;min-height:38px}
+a.back-link:hover{border-color:var(--accent);background:#e9edf6}
+.btn-secondary{border-color:#a8b4cb;color:var(--accent);font-weight:500}
+.btn-secondary:hover{border-color:var(--accent);background:#e9edf6;color:var(--accent)}
+.section-nav a{border-color:#a8b4cb;color:var(--accent);font-weight:600;min-height:38px;display:inline-flex;align-items:center}
+.section-nav a:hover{border-color:var(--accent);background:#e9edf6}
+.section-nav a[href="#sandbox"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.section-nav a[href="#sandbox"]:hover{background:var(--accent-dim);color:#fff}
+.nav-icon{flex-shrink:0}
+@media print{a.rel-card::after{display:none}a.back-link{border:0}}
+</style></head>
 <body>
 <nav class="top-nav"><a class="back-link" href="index.html#projects">← Back to Working Methodology</a><div class="breadcrumb"><a href="index.html">Portfolio</a><span>/</span><span aria-current="page">AI-Augmented Business Analysis</span></div></nav>
 <main class="wrap">
