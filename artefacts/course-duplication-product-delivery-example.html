@@ -199,15 +199,15 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 .section-nav a[href="#sandbox"]:hover{background:var(--accent-dim);color:#fff}
 .nav-icon{flex-shrink:0}
 @media print{a.rel-card::after{display:none}a.back-link{border:0}}
-</style></head>
+</style><script defer src="../portfolio-analytics.js"></script></head>
 <body>
 
 <nav class="top-nav">
-  <a class="back-link" href="../index.html">← Back to portfolio</a>
+  <a class="back-link" href="../index.html" data-portfolio-click="click-home" data-portfolio-title="Click: Home">← Back to portfolio</a>
   <div class="breadcrumb">
-    <a href="../index.html">Portfolio</a>
+    <a href="../index.html" data-portfolio-click="click-home" data-portfolio-title="Click: Home">Portfolio</a>
     <span>/</span>
-    <a href="../case-study-course-session-duplication.html">Case-01</a>
+    <a href="../case-study-course-session-duplication.html" data-portfolio-click="click-duplication" data-portfolio-title="Click: Course and Session Duplication">Case-01</a>
     <span>/</span>
     <span aria-current="page">Product Delivery Specification</span>
   </div>
@@ -223,7 +223,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <strong>An anonymised example based on professional product work.</strong> Company names, internal identifiers, endpoints, service names, telemetry, and implementation details have been removed or generalised. Requirement codes have been renumbered neutrally.
   </div>
 
-  <section>
+  <section data-portfolio-view="view-product-example-overview" data-portfolio-title="product-example: Overview">
     <h2><span class="sec-num">01</span>Overview</h2>
     <h3>Goal</h3>
     <p>Allow platform administrators to duplicate a scheduled training course, optionally including its associated sessions — all of them or a selected subset — removing the need to reconfigure recurring programmes by hand.</p>
@@ -239,7 +239,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-example-scope" data-portfolio-title="product-example: Scope">
     <h2><span class="sec-num">02</span>Scope</h2>
     <div class="split">
       <div class="box">
@@ -266,7 +266,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </div>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-example-personas-and-actors" data-portfolio-title="product-example: Personas and actors">
     <h2><span class="sec-num">03</span>Personas and actors</h2>
     <table>
       <thead><tr><th>Actor</th><th>Description</th><th>Impact</th></tr></thead>
@@ -278,7 +278,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-example-assumptions-and-constraints" data-portfolio-title="product-example: Assumptions and constraints">
     <h2><span class="sec-num">04</span>Assumptions and constraints</h2>
     <h3>Assumptions</h3>
     <ul>
@@ -298,7 +298,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-example-user-flow" data-portfolio-title="product-example: User flow">
     <h2><span class="sec-num">05</span>User flow</h2>
     <p>The duplication flow is a three-step modal stepper.</p>
     <div class="flow">
@@ -320,7 +320,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </div>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-example-functional-requirements" data-portfolio-title="product-example: Functional requirements">
     <h2><span class="sec-num">06</span>Functional requirements</h2>
 
     <div class="req">
@@ -370,7 +370,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
   </section>
 
   <section><h3>FR-06 · Handle partial duplication</h3><p>If individual sessions fail, preserve the created course and successful sessions, and identify failed sessions in a warning. This is partial-success handling, not a guarantee of automatic retry or transactional recovery.</p><h3>Quality constraints</h3><p>Server-side permission checks and source-data integrity are mandatory. Successful records must be preserved after partial session failure. Performance remains unbaselined: a measurable threshold, course size, session count and load conditions require agreement before approval.</p><p>Requirement identifiers FR-01–FR-06 correspond to those in the case narrative and formal adaptation.</p></section>
-  <section>
+  <section data-portfolio-view="view-product-example-business-rules" data-portfolio-title="product-example: Business rules">
     <h2><span class="sec-num">07</span>Business rules</h2>
     <table>
       <thead><tr><th>ID</th><th>Rule</th></tr></thead>
@@ -384,7 +384,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-example-ux-states" data-portfolio-title="product-example: UX states">
     <h2><span class="sec-num">08</span>UX states</h2>
     <table>
       <thead><tr><th>State</th><th>Behaviour</th></tr></thead>
@@ -398,7 +398,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-example-error-handling" data-portfolio-title="product-example: Error handling">
     <h2><span class="sec-num">09</span>Error handling</h2>
     <table>
       <thead><tr><th>Scenario</th><th>Expected behaviour</th></tr></thead>
@@ -414,7 +414,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-example-qa-considerations" data-portfolio-title="product-example: QA considerations">
     <h2><span class="sec-num">10</span>QA considerations</h2>
     <ul>
       <li>Permissions: with permission, without permission, and permission revoked mid-flow</li>
@@ -428,7 +428,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </ul>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-example-open-questions" data-portfolio-title="product-example: Open questions">
     <h2><span class="sec-num">11</span>Open questions</h2>
     <table>
       <thead><tr><th>Question</th><th>Status</th></tr></thead>
@@ -440,7 +440,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-example-dependencies" data-portfolio-title="product-example: Dependencies">
     <h2><span class="sec-num">12</span>Dependencies</h2>
     <p>The capability depends on the platform's session management, authorisation, and course management components. Specific service names and interfaces have been omitted from this published version.</p>
   </section>
@@ -448,22 +448,22 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
   <div class="related">
     <h3>Related artefacts</h3>
     <div class="rel-grid">
-      <a class="rel-card" href="../case-study-course-session-duplication.html">
+      <a class="rel-card" href="../case-study-course-session-duplication.html" data-portfolio-click="click-duplication" data-portfolio-title="Click: Course and Session Duplication">
         <div class="rel-eyebrow">Case study</div>
         <h4>Course and Session Duplication</h4>
         <p>The full case narrative</p>
       </a>
-      <a class="rel-card" href="course-duplication-formal-requirements-adaptation.html">
+      <a class="rel-card" href="course-duplication-formal-requirements-adaptation.html" data-portfolio-click="click-formal-example" data-portfolio-title="Click: Formal requirements example">
         <div class="rel-eyebrow">Portfolio adaptation</div>
         <h4>Formal Requirements Specification</h4>
         <p>The same scenario, formally structured</p>
       </a>
-      <a class="rel-card" href="product-delivery-specification-template.html">
+      <a class="rel-card" href="product-delivery-specification-template.html" data-portfolio-click="click-product-template" data-portfolio-title="Click: Product delivery template">
         <div class="rel-eyebrow">Blank reusable template</div>
         <h4>Product Delivery Specification</h4>
         <p>Empty structure — different from this example</p>
       </a>
-      <a class="rel-card" href="formal-requirements-specification-template.html">
+      <a class="rel-card" href="formal-requirements-specification-template.html" data-portfolio-click="click-formal-template" data-portfolio-title="Click: Formal requirements template">
         <div class="rel-eyebrow">Blank reusable template</div>
         <h4>Formal Requirements Specification</h4>
         <p>Empty structure — different from this example</p>
