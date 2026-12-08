@@ -203,13 +203,13 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 .section-nav a[href="#sandbox"]:hover{background:var(--accent-dim);color:#fff}
 .nav-icon{flex-shrink:0}
 @media print{a.rel-card::after{display:none}a.back-link{border:0}}
-</style></head>
+</style><script defer src="portfolio-analytics.js"></script></head>
 <body>
 
 <nav class="top-nav">
-  <a class="back-link" href="index.html">← Back to portfolio</a>
+  <a class="back-link" href="index.html" data-portfolio-click="click-home" data-portfolio-title="Click: Home">← Back to portfolio</a>
   <div class="breadcrumb">
-    <a href="index.html">Portfolio</a>
+    <a href="index.html" data-portfolio-click="click-home" data-portfolio-title="Click: Home">Portfolio</a>
     <span>/</span>
     <span aria-current="page">Case Study</span>
   </div>
@@ -225,13 +225,13 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     This case study is based on anonymised professional product work. Company-specific information, internal identifiers, and implementation details have been removed or generalised.
   </div>
 
-  <section>
+  <section data-portfolio-view="view-duplication-case-overview" data-portfolio-title="duplication: Case overview">
     <h2><span class="sec-num">01</span>Case overview</h2>
     <p>A B2B SaaS LMS supported scheduled training courses made up of individual sessions, each with its own date, location, and assigned trainer. Organisations running recurring programmes had to rebuild every new edition manually, course settings and sessions alike.</p>
     <p>The work covered the analysis and specification of a duplication capability: defining what could be copied, what had to be excluded, who was allowed to perform the action, how the system should behave at each step, and what should happen when something went wrong partway through.</p>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-duplication-business-problem" data-portfolio-title="duplication: Business problem">
     <h2><span class="sec-num">02</span>Business problem</h2>
     <p>Administrators creating a new course similar to an existing one had to recreate all settings and every session from scratch. No duplication capability existed for this course type, although comparable mechanisms already existed elsewhere on the platform.</p>
     <p>The consequences were operational rather than technical: configuration time that scaled linearly with the number of sessions, inconsistency between editions of the same programme, and a rising chance of manual error as programme volume grew.</p>
@@ -245,7 +245,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     
   </section>
 
-  <section>
+  <section data-portfolio-view="view-duplication-my-role-and-contribution" data-portfolio-title="duplication: My role and contribution">
     <h2><span class="sec-num">03</span>My role and contribution</h2>
     <p>I led the requirements engineering and functional analysis for this capability, working between product management, design, engineering, and QA.</p>
     <ul>
@@ -259,7 +259,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </ul>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-duplication-analysis-approach" data-portfolio-title="duplication: Analysis approach">
     <h2><span class="sec-num">04</span>Analysis approach</h2>
     <p>The central difficulty was not building a copy function. It was deciding precisely what a copy should mean in a system where course data and learner data are entangled.</p>
     <p>Duplicating a course naively would carry across learner registrations and historical records, producing a new course populated with people who never enrolled in it. The analysis therefore started from the exclusions and worked outwards.</p>
@@ -278,7 +278,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p>Three duplication modes provide control over how much structure is reused. On partial failure, preserving the course and successful sessions avoids discarding completed work; the corresponding obligation is to identify the missing sessions explicitly.</p>
     <p>Archived-session eligibility, naming behaviour and the course state after partial failure remain open product decisions.</p>
   </section>
-  <section>
+  <section data-portfolio-view="view-duplication-scope-and-explicit-exclusions" data-portfolio-title="duplication: Scope and explicit exclusions">
     <h2><span class="sec-num">05</span>Scope and explicit exclusions</h2>
     <p>I separated reusable course configuration from learner-specific information to preserve the integrity of the new course.</p>
     <div class="split">
@@ -307,13 +307,13 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <div class="diagram-wrap" tabindex="0" aria-label="Data duplication boundaries; scroll horizontally on smaller screens"><svg class="course-diagram data-diagram" viewBox="0 0 780 330" role="img" aria-labelledby="data-title data-desc" xmlns="http://www.w3.org/2000/svg"><title id="data-title">Data duplication boundaries</title><desc id="data-desc">The source course remains unchanged. Configuration and requested sessions are copied to a new independent course. Learner enrolments, attendance and historical completion data are excluded.</desc><defs><marker id="data-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#69768a"/></marker></defs><rect x="15" y="10" width="750" height="161" rx="8" class="diagram-node system"/><text x="33" y="34" text-anchor="start" class="diagram-role">SOURCE COURSE</text><text x="747" y="34" text-anchor="end" class="diagram-label">Remains unchanged · BR-02</text><rect x="33" y="49" width="345" height="106" rx="5" class="diagram-node success"/><text x="49" y="72" text-anchor="start" class="diagram-heading">Reusable configuration</text><text x="49" y="96" text-anchor="start" class="diagram-text">Course settings</text><text x="49" y="117" text-anchor="start" class="diagram-text">Session configuration</text><text x="49" y="139" text-anchor="start" class="diagram-label">Eligible according to duplication mode</text><rect x="402" y="49" width="345" height="106" rx="5" class="diagram-node stop"/><text x="418" y="72" text-anchor="start" class="diagram-heading">Learner history</text><text x="418" y="96" text-anchor="start" class="diagram-text">Enrolments and attendance</text><text x="418" y="117" text-anchor="start" class="diagram-text">Historical completion data</text><text x="418" y="139" text-anchor="start" class="diagram-label">Excluded · BR-01</text><path d="M205 155 V222" class="diagram-edge" marker-end="url(#data-arrow)"/><text x="221" y="197" text-anchor="start" class="diagram-label">Copy</text><path d="M575 155 V188" class="diagram-edge" stroke-dasharray="5 4"/><path d="M568 190 L582 204 M582 190 L568 204" stroke="#a64b4b" stroke-width="2"/><text x="591" y="200" text-anchor="start" class="diagram-label">Do not copy</text><rect x="15" y="222" width="750" height="96" rx="7" class="diagram-node system"/><text x="33" y="245" text-anchor="start" class="diagram-role">NEW INDEPENDENT COURSE</text><text x="33" y="271" text-anchor="start" class="diagram-heading">Course configuration and requested sessions</text><text x="33" y="296" text-anchor="start" class="diagram-text">No learner history carried over</text></svg></div>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-duplication-duplication-activity-diagram" data-portfolio-title="duplication: Duplication activity diagram">
     <h2 id="activity-diagram"><span class="sec-num">06</span>Duplication activity diagram</h2>
     <p>Anonymised activity model based on the functional requirements, showing administrator and system responsibilities from initiation to execution.</p>
     <div class="diagram-wrap" tabindex="0" aria-label="Course duplication activity diagram; scroll horizontally on smaller screens"><svg class="course-diagram activity-diagram" viewBox="0 0 780 1190" role="img" aria-labelledby="activity-title activity-desc" xmlns="http://www.w3.org/2000/svg"><title id="activity-title">Course duplication activity diagram</title><desc id="activity-desc">An administrator initiates duplication. The system checks authorisation and course eligibility. The administrator chooses course only, all sessions or selected sessions, and selects sessions only for subset mode. Validation errors return to selection. The administrator reviews, goes back, cancels, or confirms. The system checks permission and source again and executes. Outcomes are complete success, partial success, failure before creation or unknown outcome following a timeout.</desc><defs><marker id="dup-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#69768a"/></marker></defs><path d="M390 29 V48" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M390 100 V116" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M500 155 H550" class="diagram-edge" marker-end="url(#dup-arrow)" /><text x="523" y="146" text-anchor="middle" class="diagram-label">No</text><path d="M390 194 V220" class="diagram-edge" marker-end="url(#dup-arrow)" /><text x="405" y="209" text-anchor="start" class="diagram-label">Yes</text><path d="M390 272 V292" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M390 360 V373 H125 V393" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M390 360 V393" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M390 373 H655 V393" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M655 441 V456" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M125 441 V523 H390" class="diagram-edge"  /><path d="M655 504 V523 H390" class="diagram-edge"  /><path d="M390 441 V542" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M390 523 V542" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M505 580 H550" class="diagram-edge" marker-end="url(#dup-arrow)" /><text x="527" y="571" text-anchor="middle" class="diagram-label">No</text><path d="M730 580 H756 V246 H515" class="diagram-edge" marker-end="url(#dup-arrow)" stroke-dasharray="5 4"/><path d="M390 618 V642" class="diagram-edge" marker-end="url(#dup-arrow)" /><text x="405" y="634" text-anchor="start" class="diagram-label">Yes</text><path d="M390 694 V715" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M278 755 H213" class="diagram-edge" marker-end="url(#dup-arrow)" /><text x="243" y="746" text-anchor="middle" class="diagram-label">Back</text><path d="M35 755 H14 V246 H265" class="diagram-edge" marker-end="url(#dup-arrow)" stroke-dasharray="5 4"/><path d="M502 755 H550" class="diagram-edge" marker-end="url(#dup-arrow)" /><text x="526" y="746" text-anchor="middle" class="diagram-label">Cancel</text><path d="M390 795 V818" class="diagram-edge" marker-end="url(#dup-arrow)" /><text x="405" y="810" text-anchor="start" class="diagram-label">Confirm</text><path d="M515 860 H550" class="diagram-edge" marker-end="url(#dup-arrow)" /><text x="532" y="851" text-anchor="middle" class="diagram-label">No</text><path d="M390 902 V924" class="diagram-edge" marker-end="url(#dup-arrow)" /><text x="405" y="917" text-anchor="start" class="diagram-label">Yes</text><path d="M390 974 V990" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M390 1054 V1069 H101 V1087" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M390 1069 H294 V1087" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M390 1069 H486 V1087" class="diagram-edge" marker-end="url(#dup-arrow)" /><path d="M390 1069 H679 V1087" class="diagram-edge" marker-end="url(#dup-arrow)" /><circle cx="390" cy="20" r="9" fill="#2d4270"/><rect x="265" y="48" width="250" height="52" rx="6" class="diagram-node system"/><text x="390" y="65" text-anchor="middle" class="diagram-role">ADMINISTRATOR</text><text x="390" y="83" text-anchor="middle" class="diagram-text">Select Duplicate</text><path d="M390 116 L500 155 L390 194 L280 155 Z" class="diagram-node decision"/><text x="390" y="142" text-anchor="middle" class="diagram-role">SYSTEM</text><text x="390" y="159" text-anchor="middle" class="diagram-text">Authorised?</text><text x="390" y="175" text-anchor="middle" class="diagram-text">Course eligible?</text><rect x="550" y="129" width="180" height="52" rx="6" class="diagram-node stop"/><text x="640" y="146" text-anchor="middle" class="diagram-role">SYSTEM</text><text x="640" y="164" text-anchor="middle" class="diagram-text">Block operation</text><rect x="265" y="220" width="250" height="52" rx="6" class="diagram-node admin"/><text x="390" y="237" text-anchor="middle" class="diagram-role">ADMINISTRATOR</text><text x="390" y="255" text-anchor="middle" class="diagram-text">Choose duplication mode</text><path d="M390 292 L490 326 L390 360 L290 326 Z" class="diagram-node decision"/><text x="390" y="313" text-anchor="middle" class="diagram-role">ADMINISTRATOR</text><text x="390" y="330" text-anchor="middle" class="diagram-text">Duplication mode?</text><rect x="35" y="393" width="180" height="48" rx="6" class="diagram-node admin"/><text x="125" y="422" text-anchor="middle" class="diagram-text">Course only</text><rect x="300" y="393" width="180" height="48" rx="6" class="diagram-node admin"/><text x="390" y="422" text-anchor="middle" class="diagram-text">All sessions</text><rect x="565" y="393" width="180" height="48" rx="6" class="diagram-node admin"/><text x="655" y="422" text-anchor="middle" class="diagram-text">Selected sessions</text><rect x="565" y="456" width="180" height="48" rx="6" class="diagram-node admin"/><text x="655" y="473" text-anchor="middle" class="diagram-role">ADMINISTRATOR</text><text x="655" y="491" text-anchor="middle" class="diagram-text">Select sessions</text><path d="M390 542 L505 580 L390 618 L275 580 Z" class="diagram-node decision"/><text x="390" y="567" text-anchor="middle" class="diagram-role">SYSTEM</text><text x="390" y="584" text-anchor="middle" class="diagram-text">Selection valid?</text><rect x="550" y="555" width="180" height="50" rx="6" class="diagram-node warning"/><text x="640" y="572" text-anchor="middle" class="diagram-role">SYSTEM</text><text x="640" y="590" text-anchor="middle" class="diagram-text">Show validation errors</text><rect x="265" y="642" width="250" height="52" rx="6" class="diagram-node system"/><text x="390" y="659" text-anchor="middle" class="diagram-role">SYSTEM</text><text x="390" y="677" text-anchor="middle" class="diagram-text">Present review summary</text><path d="M390 715 L502 755 L390 795 L278 755 Z" class="diagram-node decision"/><text x="390" y="742" text-anchor="middle" class="diagram-role">ADMINISTRATOR</text><text x="390" y="759" text-anchor="middle" class="diagram-text">Review decision?</text><rect x="35" y="730" width="178" height="50" rx="6" class="diagram-node admin"/><text x="124" y="760" text-anchor="middle" class="diagram-text">Revise selection</text><rect x="550" y="730" width="180" height="50" rx="6" class="diagram-node stop"/><text x="640" y="760" text-anchor="middle" class="diagram-text">Cancel — no creation</text><path d="M390 818 L515 860 L390 902 L265 860 Z" class="diagram-node decision"/><text x="390" y="847" text-anchor="middle" class="diagram-role">SYSTEM</text><text x="390" y="864" text-anchor="middle" class="diagram-text">Permission and</text><text x="390" y="880" text-anchor="middle" class="diagram-text">source still valid?</text><rect x="550" y="835" width="180" height="50" rx="6" class="diagram-node stop"/><text x="640" y="852" text-anchor="middle" class="diagram-role">SYSTEM</text><text x="640" y="870" text-anchor="middle" class="diagram-text">Block — no creation</text><rect x="265" y="924" width="250" height="50" rx="6" class="diagram-node system"/><text x="390" y="941" text-anchor="middle" class="diagram-role">SYSTEM</text><text x="390" y="959" text-anchor="middle" class="diagram-text">Execute duplication</text><path d="M390 990 L490 1022 L390 1054 L290 1022 Z" class="diagram-node decision"/><text x="390" y="1009" text-anchor="middle" class="diagram-role">SYSTEM</text><text x="390" y="1026" text-anchor="middle" class="diagram-text">Execution outcome?</text><rect x="9" y="1087" width="184" height="89" rx="6" class="diagram-node success"/><text x="101" y="1104" text-anchor="middle" class="diagram-role">COMPLETE SUCCESS</text><text x="101" y="1122" text-anchor="middle" class="diagram-text">New course and</text><text x="101" y="1140" text-anchor="middle" class="diagram-text">requested sessions</text><rect x="202" y="1087" width="184" height="89" rx="6" class="diagram-node warning"/><text x="294" y="1104" text-anchor="middle" class="diagram-role">PARTIAL SUCCESS</text><text x="294" y="1122" text-anchor="middle" class="diagram-text">Keep successful records;</text><text x="294" y="1140" text-anchor="middle" class="diagram-text">report failed sessions</text><rect x="394" y="1087" width="184" height="89" rx="6" class="diagram-node stop"/><text x="486" y="1104" text-anchor="middle" class="diagram-role">FAILURE BEFORE CREATION</text><text x="486" y="1122" text-anchor="middle" class="diagram-text">No new course</text><rect x="587" y="1087" width="184" height="89" rx="6" class="diagram-node warning"/><text x="679" y="1104" text-anchor="middle" class="diagram-role">OUTCOME UNKNOWN</text><text x="679" y="1122" text-anchor="middle" class="diagram-text">Timeout / connection loss;</text><text x="679" y="1140" text-anchor="middle" class="diagram-text">recovery to be agreed</text></svg></div>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-duplication-selected-business-rules" data-portfolio-title="duplication: Selected business rules">
     <h2><span class="sec-num">07</span>Selected business rules</h2>
     <table>
       <thead>
@@ -329,7 +329,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-duplication-selected-functional-requirements" data-portfolio-title="duplication: Selected functional requirements">
     <h2><span class="sec-num">08</span>Selected functional requirements</h2>
     <table>
       <thead>
@@ -347,7 +347,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p>Non-functional requirements covered responsiveness under normal load, persistence of successful records after partial failures, server-side permission enforcement, and verified immutability of the source course.</p>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-duplication-acceptance-criteria" data-portfolio-title="duplication: Acceptance criteria">
     <h2><span class="sec-num">09</span>Acceptance criteria</h2>
     <p>Each requirement was paired with criteria written so QA could verify them without needing to reinterpret intent.</p>
     <table>
@@ -364,7 +364,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-duplication-edge-cases-and-partial-failure-considerations" data-portfolio-title="duplication: Edge cases and partial-failure considerations">
     <h2><span class="sec-num">10</span>Edge cases and partial-failure considerations</h2>
     <p>Most of the analytical effort went here. The straightforward path was quick to specify; the exceptions determined whether the feature would be trustworthy.</p>
     <ul>
@@ -379,7 +379,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p>Three questions were surfaced for product decision before development rather than resolved by assumption: whether archived sessions should be selectable, whether the new course name should be editable or auto-assigned, and what state a course should be in following a partial failure.</p>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-duplication-two-documentation-approaches" data-portfolio-title="duplication: Two documentation approaches">
     <h2><span class="sec-num">11</span>Two documentation approaches</h2>
     <p>The same scenario is documented twice, to show how requirements structure changes with delivery context rather than with content.</p>
     <p>The <strong>product delivery specification</strong> is the applied artefact: requirement descriptions paired with interface behaviour, validation rules, and edge cases, written for a cross-functional team working in iterative cycles.</p>
@@ -387,23 +387,23 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     
   </section>
 
-  <section>
+  <section data-portfolio-view="view-duplication-the-two-completed-examples" data-portfolio-title="duplication: The two completed examples">
     <h2><span class="sec-num">12</span>The two completed examples</h2>
     <div class="btn-row">
-      <a class="btn btn-primary" href="artefacts/course-duplication-product-delivery-example.html">View product delivery specification →</a>
-      <a class="btn btn-secondary" href="artefacts/course-duplication-formal-requirements-adaptation.html">View formal requirements adaptation →</a>
+      <a class="btn btn-primary" href="artefacts/course-duplication-product-delivery-example.html" data-portfolio-click="click-product-example" data-portfolio-title="Click: Product delivery example">View product delivery specification →</a>
+      <a class="btn btn-secondary" href="artefacts/course-duplication-formal-requirements-adaptation.html" data-portfolio-click="click-formal-example" data-portfolio-title="Click: Formal requirements example">View formal requirements adaptation →</a>
     </div>
   </section>
 
   <div class="related">
     <h3>Related artefacts</h3>
     <div class="rel-grid">
-      <a class="rel-card" href="artefacts/product-delivery-specification-template.html">
+      <a class="rel-card" href="artefacts/product-delivery-specification-template.html" data-portfolio-click="click-product-template" data-portfolio-title="Click: Product delivery template">
         <div class="rel-eyebrow">Blank reusable template</div>
         <h4>Product Delivery Specification</h4>
         <p>Empty structure, independent of this case</p>
       </a>
-      <a class="rel-card" href="artefacts/formal-requirements-specification-template.html">
+      <a class="rel-card" href="artefacts/formal-requirements-specification-template.html" data-portfolio-click="click-formal-template" data-portfolio-title="Click: Formal requirements template">
         <div class="rel-eyebrow">Blank reusable template</div>
         <h4>Formal Requirements Specification</h4>
         <p>Empty structure, independent of this case</p>
