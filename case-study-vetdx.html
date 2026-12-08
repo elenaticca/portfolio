@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VetDx — Product Development Case Study | Elena Ticca</title>
+<meta name="description" content="An independent veterinary product initiative: requirements engineering, document intelligence, information governance and phased delivery."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=DM+Serif+Display@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f7f5f2;
+  --surface:#ffffff;
+  --surface2:#f0ece6;
+  --text:#1c2333;
+  --muted:#4a5568;
+  --subtle:#616a7d;
+  --accent:#2d4270;
+  --accent-dim:#4a628f;
+  --border:rgba(28,35,51,0.10);
+  --border2:rgba(28,35,51,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
+  line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+
+/* Header + breadcrumb */
+.top-nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,245,242,0.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.back-link{
+  font-size:0.84rem;color:var(--accent-dim);display:inline-flex;align-items:center;gap:7px;
+  transition:color 180ms;
+}
+.back-link:hover{color:var(--accent)}
+.back-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.breadcrumb{font-size:0.78rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.breadcrumb a{color:var(--accent-dim);transition:color 180ms}
+.breadcrumb a:hover{color:var(--accent)}
+.breadcrumb a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.breadcrumb span[aria-current]{color:var(--muted)}
+
+.wrap{max-width:900px;margin:0 auto;padding:56px 48px 80px}
+
+/* Page head */
+.doc-ref{
+  display:inline-block;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent-dim);border:1px solid var(--border2);border-radius:3px;
+  padding:4px 10px;margin-bottom:16px;
+}
+h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(1.9rem,3.4vw,2.7rem);
+  line-height:1.08;font-weight:400;
+  letter-spacing:-0.01em;margin-bottom:12px;color:var(--text);
+}
+.doc-class{font-size:0.93rem;color:var(--muted);line-height:1.85;margin-bottom:8px}
+.section-line{width:56px;height:1px;background:linear-gradient(90deg,var(--accent-dim),transparent);margin:20px 0 32px}
+
+/* Transparency notice - high contrast, clearly visible */
+.notice{
+  background:#eef2fa;border:1px solid var(--border2);
+  border-left:3px solid var(--accent);border-radius:5px;
+  padding:18px 22px;margin:26px 0 40px;
+  font-size:0.87rem;color:var(--text);line-height:1.75;
+}
+.notice strong{color:var(--text);font-weight:600}
+
+/* Sections */
+section{margin-bottom:44px}
+h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(1.35rem,2.2vw,1.75rem);
+  font-weight:400;letter-spacing:-0.01em;
+  color:var(--text);margin-bottom:6px;line-height:1.15;
+  padding-bottom:12px;border-bottom:1px solid var(--border);
+}
+.sec-num{font-family:'DM Sans',sans-serif;font-size:0.72rem;color:var(--accent-dim);letter-spacing:0.1em;margin-right:10px}
+h3{font-size:0.97rem;font-weight:600;color:var(--text);margin:26px 0 10px;font-family:'DM Sans',sans-serif}
+p{color:var(--muted);margin-bottom:14px;font-size:0.9rem}
+ul,ol{margin:0 0 16px 0;padding-left:0;list-style:none}
+li{color:var(--muted);font-size:0.88rem;padding:4px 0 4px 16px;position:relative;line-height:1.7}
+li::before{content:'·';position:absolute;left:0;color:var(--accent-dim);font-size:1.1rem;line-height:1.5}
+ol{counter-reset:n}
+ol li{padding-left:26px}
+ol li::before{content:counter(n);counter-increment:n;font-size:0.76rem;color:var(--accent-dim);font-feature-settings:'tnum';top:5px}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:0.85rem}
+th{
+  text-align:left;font-weight:500;font-size:0.7rem;letter-spacing:0.07em;text-transform:uppercase;
+  color:var(--accent-dim);padding:11px 14px;border-bottom:1px solid var(--border2);
+  background:var(--surface2);
+}
+td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.id-cell{color:var(--accent-dim);font-size:0.8rem;white-space:nowrap;font-feature-settings:'tnum'}
+
+/* Requirement blocks */
+.req{background:var(--surface);border:1px solid var(--border);border-radius:6px;margin-bottom:16px;overflow:hidden}
+.req-head{
+  background:var(--surface2);padding:13px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.req-id{font-size:0.72rem;color:var(--accent-dim);letter-spacing:0.06em;font-feature-settings:'tnum'}
+.req-title{font-size:0.94rem;color:var(--text);font-weight:600}
+.req-body{padding:6px 20px 16px}
+.req-row{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--border)}
+.req-row:last-child{border-bottom:none}
+.req-label{font-size:0.7rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--accent-dim);padding-top:2px}
+.req-val{font-size:0.87rem;color:var(--muted);line-height:1.7}
+
+/* Callouts */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:20px}
+.box h4{font-size:0.88rem;color:var(--text);margin-bottom:10px;font-weight:600}
+.box.excl{border-color:var(--border2)}
+
+/* Flow steps */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.flow-step{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:18px}
+.flow-num{font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:8px}
+.flow-step h4{font-size:0.9rem;color:var(--text);margin-bottom:6px;font-weight:600}
+.flow-step p{font-size:0.8rem;margin:0}
+
+/* Placeholder styling for blank templates */
+.ph{color:var(--accent-dim);font-style:italic}
+.guide{color:var(--muted);opacity:0.85;font-size:0.83rem;font-style:italic}
+.tmpl-badge{
+  display:inline-block;background:var(--surface2);border:1px solid var(--border2);
+  border-radius:3px;padding:4px 11px;font-size:0.72rem;color:var(--muted);
+  letter-spacing:0.05em;margin-bottom:16px;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;font-size:0.83rem;
+  border-radius:4px;padding:11px 20px;transition:background 180ms,border-color 180ms,color 180ms;
+}
+.btn-primary{background:var(--accent);color:#ffffff;border:1px solid var(--accent);font-weight:500}
+.btn-primary:hover{background:var(--accent-dim);border-color:var(--accent-dim);color:#ffffff}
+.btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-secondary{background:transparent;color:var(--muted);border:1px solid var(--border2)}
+.btn-secondary:hover{color:var(--text);border-color:var(--accent-dim)}
+.btn-secondary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+
+/* Related artefacts nav */
+.related{border-top:1px solid var(--border);margin-top:52px;padding-top:32px}
+.related h3{font-size:0.98rem;margin:0 0 16px}
+.rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rel-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:18px 20px;
+  transition:border-color 180ms,background 180ms;display:block;
+}
+.rel-card:hover{border-color:var(--border2);background:var(--surface2)}
+.rel-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rel-eyebrow{font-size:0.66rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-dim);margin-bottom:7px}
+.rel-card h4{font-size:0.88rem;color:var(--text);font-weight:600;margin-bottom:4px}
+.rel-card p{font-size:0.79rem;color:var(--muted);margin:0}
+
+footer{
+  border-top:1px solid var(--border);padding:24px 40px;
+  font-size:0.79rem;color:var(--muted);text-align:center;
+}
+
+@media(max-width:820px){
+  .top-nav{padding:14px 22px}
+  .wrap{padding:40px 22px 60px}
+  h1{font-size:1.6rem}
+  .split,.rel-grid,.flow{grid-template-columns:1fr}
+  .req-row{grid-template-columns:1fr;gap:4px}
+  table{font-size:0.8rem}
+  th,td{padding:9px 10px}
+}
+.execution-model{display:grid;gap:12px;margin:20px 0}.execution-model>div{border:1px solid var(--border);padding:16px;border-radius:6px}.outcome-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}@media(max-width:680px){.outcome-grid{grid-template-columns:1fr}}
+.vet-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 24px}.vet-status .box{padding:16px}.vet-status p{font-size:.83rem;margin:4px 0 0}.vet-kicker{font-size:.69rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dim);display:block;margin-bottom:8px}.vet-chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:16px 0}.vet-chain .box{height:100%;padding:16px}.vet-chain .box p{font-size:.82rem;margin:0}.vet-arrow{color:var(--accent-dim);text-align:center;font-size:1.2rem}.vet-table{overflow-x:auto}.vet-table table{min-width:540px}.vet-table th{line-height:1.5}.vet-links{display:flex;gap:12px;flex-wrap:wrap}.vet-sub{margin-top:12px}.vet-focus{border-left:3px solid var(--accent);padding-left:16px;margin:18px 0}.vet-focus p:last-child{margin-bottom:0}@media(max-width:680px){.vet-status,.vet-chain{grid-template-columns:1fr}.vet-arrow{transform:rotate(90deg)}.vet-table table{min-width:470px}}
+section[id]{scroll-margin-top:90px}.vet-figure{background:var(--surface);border:1px solid var(--border2);padding:20px;border-radius:6px;margin:18px 0 26px}.vet-lane-label{text-transform:uppercase;letter-spacing:.07em;color:var(--accent-dim);font-size:.68rem;font-weight:600;margin:5px 0 9px}.vet-nodes{display:grid;gap:9px;margin:9px 0}.vet-nodes.four{grid-template-columns:repeat(4,minmax(0,1fr))}.vet-nodes.three{grid-template-columns:repeat(3,minmax(0,1fr))}.vet-nodes.two{grid-template-columns:repeat(2,minmax(0,1fr))}.vet-nodes>div,.vet-node{background:var(--surface2);border:1px solid var(--border2);border-radius:5px;text-align:center;padding:13px 8px;font-size:.81rem;overflow-wrap:anywhere}.vet-node{max-width:610px;margin:0 auto}.vet-node.primary{background:#e9eef8;border-color:#b9c6dc;color:var(--accent);font-weight:600}.vet-node.decision{border:1px dashed var(--accent-dim);background:white;font-weight:600}.vet-node.future{border:1px dashed var(--accent-dim);background:#f7f5f2}.vet-nodes small,.vet-node small{font-weight:400;color:var(--muted);font-size:.72rem}.vet-down{text-align:center;color:var(--accent-dim);font-size:.85rem;padding:4px 0}.vet-loop{padding:10px;margin-top:14px;border-left:2px solid var(--accent-dim);font-size:.8rem;color:var(--muted);background:#f5f7fa}.vet-figure figcaption{font-size:.76rem;color:var(--muted);margin-top:12px}.source-link{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.artefact-table{min-width:680px!important}.artefact-table td{font-size:.81rem;line-height:1.55}.artefact-table th{font-size:.66rem}.vet-roadmap{border-left:2px solid var(--border2);padding-left:19px;margin:18px 0}.vet-roadmap article{position:relative;background:white;border:1px solid var(--border);border-radius:5px;margin:0 0 10px;padding:16px}.vet-roadmap article:before{content:'';width:9px;height:9px;border-radius:50%;background:var(--accent-dim);position:absolute;left:-25px;top:22px}.vet-roadmap h4{font-size:.9rem;margin-bottom:5px}.vet-roadmap p{font-size:.82rem;margin:0}.demo-preview{border:1px solid var(--border2);border-radius:6px;overflow:hidden;background:white;margin:18px 0}.demo-top{background:#17243d;color:white;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 18px;font-size:.78rem}.demo-top strong{font-size:1.05rem}.demo-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:16px}.demo-preview-paper{border:1px solid var(--border2);background:#faf9f6;padding:12px;font-size:.8rem}.demo-preview-paper p{font-size:.8rem;margin:8px 0}.demo-preview-row{border-bottom:1px solid var(--border);padding:8px 4px;font-size:.78rem}.demo-preview-status{background:#eef2fa;padding:9px;margin-top:10px;font-size:.78rem;color:var(--accent)}@media(max-width:680px){.vet-nodes.four,.vet-nodes.three{grid-template-columns:repeat(2,minmax(0,1fr))}.vet-figure{padding:12px}.demo-preview-grid{grid-template-columns:1fr}.demo-top{flex-wrap:wrap}.artefact-table{min-width:660px!important}}.prototype-access{margin:22px 0}.prototype-access button{font:inherit;font-size:.83rem;cursor:pointer}.prototype-access button:disabled{cursor:default;opacity:.85}.prototype-access form{max-width:470px;background:var(--surface);border:1px solid var(--border2);padding:18px;margin-top:14px;border-radius:6px}.prototype-access form[hidden]{display:none}.prototype-access label{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px}.prototype-access input[type=email]{display:block;width:100%;font:inherit;font-size:.9rem;padding:10px 12px;background:var(--bg);color:var(--text);border:1px solid var(--border2);border-radius:4px}.prototype-access input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.prototype-access .access-privacy{font-size:.74rem;margin-top:12px}.access-privacy a{text-decoration:underline}.prototype-access #prototype-access-status{margin-top:12px;font-size:.84rem}.prototype-access #prototype-access-status[data-state=error]{color:#9f302b}.prototype-access #prototype-access-status[data-state=success]{color:#235f44;font-weight:500}.prototype-access .btn-row{margin-bottom:0}</style>
+<script data-goatcounter="https://elena1988889.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>.prototype-access{margin:22px 0}
+.prototype-access button{font:inherit;font-size:.83rem;cursor:pointer}
+.prototype-access button:disabled{cursor:default;opacity:.85}
+.prototype-access form{max-width:470px;background:var(--surface);border:1px solid var(--border2);padding:18px;margin-top:14px;border-radius:6px}
+.prototype-access form[hidden]{display:none}
+.prototype-access label{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px}
+.prototype-access input[type=email]{display:block;width:100%;font:inherit;font-size:.9rem;padding:10px 12px;background:var(--bg);color:var(--text);border:1px solid var(--border2);border-radius:4px}
+.prototype-access input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prototype-access .access-privacy{font-size:.74rem;margin-top:12px}
+.access-privacy a{text-decoration:underline}
+.prototype-access #prototype-access-status{margin-top:12px;font-size:.84rem}
+.prototype-access #prototype-access-status[data-state=error]{color:#9f302b}
+.prototype-access #prototype-access-status[data-state=success]{color:#235f44;font-weight:500}
+.prototype-access .btn-row{margin-bottom:0}
+.prototype-access [hidden]{display:none!important}</style></head>
+<body>
+<nav class="top-nav">
+  <a class="back-link" href="index.html#capabilities">← Back to portfolio</a>
+  <div class="breadcrumb"><a href="index.html">Portfolio</a><span>/</span><span aria-current="page">VetDx</span></div>
+</nav>
+<main class="wrap">
+  <span class="doc-ref">Independent product initiative · In development</span>
+  <h1>VetDx</h1>
+  <p class="doc-class">AI-powered veterinary clinical decision support system</p>
+  <p class="doc-class">Personal initiative in collaboration with a veterinary oncologist · November 2026 – Present</p>
+  <div class="section-line"></div>
+  <div class="notice"><strong>Development status:</strong> Product design, technical development and functional prototyping are in progress. AI-assisted clinical reasoning is a planned capability, not clinically validated. The project is not intended for clinical use at this stage.</div>
+
+  <section>
+    <h2><span class="sec-num">01</span>Problem and product opportunity</h2>
+    <p>Clinical information arrives in different formats and at different points in a patient's care: previous reports, laboratory findings, consultation notes and specialist assessments. The challenge is to consolidate that information without losing its provenance, distinguish what has been verified from what is merely reported, and maintain continuity across visits and disciplines.</p>
+    <p>VetDx explores a problem-oriented clinical workspace, starting with general veterinary medicine and oncology, in which document processing and future AI assistance support the clinician rather than replace professional judgement.</p>
+    <h3>Expected value</h3>
+    <ul><li>Less repeated manual documentation and reconciliation.</li><li>Better continuity of information across consultations and referrals.</li><li>Clearer evidence and review status behind clinical information and future AI suggestions.</li></ul>
+  </section>
+
+  <section>
+    <h2><span class="sec-num">02</span>My role and contribution</h2>
+    <p>I initiated the project and lead product discovery, requirements engineering, functional design and iterative prototyping, in collaboration with a veterinary oncologist. Together, we analyse clinical workflows and review domain-specific requirements.</p>
+    <ul>
+      <li>Translate clinical needs into a bounded product scope, workflows and a conceptual information model.</li>
+      <li>Define expected behaviour, business rules, exceptions, acceptance criteria and open decisions.</li>
+      <li>Specify document intake, data provenance, verification, access and audit requirements.</li>
+      <li>Define constraints for AI-assisted reasoning and knowledge sources, including abstention and human review.</li>
+      <li>Structure delivery into increments with explicit technical and clinical validation gates; use AI-assisted prototyping and review outputs against the requirements.</li>
+    </ul>
+  </section>
+
+  <section id="artefacts">
+    <h2><span class="sec-num">03</span>Project deliverables</h2>
+    <p>My work covers process modelling, knowledge governance, requirements engineering, functional design and delivery planning. The following summaries describe the purpose and structure of the artefacts; the detailed product specifications remain private.</p>
+    <div class="rel-grid">
+      <a class="rel-card" href="#workflows"><div class="rel-eyebrow">Process modelling</div><h4>Clinical workflow design</h4><p>Conceptual model and design objectives.</p></a>
+      <a class="rel-card" href="#sources"><div class="rel-eyebrow">Knowledge governance</div><h4>Knowledge &amp; Source Register</h4><p>Register structure and review principles.</p></a>
+      <a class="rel-card" href="#traceability"><div class="rel-eyebrow">Requirements engineering</div><h4>Requirements &amp; traceability</h4><p>Illustrative requirements and acceptance criteria.</p></a>
+      <a class="rel-card" href="#prototype"><div class="rel-eyebrow">Functional design</div><h4>Interactive Prototype</h4><p>Prototype demonstration on request.</p></a>
+      <a class="rel-card" href="#roadmap"><div class="rel-eyebrow">Product delivery</div><h4>Product scope &amp; development status</h4><p>High-level scope and validation principles.</p></a>
+    </div>
+  </section>
+
+  <section id="workflows">
+    <h2><span class="sec-num">04</span>Clinical workflow design</h2>
+    <p>I modelled clinical activities and information flows with a domain expert to establish functional boundaries, identify information needs and support continuity of care. The conceptual overview below illustrates the scope of the analysis, rather than the detailed product workflow.</p>
+    <figure class="vet-figure" aria-label="Conceptual overview from clinical information through clinician assessment to documentation and follow-up">
+      <div class="vet-node">Clinical information<br><small>Consultation and supporting records</small></div>
+      <div class="vet-down" aria-hidden="true">↓</div>
+      <div class="vet-node primary">Clinical assessment<br><small>Professional judgement and review</small></div>
+      <div class="vet-down" aria-hidden="true">↓</div>
+      <div class="vet-node">Documentation and follow-up<br><small>Continuity of care</small></div>
+    </figure>
+    <p>Detailed process models, exception paths and information lifecycle specifications are not published.</p>
+  </section>
+
+  <section id="sources">
+    <h2><span class="sec-num">05</span>Knowledge &amp; Source Register</h2>
+    <p>I established a structured register to document the provenance, applicability, review status and usage rights of candidate knowledge sources. The register distinguishes availability of a source from eligibility for use in clinical software.</p>
+    <div class="vet-table"><table class="artefact-table">
+      <thead><tr><th scope="col">Register field</th><th scope="col">Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Source reference and version</td><td>Identify the origin and edition of the material.</td></tr>
+        <tr><td>Intended use</td><td>Record why the material is relevant to the product.</td></tr>
+        <tr><td>Review status</td><td>Distinguish candidate content from clinically reviewed content.</td></tr>
+        <tr><td>Usage rights</td><td>Record whether the proposed use is authorised.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Specific references, clinical rule mappings and internal release criteria remain private. Technical implementation does not establish clinical validation.</p>
+  </section>
+
+  <section id="traceability">
+    <h2><span class="sec-num">06</span>Requirements &amp; traceability</h2>
+    <p>I link business needs to requirements, expected system behaviour, acceptance criteria and validation status. The generic examples below illustrate the specification approach; they do not reproduce the internal product baseline or represent executed acceptance tests.</p>
+    <div class="vet-table"><table class="artefact-table">
+      <thead><tr><th scope="col">Need</th><th scope="col">Illustrative requirement</th><th scope="col">Acceptance example</th></tr></thead>
+      <tbody>
+        <tr><td>Information accountability</td><td>Relevant changes must be traceable.</td><td>Given an authorised update, when it is saved, then the change history identifies the actor and timestamp.</td></tr>
+        <tr><td>Professional oversight</td><td>Clinical suggestions must remain subject to professional review.</td><td>Given an unreviewed suggestion, when it is displayed, then its review status is distinguishable from a clinician-confirmed decision.</td></tr>
+      </tbody>
+    </table></div>
+    <p>The full traceability matrix, internal identifiers, decision records and detailed scenarios are retained outside the public portfolio.</p>
+  </section>
+
+  <section id="prototype">
+    <h2><span class="sec-num">07</span>Interactive Prototype &amp; UX Design</h2>
+    <p>I use Google Stitch to explore interface concepts, test functional assumptions and translate requirements into reviewable designs. The prototype uses synthetic data and simulated interactions; it is not intended for clinical use.</p>
+    <p>A guided demonstration may be arranged following an individual access request.</p>
+    <div class="prototype-access">
+      <button type="button" class="btn btn-primary" id="prototype-access-open" aria-expanded="false" aria-controls="prototype-access-form">Request prototype access →</button>
+      <form id="prototype-access-form" action="https://formspree.io/f/xyejznqd" method="POST" hidden>
+        <p>The interactive prototype has been withdrawn from the public portfolio. Enter your email address to request an individual demonstration.</p>
+        <label for="prototype-access-email">Your email address</label>
+        <input type="email" id="prototype-access-email" name="email" required maxlength="254" autocomplete="email" placeholder="name@company.com">
+        <input type="hidden" name="subject" value="VetDx — Prototype access request">
+        <input type="hidden" name="message" value="Request for access to the VetDx prototype from the professional portfolio.">
+        <div hidden aria-hidden="true"><label>Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <p class="access-privacy">Your email is used to respond to this request. Requests are processed by <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a>. No automatic access is granted.</p>
+        <div class="btn-row"><button type="submit" id="prototype-access-send" class="btn btn-primary">Send access request</button><button type="button" id="prototype-access-cancel" class="btn btn-secondary">Cancel</button></div>
+      </form>
+      <p id="prototype-access-status" role="status" aria-live="polite"></p>
+      <noscript><p>JavaScript is required to submit the request. Contact <a href="mailto:elena.ticca@gmail.com">elena.ticca@gmail.com</a> instead.</p></noscript>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <h2><span class="sec-num">08</span>Product scope &amp; development status</h2>
+    <p>VetDx is an independent product initiative focused on veterinary clinical information management and clinician-led decision support. Development and functional prototyping are ongoing; future AI-assisted clinical capabilities require independent validation before clinical use. The detailed implementation sequence, dependencies and release plan remain private.</p>
+    <div class="split">
+      <div class="box"><h4>Current focus</h4><ul><li>Product discovery and requirements engineering.</li><li>Functional prototyping and technical development.</li><li>Information quality and professional oversight.</li></ul></div>
+      <div class="box excl"><h4>Validation boundaries</h4><ul><li>No autonomous diagnosis or prescribing.</li><li>No operational use of unvalidated clinical rules.</li><li>Independent assessment required before use with real patients.</li></ul></div>
+    </div>
+    <h3>Proposed success measures</h3>
+    <div class="vet-table"><table><thead><tr><th scope="col">Outcome</th><th scope="col">Measurement approach</th></tr></thead><tbody><tr><td>Documentation efficiency</td><td>Compare time to prepare and review a report with the existing workflow.</td></tr><tr><td>Information quality</td><td>Compare recorded information with independently checked expected values.</td></tr><tr><td>Review effort</td><td>Assess the effort needed to review and correct information.</td></tr><tr><td>Governance and safety</td><td>Assess traceability, professional oversight and appropriate handling of unsupported outputs.</td></tr></tbody></table></div>
+    <p>Proposed measures, not observed results or claims of clinical effectiveness.</p>
+  </section>
+
+  <div class="related"><h3>Related professional work</h3><div class="rel-grid">
+    <a class="rel-card" href="case-study-course-session-duplication.html"><div class="rel-eyebrow">Professional case study · B2B SaaS</div><h4>Course and Session Duplication</h4><p>Requirements engineering, business rules, system behaviour and acceptance criteria.</p></a>
+    <a class="rel-card" href="index.html#capabilities"><div class="rel-eyebrow">Portfolio</div><h4>Selected Projects &amp; Deliverables</h4><p>Case studies and reusable requirements artefacts.</p></a>
+  </div></div>
+</main>
+<footer>Elena Ticca · Senior Business Analyst · Requirements Engineering · Product &amp; Consulting</footer>
+
+<script>(function(){
+ const open=document.getElementById('prototype-access-open');
+ const form=document.getElementById('prototype-access-form');
+ const send=document.getElementById('prototype-access-send');
+ const status=document.getElementById('prototype-access-status');
+ const cancel=document.getElementById('prototype-access-cancel');
+ const field=document.getElementById('prototype-access-email');
+ const endpoint=form.action;
+ let busy=false,submitted=false;
+ open.addEventListener('click',function(){
+  if(submitted||busy)return;
+  form.hidden=false;open.setAttribute('aria-expanded','true');field.focus();
+ });
+ cancel.addEventListener('click',function(){
+  if(busy)return;
+  form.hidden=true;open.setAttribute('aria-expanded','false');status.textContent='';open.focus();
+ });
+ form.addEventListener('submit',async function(e){
+  e.preventDefault();
+  if(busy||submitted||!form.reportValidity())return;
+  busy=true;send.disabled=true;cancel.disabled=true;send.textContent='Sending…';status.textContent='Sending your request…';
+  status.dataset.state='pending';
+  const data=new FormData(form);
+  try{
+   const response=await fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:data,credentials:'omit'});
+   let result;
+   try{result=await response.json()}catch(parseError){throw new Error('INVALID_RESPONSE')}
+   if(response.status===429)throw new Error('RATE_LIMIT');
+   if(!response.ok||!result||result.ok!==true||(Array.isArray(result.errors)&&result.errors.length))throw new Error('SERVICE_REJECTED');
+   submitted=true;form.hidden=true;open.disabled=true;open.setAttribute('aria-expanded','false');open.textContent='Access request sent — awaiting approval';
+   status.dataset.state='success';status.textContent='Thank you. Your request has been submitted. I will contact you by email if access is approved.';
+   form.reset();status.setAttribute('tabindex','-1');status.focus();
+  }catch(err){
+   status.dataset.state='error';
+   const messages={
+    RATE_LIMIT:'Too many requests. Please try again later.',
+    INVALID_RESPONSE:'The request service returned an unexpected response. Your request was not confirmed.',
+    SERVICE_REJECTED:'The request service did not accept the submission. Your request was not confirmed.'
+   };
+   status.textContent=(messages[err.message]||'The request service could not be reached. Your request was not confirmed.')+' You can also contact elena.ticca@gmail.com directly.';
+  }finally{
+   busy=false;send.disabled=submitted;cancel.disabled=false;send.textContent='Send access request';
+  }
+ });
+})();</script></body>
+</html>
