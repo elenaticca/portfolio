@@ -183,12 +183,12 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 .nav-links a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .exp-header:hover{outline:1px solid var(--border2);outline-offset:5px;border-radius:4px}
 @media(max-width:540px){.deliverable-grid{grid-template-columns:1fr}.action-row{gap:8px}.action-row>a{max-width:100%;white-space:normal;text-align:left;justify-content:space-between}}
-</style></head>
+</style><script defer src="portfolio-analytics.js"></script></head>
 <body>
 <header>
 <nav>
-<a class="logo" href="#top">Elena Ticca</a>
-<div class="nav-links"><a href="#about" onclick="event.preventDefault();document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</a><a href="#experience" onclick="event.preventDefault();document.getElementById('experience').scrollIntoView({behavior:'smooth'})">Experience</a><a href="#capabilities" onclick="event.preventDefault();document.getElementById('capabilities').scrollIntoView({behavior:'smooth'})">Projects &amp; Deliverables</a><a href="#projects" onclick="event.preventDefault();document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Methodology</a></div>
+<a class="logo" href="#top" data-portfolio-click="click-home-top" data-portfolio-title="Click: Home / top">Elena Ticca</a>
+<div class="nav-links"><a href="#about" onclick="event.preventDefault();document.getElementById('about').scrollIntoView({behavior:'smooth'})" data-portfolio-click="click-home-about" data-portfolio-title="Click: Home / about">About</a><a href="#experience" onclick="event.preventDefault();document.getElementById('experience').scrollIntoView({behavior:'smooth'})" data-portfolio-click="click-home-experience" data-portfolio-title="Click: Home / experience">Experience</a><a href="#capabilities" onclick="event.preventDefault();document.getElementById('capabilities').scrollIntoView({behavior:'smooth'})" data-portfolio-click="click-home-capabilities" data-portfolio-title="Click: Home / capabilities">Projects &amp; Deliverables</a><a href="#projects" onclick="event.preventDefault();document.getElementById('projects').scrollIntoView({behavior:'smooth'})" data-portfolio-click="click-home-projects" data-portfolio-title="Click: Home / projects">Methodology</a></div>
 </nav>
 </header>
 <main id="top">
@@ -215,7 +215,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 <strong>LinkedIn</strong>
               linkedin.com/in/elena-ticca-a4a04a219
             </a>
-<a class="contact-link" href="./Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" target="_blank">
+<a class="contact-link" href="./Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" target="_blank" data-portfolio-click="click-cv-pdf" data-portfolio-title="Click: CV PDF">
 <strong>CV</strong>
               Download PDF
             </a>
@@ -225,7 +225,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 </div>
 </div>
 <!-- ABOUT -->
-<section class="divider" id="about">
+<section class="divider" id="about" data-portfolio-view="view-home-about" data-portfolio-title="home: About">
 <div class="wrap">
 <h2 class="fade-up">About</h2>
 <p class="section-sub fade-up">Senior Business Analyst and Requirements Engineer with 10 years of experience across B2B SaaS, enterprise software and consulting, working at the intersection of Product, Business and Engineering in distributed, cross-functional teams and international environments.</p>
@@ -250,7 +250,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 </div>
 </section>
 <!-- EXPERIENCE -->
-<section class="divider" id="experience">
+<section class="divider" id="experience" data-portfolio-view="view-home-experience" data-portfolio-title="home: Professional Experience">
 <div class="wrap">
 <h2 class="fade-up">Professional Experience</h2>
 <p class="section-sub fade-up">A career spanning product-led SaaS, configurable enterprise platforms and client-facing digital transformation.</p>
@@ -324,7 +324,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 </div>
 </section>
 <!-- CAPABILITIES -->
-<section class="divider" id="capabilities">
+<section class="divider" id="capabilities" data-portfolio-view="view-home-capabilities" data-portfolio-title="home: Projects &amp; Deliverables">
 <div class="wrap">
 <h2 class="fade-up">Selected Projects &amp; Deliverables</h2>
 <p class="section-sub fade-up">Worked examples showing product judgement, scope decisions, system behaviour and validation, supported by reusable requirements artefacts.</p>
@@ -334,13 +334,13 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 <h3>VetDx — AI-Powered Veterinary Clinical Decision Support System</h3>
 <p>I lead product discovery, requirements engineering, functional design and iterative prototyping for a multidisciplinary veterinary workspace, focusing on document intelligence, clinical workflows, data provenance and evidence-based AI governance.</p>
 <div class="chip-group"><span class="chip">Product Discovery</span><span class="chip">Requirements Engineering</span><span class="chip">Document Intelligence</span><span class="chip">Information Governance</span><span class="chip">AI Governance</span></div>
-<div class="action-row"><a class="action-primary" href="./case-study-vetdx.html">Explore public case study <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./case-study-vetdx.html#prototype"><svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Request prototype access</a></div>
+<div class="action-row"><a class="action-primary" href="./case-study-vetdx.html" data-portfolio-click="click-vetdx" data-portfolio-title="Click: VetDx">Explore public case study <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./case-study-vetdx.html#prototype" data-portfolio-click="click-vetdx-prototype" data-portfolio-title="Click: VetDx / prototype"><svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Request prototype access</a></div>
 <p style="margin-top:22px">Project deliverables</p>
 <div class="deliverable-grid">
-<a class="deliverable-link" href="./case-study-vetdx.html#workflows"><span><strong>Clinical workflow design</strong><small>Conceptual overview</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="deliverable-link" href="./case-study-vetdx.html#sources"><span><strong>Knowledge &amp; Source Register</strong><small>Register structure and review principles</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="deliverable-link" href="./case-study-vetdx.html#traceability"><span><strong>Requirements &amp; traceability</strong><small>Generic illustrative examples</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="deliverable-link" href="./case-study-vetdx.html#roadmap"><span><strong>Product scope &amp; development status</strong><small>High-level overview</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#workflows" data-portfolio-click="click-vetdx-workflows" data-portfolio-title="Click: VetDx / workflows"><span><strong>Clinical workflow design</strong><small>Conceptual overview</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#sources" data-portfolio-click="click-vetdx-sources" data-portfolio-title="Click: VetDx / sources"><span><strong>Knowledge &amp; Source Register</strong><small>Register structure and review principles</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#traceability" data-portfolio-click="click-vetdx-traceability" data-portfolio-title="Click: VetDx / traceability"><span><strong>Requirements &amp; traceability</strong><small>Generic illustrative examples</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#roadmap" data-portfolio-click="click-vetdx-roadmap" data-portfolio-title="Click: VetDx / roadmap"><span><strong>Product scope &amp; development status</strong><small>High-level overview</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
 <article class="proj-card fade-up" style="margin-bottom:24px">
@@ -348,9 +348,9 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 <h3>Course &amp; Session Duplication — Requirements Engineering Case Study</h3>
 <p>A real functional scenario documented from business problem and scope boundaries through system behaviour, edge cases, business rules and acceptance criteria. Two complementary specifications illustrate product delivery and formal enterprise approaches to the same scenario.</p>
 <div class="action-row">
-<a class="action-primary" href="./case-study-course-session-duplication.html">Read case study <span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="action-secondary" href="./artefacts/course-duplication-product-delivery-example.html">Product delivery specification <span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="action-secondary" href="./artefacts/course-duplication-formal-requirements-adaptation.html">Formal requirements specification <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-primary" href="./case-study-course-session-duplication.html" data-portfolio-click="click-duplication" data-portfolio-title="Click: Course and Session Duplication">Read case study <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-secondary" href="./artefacts/course-duplication-product-delivery-example.html" data-portfolio-click="click-product-example" data-portfolio-title="Click: Product delivery example">Product delivery specification <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-secondary" href="./artefacts/course-duplication-formal-requirements-adaptation.html" data-portfolio-click="click-formal-example" data-portfolio-title="Click: Formal requirements example">Formal requirements specification <span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
 <div class="caps fade-up">
@@ -394,8 +394,8 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 <li>Given/When/Then acceptance criteria, dependencies and QA considerations</li>
 </ul>
 <div class="action-row">
-<a class="action-primary" href="./artefacts/product-delivery-specification-template.html" target="_blank" rel="noopener noreferrer">View template <span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="action-secondary" download="" href="./downloads/product-delivery-specification-template.docx">Download DOCX <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-primary" href="./artefacts/product-delivery-specification-template.html" target="_blank" rel="noopener noreferrer" data-portfolio-click="click-product-template" data-portfolio-title="Click: Product delivery template">View template <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-secondary" download="" href="./downloads/product-delivery-specification-template.docx" data-portfolio-click="click-product-delivery-docx" data-portfolio-title="Click: Product delivery DOCX">Download DOCX <span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
 <article class="proj-card">
@@ -408,14 +408,14 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 <li>Hierarchical requirement coding, full status lifecycle, and traceability matrix</li>
 </ul>
 <div class="action-row">
-<a class="action-primary" href="./artefacts/formal-requirements-specification-template.html" target="_blank" rel="noopener noreferrer">View template <span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="action-secondary" download="" href="./downloads/formal-requirements-specification-template.docx">Download DOCX <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-primary" href="./artefacts/formal-requirements-specification-template.html" target="_blank" rel="noopener noreferrer" data-portfolio-click="click-formal-template" data-portfolio-title="Click: Formal requirements template">View template <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-secondary" download="" href="./downloads/formal-requirements-specification-template.docx" data-portfolio-click="click-formal-requirements-docx" data-portfolio-title="Click: Formal requirements DOCX">Download DOCX <span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
 </div>
 </div>
 </section>
-<section class="divider" id="projects">
+<section class="divider" id="projects" data-portfolio-view="view-home-projects" data-portfolio-title="home: Working Methodology">
 <div class="wrap">
 <h2 class="fade-up">Working Methodology</h2>
 <p class="section-sub fade-up">My approach to combining requirements engineering, professional judgement and AI-assisted analysis.</p>
@@ -432,7 +432,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 <li>Guided interactive case with three business scenarios: investigate a request, compare solutions, review requirements and assess a new constraint.</li>
 <li>Traceable decisions, requirements validation and targeted change impact.</li>
 </ul>
-<div class="action-row"><a class="action-primary" href="./ai-augmented-requirements-engineering.html">Explore methodology <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./ai-augmented-requirements-engineering.html#sandbox">Try the interactive case <span class="nav-arrow" aria-hidden="true">→</span></a></div>
+<div class="action-row"><a class="action-primary" href="./ai-augmented-requirements-engineering.html" data-portfolio-click="click-methodology" data-portfolio-title="Click: Working methodology">Explore methodology <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./ai-augmented-requirements-engineering.html#sandbox" data-portfolio-click="click-methodology-sandbox" data-portfolio-title="Click: Working methodology / sandbox">Try the interactive case <span class="nav-arrow" aria-hidden="true">→</span></a></div>
 </article>
 </div>
 </div>
@@ -442,6 +442,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 <footer>
 <span>Elena Ticca · Senior Business Analyst · Requirements Engineer</span>
 <span>Italy, Switzerland · <a href="mailto:elena.ticca@gmail.com" style="color:inherit">elena.ticca@gmail.com</a></span>
+<span style="font-size:.72rem">This portfolio uses aggregate visit and interaction analytics. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:inherit">Analytics privacy</a></span>
 </footer>
 <script>
   const fadeEls = document.querySelectorAll('.fade-up');
@@ -469,6 +470,8 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
         other.querySelector('.exp-header').setAttribute('aria-expanded', 'false');
       });
       if (!wasOpen) {
+        const names=['docebo','eustema','ns12','infoclodio'];
+        if(names[index])window.portfolioTrack?.('experience-open-'+names[index],'Experience expanded: '+names[index]);
         item.classList.add('open');
         detail.style.maxHeight = detail.scrollHeight + 'px';
         trigger.setAttribute('aria-expanded', 'true');
