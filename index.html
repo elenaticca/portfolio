@@ -163,7 +163,27 @@ footer{border-top:1px solid var(--border);padding:26px 48px;font-size:0.8rem;col
 }
 </style>
 <script data-goatcounter="https://elena1988889.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</head>
+<style>
+/* Navigation actions */
+.action-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+a.action-primary,a.action-secondary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 15px;border:1px solid transparent;border-radius:5px;font-size:.85rem;font-weight:600;line-height:1.4;text-decoration:none;transition:background 160ms,color 160ms,border-color 160ms}
+a.action-primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+a.action-primary:hover{background:#fff;border-color:#fff;color:var(--bg)}
+a.action-secondary{background:var(--surface2);color:var(--accent);border-color:#617597}
+a.action-secondary:hover{background:var(--surface);border-color:var(--accent);color:#fff}
+.nav-arrow,.nav-icon{flex-shrink:0}
+.action-primary:focus-visible,.action-secondary:focus-visible,.deliverable-link:focus-visible,.nav-links a:focus-visible,.contact-link:focus-visible,.exp-header:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.deliverable-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.deliverable-link{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--surface2);border:1px solid #455878;border-radius:5px;text-decoration:none;color:var(--text);transition:background 160ms,border-color 160ms}
+.deliverable-link:hover{border-color:var(--accent);background:var(--surface)}
+.deliverable-link strong{display:block;font-size:.84rem;font-weight:600;color:var(--accent);line-height:1.5}
+.deliverable-link small{display:block;color:#b3c0d6;font-size:.76rem;line-height:1.5;margin-top:3px}
+.deliverable-link .nav-arrow{color:var(--accent)}
+.nav-links a{color:#c0cce0;padding:5px 0;border-bottom:1px solid transparent}
+.nav-links a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.exp-header:hover{outline:1px solid var(--border2);outline-offset:5px;border-radius:4px}
+@media(max-width:540px){.deliverable-grid{grid-template-columns:1fr}.action-row{gap:8px}.action-row>a{max-width:100%;white-space:normal;text-align:left;justify-content:space-between}}
+</style></head>
 <body>
 <header>
 <nav>
@@ -314,24 +334,23 @@ footer{border-top:1px solid var(--border);padding:26px 48px;font-size:0.8rem;col
 <h3>VetDx — AI-Powered Veterinary Clinical Decision Support System</h3>
 <p>I lead product discovery, requirements engineering, functional design and iterative prototyping for a multidisciplinary veterinary workspace, focusing on document intelligence, clinical workflows, data provenance and evidence-based AI governance.</p>
 <div class="chip-group"><span class="chip">Product Discovery</span><span class="chip">Requirements Engineering</span><span class="chip">Document Intelligence</span><span class="chip">Information Governance</span><span class="chip">AI Governance</span></div>
-<p>Explore the public case study and selected deliverable summaries:</p>
-<ul>
-<li><a class="btn-ghost" style="text-decoration:underline;text-underline-offset:3px" href="./case-study-vetdx.html#workflows">Clinical workflow design</a> — conceptual overview.</li>
-<li><a class="btn-ghost" style="text-decoration:underline;text-underline-offset:3px" href="./case-study-vetdx.html#sources">Knowledge &amp; Source Register</a> — register structure and review principles.</li>
-<li><a class="btn-ghost" style="text-decoration:underline;text-underline-offset:3px" href="./case-study-vetdx.html#traceability">Requirements &amp; traceability</a> — generic illustrative examples.</li>
-<li><a class="btn-ghost" style="text-decoration:underline;text-underline-offset:3px" href="./case-study-vetdx.html#prototype">Interactive Prototype &amp; UX Design</a> — demonstration on request.</li>
-<li><a class="btn-ghost" style="text-decoration:underline;text-underline-offset:3px" href="./case-study-vetdx.html#roadmap">Product scope &amp; development status</a> — high-level overview.</li>
-</ul>
-<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px"><a class="btn-ghost" href="./case-study-vetdx.html">Explore public case study →</a></div>
+<div class="action-row"><a class="action-primary" href="./case-study-vetdx.html">Explore public case study <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./case-study-vetdx.html#prototype"><svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Request prototype access</a></div>
+<p style="margin-top:22px">Project deliverables</p>
+<div class="deliverable-grid">
+<a class="deliverable-link" href="./case-study-vetdx.html#workflows"><span><strong>Clinical workflow design</strong><small>Conceptual overview</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#sources"><span><strong>Knowledge &amp; Source Register</strong><small>Register structure and review principles</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#traceability"><span><strong>Requirements &amp; traceability</strong><small>Generic illustrative examples</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#roadmap"><span><strong>Product scope &amp; development status</strong><small>High-level overview</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+</div>
 </article>
 <article class="proj-card fade-up" style="margin-bottom:24px">
 <div class="proj-meta">Featured case study · Anonymised B2B SaaS · LMS</div>
 <h3>Course &amp; Session Duplication — Requirements Engineering Case Study</h3>
 <p>A real functional scenario documented from business problem and scope boundaries through system behaviour, edge cases, business rules and acceptance criteria. Two complementary specifications illustrate product delivery and formal enterprise approaches to the same scenario.</p>
-<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px">
-<a class="btn-ghost" href="./case-study-course-session-duplication.html">Read case study →</a>
-<a class="btn-ghost" href="./artefacts/course-duplication-product-delivery-example.html">Product specification →</a>
-<a class="btn-ghost" href="./artefacts/course-duplication-formal-requirements-adaptation.html">Formal adaptation →</a>
+<div class="action-row">
+<a class="action-primary" href="./case-study-course-session-duplication.html">Read case study <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-secondary" href="./artefacts/course-duplication-product-delivery-example.html">Product delivery specification <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-secondary" href="./artefacts/course-duplication-formal-requirements-adaptation.html">Formal requirements specification <span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
 <div class="caps fade-up">
@@ -374,9 +393,9 @@ footer{border-top:1px solid var(--border);padding:26px 48px;font-size:0.8rem;col
 <li>Business rules, actors, permissions and system flows</li>
 <li>Given/When/Then acceptance criteria, dependencies and QA considerations</li>
 </ul>
-<div style="display:flex;gap:16px;margin-top:14px">
-<a href="./artefacts/product-delivery-specification-template.html" onmouseout="this.style.color='var(--accent-dim)';this.style.borderColor='var(--subtle)'" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" style="font-size:0.78rem;color:var(--accent-dim);border-bottom:1px solid var(--subtle);padding-bottom:2px;transition:color 180ms,border-color 180ms" target="_blank">View →</a>
-<a download="" href="./downloads/product-delivery-specification-template.docx" onmouseout="this.style.color='var(--accent-dim)';this.style.borderColor='var(--subtle)'" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" style="font-size:0.78rem;color:var(--accent-dim);border-bottom:1px solid var(--subtle);padding-bottom:2px;transition:color 180ms,border-color 180ms">Download →</a>
+<div class="action-row">
+<a class="action-primary" href="./artefacts/product-delivery-specification-template.html" target="_blank" rel="noopener noreferrer">View template <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-secondary" download="" href="./downloads/product-delivery-specification-template.docx">Download DOCX <span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
 <article class="proj-card">
@@ -388,9 +407,9 @@ footer{border-top:1px solid var(--border);padding:26px 48px;font-size:0.8rem;col
 <li>Structured requirements with rationale, priorities, source and fit criteria</li>
 <li>Hierarchical requirement coding, full status lifecycle, and traceability matrix</li>
 </ul>
-<div style="display:flex;gap:16px;margin-top:14px">
-<a href="./artefacts/formal-requirements-specification-template.html" onmouseout="this.style.color='var(--accent-dim)';this.style.borderColor='var(--subtle)'" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" style="font-size:0.78rem;color:var(--accent-dim);border-bottom:1px solid var(--subtle);padding-bottom:2px;transition:color 180ms,border-color 180ms" target="_blank">View →</a>
-<a download="" href="./downloads/formal-requirements-specification-template.docx" onmouseout="this.style.color='var(--accent-dim)';this.style.borderColor='var(--subtle)'" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" style="font-size:0.78rem;color:var(--accent-dim);border-bottom:1px solid var(--subtle);padding-bottom:2px;transition:color 180ms,border-color 180ms">Download →</a>
+<div class="action-row">
+<a class="action-primary" href="./artefacts/formal-requirements-specification-template.html" target="_blank" rel="noopener noreferrer">View template <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="action-secondary" download="" href="./downloads/formal-requirements-specification-template.docx">Download DOCX <span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
 </div>
@@ -413,7 +432,7 @@ footer{border-top:1px solid var(--border);padding:26px 48px;font-size:0.8rem;col
 <li>Guided interactive case with three business scenarios: investigate a request, compare solutions, review requirements and assess a new constraint.</li>
 <li>Traceable decisions, requirements validation and targeted change impact.</li>
 </ul>
-<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px"><a class="btn-ghost" href="./ai-augmented-requirements-engineering.html">Explore my methodology →</a><a class="btn-ghost" href="./ai-augmented-requirements-engineering.html#sandbox">Explore the interactive case →</a></div>
+<div class="action-row"><a class="action-primary" href="./ai-augmented-requirements-engineering.html">Explore methodology <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./ai-augmented-requirements-engineering.html#sandbox">Try the interactive case <span class="nav-arrow" aria-hidden="true">→</span></a></div>
 </article>
 </div>
 </div>
