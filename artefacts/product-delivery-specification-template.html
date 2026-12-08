@@ -199,13 +199,13 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 .section-nav a[href="#sandbox"]:hover{background:var(--accent-dim);color:#fff}
 .nav-icon{flex-shrink:0}
 @media print{a.rel-card::after{display:none}a.back-link{border:0}}
-</style></head>
+</style><script defer src="../portfolio-analytics.js"></script></head>
 <body>
 
 <nav class="top-nav">
-  <a class="back-link" href="../index.html">← Back to portfolio</a>
+  <a class="back-link" href="../index.html" data-portfolio-click="click-home" data-portfolio-title="Click: Home">← Back to portfolio</a>
   <div class="breadcrumb">
-    <a href="../index.html">Portfolio</a>
+    <a href="../index.html" data-portfolio-click="click-home" data-portfolio-title="Click: Home">Portfolio</a>
     <span>/</span>
     <span aria-current="page">Product Delivery Template</span>
   </div>
@@ -222,10 +222,10 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
   </div>
 
   <div class="btn-row">
-    <a class="btn btn-primary" href="../downloads/product-delivery-specification-template.docx" download>Download DOCX</a>
+    <a class="btn btn-primary" href="../downloads/product-delivery-specification-template.docx" download data-portfolio-click="click-product-delivery-docx" data-portfolio-title="Click: Product delivery DOCX">Download DOCX</a>
   </div>
 
-  <section>
+  <section data-portfolio-view="view-product-template-document-header" data-portfolio-title="product-template: Document header">
     <h2>Document header</h2>
     <table>
       <thead><tr><th>Author / Owner</th><th>Version</th><th>Status</th><th>Last update</th><th>Ticket / Initiative</th></tr></thead>
@@ -236,7 +236,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p class="guide">Title block: [Feature name] · [Product area] · [Platform or system name]. Contributors are listed alongside the owner.</p>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-contents" data-portfolio-title="product-template: Contents">
     <h2>Contents</h2>
     <ol>
       <li>Glossary</li>
@@ -265,7 +265,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p class="guide">In the DOCX, the contents list covers both section and subsection level, indented by hierarchy, with hyperlinked entries and page numbers right-aligned with dot leaders.</p>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-glossary" data-portfolio-title="product-template: Glossary">
     <h2><span class="sec-num">1</span>Glossary</h2>
     <p class="guide">Defines terms specific to the feature or domain that may not be familiar to all stakeholders. Placed at the front so readers can resolve terminology before encountering it in the requirements.</p>
     <table>
@@ -277,7 +277,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-overview" data-portfolio-title="product-template: Overview">
     <h2><span class="sec-num">2</span>Overview</h2>
     <p class="guide">Describe what this feature is, why it exists, and what problem it solves. A senior stakeholder should understand the feature from this section alone.</p>
     <h3>2.1 Goal</h3>
@@ -303,7 +303,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p class="guide">Do not fabricate targets.</p>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-scope" data-portfolio-title="product-template: Scope">
     <h2><span class="sec-num">3</span>Scope</h2>
     <div class="split">
       <div class="box">
@@ -341,7 +341,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-actors-and-permissions" data-portfolio-title="product-template: Actors and permissions">
     <h2><span class="sec-num">4</span>Actors and permissions</h2>
     <table>
       <thead><tr><th>Actor</th><th>Role</th><th>Need or responsibility</th><th>Permission considerations</th></tr></thead>
@@ -352,7 +352,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-user-and-system-flow" data-portfolio-title="product-template: User and system flow">
     <h2><span class="sec-num">5</span>User and system flow</h2>
     <h3>5.1 Main flow</h3>
     <ol>
@@ -371,7 +371,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p class="guide">Flow diagram placeholder — insert BPMN, activity diagram, or annotated screenshot. Remove this section if no design artefacts exist at the time of writing.</p>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-business-rules" data-portfolio-title="product-template: Business rules">
     <h2><span class="sec-num">6</span>Business rules</h2>
     <p class="guide">Logic or policy constraints the system must enforce, independent of any specific feature implementation.</p>
     <table>
@@ -384,7 +384,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-functional-requirements" data-portfolio-title="product-template: Functional requirements">
     <h2><span class="sec-num">7</span>Functional requirements</h2>
     <p class="guide">Each requirement uses the card format below. Priority: MUST (mandatory) · SHOULD (recommended) · MAY (optional). The template provides three cards; duplicate and renumber as needed.</p>
 
@@ -419,7 +419,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </div>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-non-functional-requirements" data-portfolio-title="product-template: Non-functional requirements">
     <h2><span class="sec-num">8</span>Non-functional requirements</h2>
     <p class="guide">Include only the categories that are relevant and measurable for this feature.</p>
     <table>
@@ -434,7 +434,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-ux-states-and-error-handling" data-portfolio-title="product-template: UX states and error handling">
     <h2><span class="sec-num">9</span>UX states and error handling</h2>
     <p class="guide">Defines how the interface behaves in each system state, supporting both front-end implementation and QA validation.</p>
     <table>
@@ -451,12 +451,12 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-data-integration-and-technical-considerations-optional" data-portfolio-title="product-template: Data, integration and technical considerations (optional)">
     <h2><span class="sec-num">10</span>Data, integration and technical considerations <span class="guide">(optional)</span></h2>
     <p class="guide">Include only when integration, data exchange, or technical constraints are relevant. Fields cover: affected systems, data exchanged, interface impact, access rules, known technical constraints, technical owner, and decisions pending.</p>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-validation-and-qa-considerations" data-portfolio-title="product-template: Validation and QA considerations">
     <h2><span class="sec-num">11</span>Validation and QA considerations</h2>
     <h3>11.1 Suggested test areas</h3>
     <ul>
@@ -471,7 +471,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p class="ph">[What must remain unchanged or consistent — e.g. source records unmodified, related entities intact]</p>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-dependencies-risks-and-open-questions" data-portfolio-title="product-template: Dependencies, risks and open questions">
     <h2><span class="sec-num">12</span>Dependencies, risks and open questions</h2>
     <table>
       <thead><tr><th>Item</th><th>Type</th><th>Owner</th><th>Impact if unresolved</th><th>Status</th></tr></thead>
@@ -483,29 +483,29 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </table>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-decision-log-optional" data-portfolio-title="product-template: Decision log (optional)">
     <h2><span class="sec-num">13</span>Decision log <span class="guide">(optional)</span></h2>
     <p class="guide">Records significant decisions made during specification or delivery — date, decision, rationale, participants, and affected requirements. Useful for retrospectives and future reference.</p>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-product-template-measurement-and-analytics-optional" data-portfolio-title="product-template: Measurement and analytics (optional)">
     <h2><span class="sec-num">14</span>Measurement and analytics <span class="guide">(optional)</span></h2>
     <p class="guide">Include only if analytics instrumentation is required. Defines event name, trigger, key properties, and the business question each event answers. Events should be defined collaboratively with the engineering team.</p>
   </section>
 
   <div class="btn-row">
-    <a class="btn btn-primary" href="../downloads/product-delivery-specification-template.docx" download>Download DOCX</a>
+    <a class="btn btn-primary" href="../downloads/product-delivery-specification-template.docx" download data-portfolio-click="click-product-delivery-docx" data-portfolio-title="Click: Product delivery DOCX">Download DOCX</a>
   </div>
 
   <div class="related">
     <h3>Related artefacts</h3>
     <div class="rel-grid">
-      <a class="rel-card" href="formal-requirements-specification-template.html">
+      <a class="rel-card" href="formal-requirements-specification-template.html" data-portfolio-click="click-formal-template" data-portfolio-title="Click: Formal requirements template">
         <div class="rel-eyebrow">Blank reusable template</div>
         <h4>Formal Requirements Specification</h4>
         <p>Enterprise and client-facing structure</p>
       </a>
-      <a class="rel-card" href="../case-study-course-session-duplication.html">
+      <a class="rel-card" href="../case-study-course-session-duplication.html" data-portfolio-click="click-duplication" data-portfolio-title="Click: Course and Session Duplication">
         <div class="rel-eyebrow">Case study</div>
         <h4>Course and Session Duplication</h4>
         <p>A worked case, documented two ways</p>
