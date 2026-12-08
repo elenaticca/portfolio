@@ -183,7 +183,23 @@ footer{
 }
 </style>
 <script data-goatcounter="https://elena1988889.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</head>
+<style>
+/* Clear navigation affordances */
+a.rel-card{position:relative;border-color:#a8b4cb;padding-right:46px}
+a.rel-card::after{content:"→";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:1.2rem;font-weight:600}
+a.rel-card:hover{border-color:var(--accent);background:#e9edf6}
+a.rel-card:focus-visible,a.back-link:focus-visible,.section-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a.back-link{border:1px solid #a8b4cb;background:var(--surface);border-radius:5px;padding:7px 12px;color:var(--accent);font-weight:600;min-height:38px}
+a.back-link:hover{border-color:var(--accent);background:#e9edf6}
+.btn-secondary{border-color:#a8b4cb;color:var(--accent);font-weight:500}
+.btn-secondary:hover{border-color:var(--accent);background:#e9edf6;color:var(--accent)}
+.section-nav a{border-color:#a8b4cb;color:var(--accent);font-weight:600;min-height:38px;display:inline-flex;align-items:center}
+.section-nav a:hover{border-color:var(--accent);background:#e9edf6}
+.section-nav a[href="#sandbox"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.section-nav a[href="#sandbox"]:hover{background:var(--accent-dim);color:#fff}
+.nav-icon{flex-shrink:0}
+@media print{a.rel-card::after{display:none}a.back-link{border:0}}
+</style></head>
 <body>
 
 <nav class="top-nav">
