@@ -215,11 +215,11 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 .section-nav a[href="#sandbox"]:hover{background:var(--accent-dim);color:#fff}
 .nav-icon{flex-shrink:0}
 @media print{a.rel-card::after{display:none}a.back-link{border:0}}
-</style></head>
+</style><script defer src="portfolio-analytics.js"></script></head>
 <body>
 <nav class="top-nav">
-  <a class="back-link" href="index.html#capabilities">← Back to portfolio</a>
-  <div class="breadcrumb"><a href="index.html">Portfolio</a><span>/</span><span aria-current="page">VetDx</span></div>
+  <a class="back-link" href="index.html#capabilities" data-portfolio-click="click-home-capabilities" data-portfolio-title="Click: Home / capabilities">← Back to portfolio</a>
+  <div class="breadcrumb"><a href="index.html" data-portfolio-click="click-home" data-portfolio-title="Click: Home">Portfolio</a><span>/</span><span aria-current="page">VetDx</span></div>
 </nav>
 <main class="wrap">
   <span class="doc-ref">Independent product initiative · In development</span>
@@ -229,7 +229,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
   <div class="section-line"></div>
   <div class="notice"><strong>Development status:</strong> Product design, technical development and functional prototyping are in progress. AI-assisted clinical reasoning is a planned capability, not clinically validated. The project is not intended for clinical use at this stage.</div>
 
-  <section>
+  <section data-portfolio-view="view-vetdx-problem-and-product-opportunity" data-portfolio-title="vetdx: Problem and product opportunity">
     <h2><span class="sec-num">01</span>Problem and product opportunity</h2>
     <p>Clinical information arrives in different formats and at different points in a patient's care: previous reports, laboratory findings, consultation notes and specialist assessments. The challenge is to consolidate that information without losing its provenance, distinguish what has been verified from what is merely reported, and maintain continuity across visits and disciplines.</p>
     <p>VetDx explores a problem-oriented clinical workspace, starting with general veterinary medicine and oncology, in which document processing and future AI assistance support the clinician rather than replace professional judgement.</p>
@@ -237,7 +237,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <ul><li>Less repeated manual documentation and reconciliation.</li><li>Better continuity of information across consultations and referrals.</li><li>Clearer evidence and review status behind clinical information and future AI suggestions.</li></ul>
   </section>
 
-  <section>
+  <section data-portfolio-view="view-vetdx-my-role-and-contribution" data-portfolio-title="vetdx: My role and contribution">
     <h2><span class="sec-num">02</span>My role and contribution</h2>
     <p>I initiated the project and lead product discovery, requirements engineering, functional design and iterative prototyping, in collaboration with a veterinary oncologist. Together, we analyse clinical workflows and review domain-specific requirements.</p>
     <ul>
@@ -249,19 +249,19 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </ul>
   </section>
 
-  <section id="artefacts">
+  <section id="artefacts" data-portfolio-view="view-vetdx-artefacts" data-portfolio-title="vetdx: Project deliverables">
     <h2><span class="sec-num">03</span>Project deliverables</h2>
     <p>My work covers process modelling, knowledge governance, requirements engineering, functional design and delivery planning. The following summaries describe the purpose and structure of the artefacts; the detailed product specifications remain private.</p>
     <div class="rel-grid">
-      <a class="rel-card" href="#workflows"><div class="rel-eyebrow">Process modelling</div><h4>Clinical workflow design</h4><p>Conceptual model and design objectives.</p></a>
-      <a class="rel-card" href="#sources"><div class="rel-eyebrow">Knowledge governance</div><h4>Knowledge &amp; Source Register</h4><p>Register structure and review principles.</p></a>
-      <a class="rel-card" href="#traceability"><div class="rel-eyebrow">Requirements engineering</div><h4>Requirements &amp; traceability</h4><p>Illustrative requirements and acceptance criteria.</p></a>
-      <a class="rel-card" href="#prototype"><div class="rel-eyebrow">Functional design</div><h4>Interactive Prototype</h4><p>Prototype demonstration on request.</p></a>
-      <a class="rel-card" href="#roadmap"><div class="rel-eyebrow">Product delivery</div><h4>Product scope &amp; development status</h4><p>High-level scope and validation principles.</p></a>
+      <a class="rel-card" href="#workflows" data-portfolio-click="click-vetdx-workflows" data-portfolio-title="Click: VetDx / workflows"><div class="rel-eyebrow">Process modelling</div><h4>Clinical workflow design</h4><p>Conceptual model and design objectives.</p></a>
+      <a class="rel-card" href="#sources" data-portfolio-click="click-vetdx-sources" data-portfolio-title="Click: VetDx / sources"><div class="rel-eyebrow">Knowledge governance</div><h4>Knowledge &amp; Source Register</h4><p>Register structure and review principles.</p></a>
+      <a class="rel-card" href="#traceability" data-portfolio-click="click-vetdx-traceability" data-portfolio-title="Click: VetDx / traceability"><div class="rel-eyebrow">Requirements engineering</div><h4>Requirements &amp; traceability</h4><p>Illustrative requirements and acceptance criteria.</p></a>
+      <a class="rel-card" href="#prototype" data-portfolio-click="click-vetdx-prototype" data-portfolio-title="Click: VetDx / prototype"><div class="rel-eyebrow">Functional design</div><h4>Interactive Prototype</h4><p>Prototype demonstration on request.</p></a>
+      <a class="rel-card" href="#roadmap" data-portfolio-click="click-vetdx-roadmap" data-portfolio-title="Click: VetDx / roadmap"><div class="rel-eyebrow">Product delivery</div><h4>Product scope &amp; development status</h4><p>High-level scope and validation principles.</p></a>
     </div>
   </section>
 
-  <section id="workflows">
+  <section id="workflows" data-portfolio-view="view-vetdx-workflows" data-portfolio-title="vetdx: Clinical workflow design">
     <h2><span class="sec-num">04</span>Clinical workflow design</h2>
     <p>I modelled clinical activities and information flows with a domain expert to establish functional boundaries, identify information needs and support continuity of care. The conceptual overview below illustrates the scope of the analysis, rather than the detailed product workflow.</p>
     <figure class="vet-figure" aria-label="Conceptual overview from clinical information through clinician assessment to documentation and follow-up">
@@ -274,7 +274,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p>Detailed process models, exception paths and information lifecycle specifications are not published.</p>
   </section>
 
-  <section id="sources">
+  <section id="sources" data-portfolio-view="view-vetdx-sources" data-portfolio-title="vetdx: Knowledge &amp; Source Register">
     <h2><span class="sec-num">05</span>Knowledge &amp; Source Register</h2>
     <p>I established a structured register to document the provenance, applicability, review status and usage rights of candidate knowledge sources. The register distinguishes availability of a source from eligibility for use in clinical software.</p>
     <div class="vet-table"><table class="artefact-table">
@@ -289,7 +289,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p>Specific references, clinical rule mappings and internal release criteria remain private. Technical implementation does not establish clinical validation.</p>
   </section>
 
-  <section id="traceability">
+  <section id="traceability" data-portfolio-view="view-vetdx-traceability" data-portfolio-title="vetdx: Requirements &amp; traceability">
     <h2><span class="sec-num">06</span>Requirements &amp; traceability</h2>
     <p>I link business needs to requirements, expected system behaviour, acceptance criteria and validation status. The generic examples below illustrate the specification approach; they do not reproduce the internal product baseline or represent executed acceptance tests.</p>
     <div class="vet-table"><table class="artefact-table">
@@ -302,7 +302,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p>The full traceability matrix, internal identifiers, decision records and detailed scenarios are retained outside the public portfolio.</p>
   </section>
 
-  <section id="prototype">
+  <section id="prototype" data-portfolio-view="view-vetdx-prototype" data-portfolio-title="vetdx: Interactive prototype">
     <h2><span class="sec-num">07</span>Interactive Prototype &amp; UX Design</h2>
     <p>I use Google Stitch to explore interface concepts, test functional assumptions and translate requirements into reviewable designs. The prototype uses synthetic data and simulated interactions; it is not intended for clinical use.</p>
     <p>A guided demonstration may be arranged following an individual access request.</p>
@@ -323,7 +323,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </div>
   </section>
 
-  <section id="roadmap">
+  <section id="roadmap" data-portfolio-view="view-vetdx-roadmap" data-portfolio-title="vetdx: Product scope &amp; development status">
     <h2><span class="sec-num">08</span>Product scope &amp; development status</h2>
     <p>VetDx is an independent product initiative focused on veterinary clinical information management and clinician-led decision support. Development and functional prototyping are ongoing; future AI-assisted clinical capabilities require independent validation before clinical use. The detailed implementation sequence, dependencies and release plan remain private.</p>
     <div class="split">
@@ -336,8 +336,8 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
   </section>
 
   <div class="related"><h3>Related professional work</h3><div class="rel-grid">
-    <a class="rel-card" href="case-study-course-session-duplication.html"><div class="rel-eyebrow">Professional case study · B2B SaaS</div><h4>Course and Session Duplication</h4><p>Requirements engineering, business rules, system behaviour and acceptance criteria.</p></a>
-    <a class="rel-card" href="index.html#capabilities"><div class="rel-eyebrow">Portfolio</div><h4>Selected Projects &amp; Deliverables</h4><p>Case studies and reusable requirements artefacts.</p></a>
+    <a class="rel-card" href="case-study-course-session-duplication.html" data-portfolio-click="click-duplication" data-portfolio-title="Click: Course and Session Duplication"><div class="rel-eyebrow">Professional case study · B2B SaaS</div><h4>Course and Session Duplication</h4><p>Requirements engineering, business rules, system behaviour and acceptance criteria.</p></a>
+    <a class="rel-card" href="index.html#capabilities" data-portfolio-click="click-home-capabilities" data-portfolio-title="Click: Home / capabilities"><div class="rel-eyebrow">Portfolio</div><h4>Selected Projects &amp; Deliverables</h4><p>Case studies and reusable requirements artefacts.</p></a>
   </div></div>
 </main>
 <footer>Elena Ticca · Senior Business Analyst · Requirements Engineering · Product &amp; Consulting</footer>
@@ -354,6 +354,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
  open.addEventListener('click',function(){
   if(submitted||busy)return;
   form.hidden=false;open.setAttribute('aria-expanded','true');field.focus();
+  window.portfolioTrack?.('vetdx-access-form-open','VetDx: access form opened');
  });
  cancel.addEventListener('click',function(){
   if(busy)return;
@@ -371,7 +372,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
    try{result=await response.json()}catch(parseError){throw new Error('INVALID_RESPONSE')}
    if(response.status===429)throw new Error('RATE_LIMIT');
    if(!response.ok||!result||result.ok!==true||(Array.isArray(result.errors)&&result.errors.length))throw new Error('SERVICE_REJECTED');
-   submitted=true;form.hidden=true;open.disabled=true;open.setAttribute('aria-expanded','false');open.textContent='Access request sent — awaiting approval';
+   submitted=true;window.portfolioTrack?.('vetdx-access-request-success','VetDx: access request accepted by form service');form.hidden=true;open.disabled=true;open.setAttribute('aria-expanded','false');open.textContent='Access request sent — awaiting approval';
    status.dataset.state='success';status.textContent='Thank you. Your request has been submitted. I will contact you by email if access is approved.';
    form.reset();status.setAttribute('tabindex','-1');status.focus();
   }catch(err){
