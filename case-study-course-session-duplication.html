@@ -227,14 +227,14 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-duplication-case-overview" data-portfolio-title="duplication: Case overview">
     <h2><span class="sec-num">01</span>Case overview</h2>
-    <p>A B2B SaaS LMS supported scheduled training courses made up of individual sessions, each with its own date, location, and assigned trainer. Organisations running recurring programmes had to rebuild every new edition manually, course settings and sessions alike.</p>
-    <p>The work covered the analysis and specification of a duplication capability: defining what could be copied, what had to be excluded, who was allowed to perform the action, how the system should behave at each step, and what should happen when something went wrong partway through.</p>
+    <p>A B2B SaaS learning management system (LMS) supported scheduled training courses with individual sessions, each with a date, location and assigned trainer. Organisations running recurring programmes had to recreate the course settings and sessions for every new edition.</p>
+    <p>I analysed and specified a duplication capability: what could be copied, what must be excluded, who could perform the action and how the system should behave at each step, including when an operation fails.</p>
   </section>
 
   <section data-portfolio-view="view-duplication-business-problem" data-portfolio-title="duplication: Business problem">
     <h2><span class="sec-num">02</span>Business problem</h2>
     <p>Administrators creating a new course similar to an existing one had to recreate all settings and every session from scratch. No duplication capability existed for this course type, although comparable mechanisms already existed elsewhere on the platform.</p>
-    <p>The consequences were operational rather than technical: configuration time that scaled linearly with the number of sessions, inconsistency between editions of the same programme, and a rising chance of manual error as programme volume grew.</p>
+    <p>The main problems were operational: each additional session increased configuration time, programme editions could become inconsistent, and more manual work increased the risk of errors.</p>
     <h3>Expected value</h3>
     <ul>
       <li>Reduced setup time when configuring recurring course editions</li>
@@ -261,8 +261,8 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-duplication-analysis-approach" data-portfolio-title="duplication: Analysis approach">
     <h2><span class="sec-num">04</span>Analysis approach</h2>
-    <p>The central difficulty was not building a copy function. It was deciding precisely what a copy should mean in a system where course data and learner data are entangled.</p>
-    <p>Duplicating a course naively would carry across learner registrations and historical records, producing a new course populated with people who never enrolled in it. The analysis therefore started from the exclusions and worked outwards.</p>
+    <p>The main challenge was not the copy function itself. It was deciding exactly which data to copy in a system where course configuration and learner records are closely related.</p>
+    <p>Copying all course data would also copy learner registrations and historical records, creating a course with learners who never enrolled in it. I therefore started by identifying which data must not be copied.</p>
     <ol>
       <li>Separated course configuration from learner-generated data, and drew the boundary between them</li>
       <li>Mapped the administrator's journey as a stepped flow with an explicit review point before course creation is initiated</li>
@@ -275,8 +275,8 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
   <section>
     <h3>Decision rationale and boundaries</h3>
     <p>The specification separates reusable course configuration from learner history. This allows administrators to reuse a programme structure without carrying registrations or completion records into a new edition.</p>
-    <p>Three duplication modes provide control over how much structure is reused. On partial failure, preserving the course and successful sessions avoids discarding completed work; the corresponding obligation is to identify the missing sessions explicitly.</p>
-    <p>Archived-session eligibility, naming behaviour and the course state after partial failure remain open product decisions. The portfolio review also identifies unresolved selection-state, all-sessions-failed, performance and recovery behaviour.</p>
+    <p>Three duplication modes let administrators choose how much of the course to reuse. When some sessions succeed and others fail, the system preserves the course and successful sessions and explicitly reports the failed sessions.</p>
+    <p>Archived-session eligibility, course naming and the course state after partial success remain open product decisions. This portfolio review also identifies open questions about selection state, the failure of all requested sessions, performance and recovery.</p>
   </section>
   <section data-portfolio-view="view-duplication-scope-and-explicit-exclusions" data-portfolio-title="duplication: Scope and explicit exclusions">
     <h2><span class="sec-num">05</span>Scope and explicit exclusions</h2>
@@ -344,7 +344,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
         <tr><td class="id-cell">FR-06</td><td>When some requested sessions succeed and others fail, the system preserves the created course and successful sessions and reports the failures</td></tr>
       </tbody>
     </table>
-    <p>Non-functional requirements covered responsiveness under normal load, persistence of successful records after partial failures, server-side permission enforcement, and verified immutability of the source course.</p>
+    <p>Non-functional requirements address performance under normal load, retention of successful records after partial success, server-side permission checks and protection of the source course from changes.</p>
   </section>
 
   <section data-portfolio-view="view-duplication-acceptance-criteria" data-portfolio-title="duplication: Acceptance criteria">
@@ -364,7 +364,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-duplication-edge-cases-and-partial-failure-considerations" data-portfolio-title="duplication: Edge cases and partial-failure considerations">
     <h2><span class="sec-num">10</span>Edge cases and partial-failure considerations</h2>
-    <p>Most of the analytical effort went here. The straightforward path was quick to specify; the exceptions determined whether the feature would be trustworthy.</p>
+    <p>Most of the analysis focused on exceptions. The main success path was relatively simple, but failure handling was essential to making the feature reliable.</p>
     <ul>
       <li><strong>Partial failure.</strong> If some sessions fail while others succeed, the course is still created and the administrator is told exactly which sessions were not copied. Silent failure was explicitly rejected.</li>
       <li><strong>Permission lost before execution.</strong> Final server-side authorisation must reject the operation before creating new data.</li>
@@ -373,7 +373,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
       <li><strong>Validation failure.</strong> Field-level errors are shown and progression is blocked before anything is created.</li>
       <li><strong>No sessions available.</strong> An explanatory empty state, rather than an empty list with no context.</li>
     </ul>
-    <h3>Open decisions and verification gaps</h3><p>The first three items reflect the open product decisions documented in the case. The remaining items consolidate unresolved or newly identified specification gaps in this portfolio review; they are not claimed to have been historical decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Open question</th><th scope="col">Related requirements</th></tr></thead><tbody>
+    <h3>Open decisions and verification gaps</h3><p>The first three items reflect the open product decisions documented in the case. The remaining items are unresolved or newly identified gaps from this portfolio review, not additional historical decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Open question</th><th scope="col">Related requirements</th></tr></thead><tbody>
 <tr><td class="id-cell">OI-01</td><td>Should archived sessions be eligible for selection and duplication?</td><td>FR-03 · FR-04</td></tr>
 <tr><td class="id-cell">OI-02</td><td>Should the duplicated course name be editable in the review step, or auto-assigned?</td><td>FR-05</td></tr>
 <tr><td class="id-cell">OI-03</td><td>After partial success, should the created course be in draft or published state?</td><td>FR-06 · NFR-02</td></tr>
@@ -381,12 +381,12 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 <tr><td class="id-cell">OI-05</td><td>When returning to a previously selected duplication mode, should eligible prior selections be restored or reset?</td><td>FR-02 · FR-03 · FR-04</td></tr>
 <tr><td class="id-cell">OI-06</td><td>If the parent course is created but every requested session fails, should the course be retained, removed or handled through another recovery path? This includes a single requested session that fails.</td><td>FR-06 · BR-05 · NFR-02</td></tr>
 <tr><td class="id-cell">OI-07</td><td>How should the system reconcile an unknown execution outcome, communicate status and prevent unintended duplicate creation on retry?</td><td>FR-05 · FR-06 · NFR-02</td></tr>
-</tbody></table></div><p>All-sessions-failed is distinct from partial success and from failure before course creation. Recovery after an unknown outcome must not assume that nothing was persisted. The activity diagram illustrates resolved execution paths; the all-sessions-failed path remains subject to OI-06.</p>
+</tbody></table></div><p>Failure of every requested session differs from partial success and from failure before course creation. If the outcome is unknown, the system must not assume that nothing was saved. The activity diagram shows the documented execution paths; the outcome when every session fails remains open (OI-06).</p>
   </section>
 
   <section data-portfolio-view="view-duplication-two-documentation-approaches" data-portfolio-title="duplication: Two documentation approaches">
     <h2><span class="sec-num">11</span>Two documentation approaches</h2>
-    <p>The same scenario is documented twice, to show how requirements structure changes with delivery context rather than with content.</p>
+    <p>Both specifications describe the same scenario. They show how requirements documentation changes to suit different delivery contexts.</p>
     <p>The <strong>product delivery specification</strong> is the applied artefact: requirement descriptions paired with interface behaviour, validation rules, and edge cases, written for a cross-functional team working in iterative cycles.</p>
     <p>The <strong>formal requirements specification</strong> adapts the same professional case for an enterprise or client-facing setting, using normative statements, rationale, fit criteria, a use case model and traceability across rules, scenarios and acceptance criteria.</p>
     
