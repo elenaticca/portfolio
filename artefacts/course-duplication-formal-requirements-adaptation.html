@@ -284,7 +284,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
         <tr><td class="id-cell">BR-02</td><td>Source course data must remain unchanged after duplication</td><td>Data integrity and non-regression for learners already enrolled</td></tr>
         <tr><td class="id-cell">BR-03</td><td>Only users with management permissions may initiate duplication</td><td>Access control and data security</td></tr>
         <tr><td class="id-cell">BR-04</td><td>The capability is available exclusively for the applicable course type</td><td>Scope boundary; other course types have separate mechanisms</td></tr>
-        <tr><td class="id-cell">BR-05</td><td>On partial failure, the course must still be created</td><td>Prevents total loss of work; failed sessions are surfaced to the administrator</td></tr>
+        <tr><td class="id-cell">BR-05</td><td>On partial success, the created course and successful sessions must be preserved, and failed sessions reported</td><td>Prevents total loss of work; failed sessions are surfaced to the administrator</td></tr>
       </tbody>
     </table>
   </section>
@@ -323,7 +323,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
         <div class="req-row"><div class="req-label">Statement</div><div class="req-val">The system SHALL allow the administrator to select among three duplication modes: course only, course with all sessions, or course with selected sessions.</div></div>
         <div class="req-row"><div class="req-label">Rationale</div><div class="req-val">Provides granular control over what is duplicated based on programme needs</div></div>
         <div class="req-row"><div class="req-label">Priority</div><div class="req-val">High</div></div>
-        <div class="req-row"><div class="req-label">Fit criterion</div><div class="req-val">In step 1, the administrator selects one of three options; the selection determines the behaviour of subsequent steps.</div></div>
+        <div class="req-row"><div class="req-label">Fit criterion</div><div class="req-val">In step 1, the administrator selects one of three options; the selection determines subsequent steps. On a mode change, the current selection is revalidated before review. Restoration versus reset of prior selections is pending OI-05.</div></div>
         <div class="req-row"><div class="req-label">Dependencies</div><div class="req-val">FR-01 · BR-01 · CON-03</div></div>
       </div>
     </div>
@@ -342,10 +342,10 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <div class="req">
       <div class="req-head"><span class="req-id">FR-04</span><span class="req-title">Validate data before confirmation</span></div>
       <div class="req-body">
-        <div class="req-row"><div class="req-label">Statement</div><div class="req-val">The system SHALL validate duplication data before allowing final confirmation.</div></div>
+        <div class="req-row"><div class="req-label">Statement</div><div class="req-val">The system SHALL validate the selected mode and session eligibility before review and revalidate the data, current source eligibility and authorisation before executing creation.</div></div>
         <div class="req-row"><div class="req-label">Rationale</div><div class="req-val">Prevent creation of courses or sessions with inconsistent or invalid data</div></div>
         <div class="req-row"><div class="req-label">Priority</div><div class="req-val">High</div></div>
-        <div class="req-row"><div class="req-label">Fit criterion</div><div class="req-val">If validation fails, the system shows field-level errors and blocks progression to the review step; no data is created.</div></div>
+        <div class="req-row"><div class="req-label">Fit criterion</div><div class="req-val">If selection validation fails, progression to review is blocked. If final validation fails, execution is blocked. Specific errors are shown and no course or sessions are created.</div></div>
         <div class="req-row"><div class="req-label">Dependencies</div><div class="req-val">FR-02 · FR-03 · CON-03</div></div>
       </div>
     </div>
@@ -356,7 +356,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
         <div class="req-row"><div class="req-label">Statement</div><div class="req-val">The system SHALL present a summary of what will be duplicated before executing the operation.</div></div>
         <div class="req-row"><div class="req-label">Rationale</div><div class="req-val">Ensures full administrator awareness before course creation is initiated (CON-03)</div></div>
         <div class="req-row"><div class="req-label">Priority</div><div class="req-val">High</div></div>
-        <div class="req-row"><div class="req-label">Fit criterion</div><div class="req-val">The review step shows the new course name and the list of included sessions; the administrator can confirm or navigate back.</div></div>
+        <div class="req-row"><div class="req-label">Fit criterion</div><div class="req-val">The review step shows the proposed new course name and included sessions; the administrator can confirm, navigate back or cancel without creating data. Name-editing behaviour is pending OI-02.</div></div>
         <div class="req-row"><div class="req-label">Dependencies</div><div class="req-val">FR-04 · BR-02 · CON-03</div></div>
       </div>
     </div>
@@ -364,10 +364,10 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <div class="req">
       <div class="req-head"><span class="req-id">FR-06</span><span class="req-title">Handle partial duplication</span></div>
       <div class="req-body">
-        <div class="req-row"><div class="req-label">Statement</div><div class="req-val">The system SHALL complete course creation even if one or more sessions fail to duplicate, notifying the administrator of the sessions not copied.</div></div>
+        <div class="req-row"><div class="req-label">Statement</div><div class="req-val">If the parent course is created and some requested sessions succeed while others fail, the system SHALL preserve the course and successful sessions and notify the administrator of the failed sessions. The all-sessions-failed outcome is not yet agreed (OI-06).</div></div>
         <div class="req-row"><div class="req-label">Rationale</div><div class="req-val">BR-05: avoids total loss of work in case of partial session failures</div></div>
         <div class="req-row"><div class="req-label">Priority</div><div class="req-val">High</div></div>
-        <div class="req-row"><div class="req-label">Fit criterion</div><div class="req-val">On partial failure, the course is created and a warning lists the sessions not duplicated; no failed session is silently ignored.</div></div>
+        <div class="req-row"><div class="req-label">Fit criterion</div><div class="req-val">For partial success, the parent course and successful sessions remain persisted and a warning identifies all failed sessions. Course disposition when all requested sessions fail is pending OI-06.</div></div>
         <div class="req-row"><div class="req-label">Dependencies</div><div class="req-val">BR-05 · FR-05</div></div>
       </div>
     </div>
@@ -379,9 +379,9 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
       <thead><tr><th>ID</th><th>Category</th><th>Statement</th><th>Fit criterion</th></tr></thead>
       <tbody>
         <tr><td class="id-cell">NFR-01</td><td>Performance</td><td>The system SHALL complete duplication within an acceptable time for the user</td><td><strong>TBD</strong> — a measurable target is not yet agreed. Before formal approval, the threshold and its test conditions must be defined: course size, number of sessions, and expected concurrent load. The requirement is not yet verifiable until these values are set (see OI-04).</td></tr>
-        <tr><td class="id-cell">NFR-02</td><td>Reliability</td><td>A partial session failure SHALL NOT discard the course or the sessions already created</td><td>On a session error, the parent course and any already-duplicated sessions remain persisted and are not discarded; the failed sessions are reported to the administrator. This covers persistence and partial-success handling only; automatic retry or transactional recovery is not claimed.</td></tr>
+        <tr><td class="id-cell">NFR-02</td><td>Reliability</td><td>Partial success SHALL NOT discard the created course or successfully duplicated sessions</td><td>Where some requested sessions succeed and others fail, the created parent course and successful sessions remain persisted and failures are reported. All-sessions-failed and unknown-outcome recovery are pending OI-06 and OI-07.</td></tr>
         <tr><td class="id-cell">NFR-03</td><td>Security</td><td>Only users with management permission SHALL execute duplication</td><td>Requests without the required permission are rejected; the check is performed server-side</td></tr>
-        <tr><td class="id-cell">NFR-04</td><td>Data integrity</td><td>The source course SHALL NOT be modified during or after duplication</td><td>All source course fields verified unchanged post-duplication</td></tr>
+        <tr><td class="id-cell">NFR-04</td><td>Data integrity</td><td>The source course SHALL NOT be modified during or after duplication</td><td>Compare the source course and related source records before and after complete or partial success; verify they remain unchanged.</td></tr>
       </tbody>
     </table>
   </section>
@@ -395,26 +395,36 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
         <div class="req-row"><div class="req-label">Primary actor</div><div class="req-val">Administrator</div></div>
         <div class="req-row"><div class="req-label">Preconditions</div><div class="req-val">The course exists; the user holds management permissions; the course is of the applicable type</div></div>
         <div class="req-row"><div class="req-label">Trigger</div><div class="req-val">Administrator selects "Duplicate" from the course action menu</div></div>
-        <div class="req-row"><div class="req-label">Main scenario</div><div class="req-val">1. Administrator selects "Duplicate" · 2. System opens the modal stepper · 3. Administrator selects duplication type · 4. If subset mode: administrator selects sessions · 5. System validates the selection · 6. System presents the review summary · 7. Administrator confirms · 8. System creates the new course with the selected sessions · 9. System shows a success notification linking to the new course</div></div>
+        <div class="req-row"><div class="req-label">Main scenario</div><div class="req-val">1. Administrator selects "Duplicate" · 2. System opens the modal stepper · 3. Administrator selects duplication type · 4. If subset mode: administrator selects sessions · 5. System validates the selection · 6. System presents the review summary · 7. Administrator confirms; system revalidates selection, permission and source eligibility · 8. System creates the new course with the selected sessions · 9. System shows a success notification linking to the new course</div></div>
         <div class="req-row"><div class="req-label">Alternative flows</div><div class="req-val"><strong>AF-01 Course only:</strong> step 4 is skipped; only metadata is duplicated. <strong>AF-02 All sessions:</strong> step 4 is skipped; all sessions are included automatically.</div></div>
-        <div class="req-row"><div class="req-label">Exception flows</div><div class="req-val"><strong>EF-01 Permission denied:</strong> operation blocked; no data created. <strong>EF-02 Validation failure:</strong> field-level errors shown; progression blocked. <strong>EF-03 Source deleted mid-flow:</strong> hard error; modal closed; no data created. <strong>EF-04 Partial failure:</strong> course created; warning lists failed sessions.</div></div>
-        <div class="req-row"><div class="req-label">Postconditions</div><div class="req-val"><strong>Complete success:</strong> a new independent course is created with all requested sessions; the source course remains unchanged. <strong>Partial success (EF-04, BR-05):</strong> the new course is created with the successfully duplicated sessions, and the sessions that failed are explicitly reported to the administrator; the source course remains unchanged. <strong>Failure before creation:</strong> no new course is created; the source course remains unchanged. <strong>Unknown execution outcome:</strong> after a timeout or connection loss, the system must not assume that no data was persisted. Recovery and retry behaviour require product and technical clarification.</div></div>
+        <div class="req-row"><div class="req-label">Exception flows</div><div class="req-val"><strong>EF-01 Permission denied:</strong> operation blocked; no data created. <strong>EF-02 Validation failure:</strong> field-level errors shown; progression blocked. <strong>EF-03 Source deleted before execution:</strong> hard error; modal closed; no new data created. <strong>EF-04 Partial success:</strong> preserve created course and successful sessions; warning lists failures. <strong>EF-05 All requested sessions fail:</strong> course disposition and recovery pending OI-06. <strong>EF-06 Unknown execution outcome:</strong> do not assume no persistence; reconciliation and retry pending OI-07.</div></div>
+        <div class="req-row"><div class="req-label">Postconditions</div><div class="req-val"><strong>Complete success:</strong> a new independent course is created with all requested sessions; the source course remains unchanged. <strong>Partial success (EF-04, BR-05):</strong> the new course is created with the successfully duplicated sessions, and the sessions that failed are explicitly reported to the administrator; the source course remains unchanged. <strong>Failure before creation:</strong> no new course is created; the source course remains unchanged. <strong>Unknown execution outcome:</strong> after a timeout or connection loss, the system must not assume that no data was persisted. Recovery and retry behaviour require product and technical clarification (OI-07). <strong>All requested sessions fail after course creation:</strong> postconditions pending OI-06.</div></div>
       </div>
     </div>
   </section>
 
   <section data-portfolio-view="view-formal-example-scenarios" data-portfolio-title="formal-example: Scenarios">
     <h2><span class="sec-num">§10</span>Scenarios</h2>
-    <table>
-      <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-      <tbody>
-        <tr><td class="id-cell">S-01</td><td>An authorised administrator is viewing a course with several active sessions</td><td>They duplicate it including all sessions</td><td>A new course is created with all sessions duplicated; source unchanged</td></tr>
-        <tr><td class="id-cell">S-02</td><td>An authorised administrator is viewing a course with multiple sessions</td><td>They choose subset mode, select some sessions, and confirm</td><td>Only the selected sessions are present in the new course</td></tr>
-        <tr><td class="id-cell">S-03</td><td>An administrator is viewing a course with sessions</td><td>They choose course only and confirm</td><td>A new course is created with no sessions; metadata copied from source</td></tr>
-        <tr><td class="id-cell">S-04</td><td>Duplication is initiated with all sessions; one becomes unavailable during creation</td><td>The system attempts all sessions and one fails</td><td>The course is created with the successful sessions; a warning identifies the failed one</td></tr>
-        <tr><td class="id-cell">S-05</td><td>A user without management permissions accesses a course page</td><td>They attempt to initiate duplication</td><td>The operation is blocked with an access denied message; no data created</td></tr>
-      </tbody>
-    </table>
+<p class="guide">Portfolio review: the additional scenarios and open issues below make the specification more explicit. They are illustrative test designs, not executed tests or a record of additional historical product decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Given</th><th scope="col">When</th><th scope="col">Then</th><th scope="col">Planned test</th></tr></thead><tbody>
+<tr><td class="id-cell">S-01</td><td>An authorised administrator views an eligible course with multiple eligible sessions</td><td>They confirm duplication with all sessions</td><td>A new independent course contains all requested sessions; the source is unchanged</td><td>TC-01</td></tr>
+<tr><td class="id-cell">S-02</td><td>An authorised administrator views a course with multiple eligible sessions</td><td>They select a subset and confirm</td><td>Only the selected sessions appear in the new course</td><td>TC-02</td></tr>
+<tr><td class="id-cell">S-03</td><td>An authorised administrator views a course with sessions</td><td>They select course only and confirm</td><td>The new course contains the copied configuration but no sessions</td><td>TC-03</td></tr>
+<tr><td class="id-cell">S-04</td><td>A parent course is created and multiple sessions are requested</td><td>At least one session succeeds and at least one fails</td><td>The course and successful sessions remain; a warning identifies the failed sessions</td><td>TC-04</td></tr>
+<tr><td class="id-cell">S-05</td><td>A user lacks course management permission</td><td>They attempt to initiate duplication</td><td>The operation is blocked; no new data is created</td><td>TC-05</td></tr>
+<tr><td class="id-cell">S-06</td><td>The selection is invalid, including subset mode with no eligible selection</td><td>The administrator attempts to proceed to review, or confirms a selection that fails final validation</td><td>Specific validation errors are shown; progression or execution is blocked; no course or sessions are created</td><td>TC-06</td></tr>
+<tr><td class="id-cell">S-07</td><td>An authorised administrator has reached review but their permission is revoked before execution</td><td>They confirm</td><td>The server rejects the operation; no new course or sessions are created</td><td>TC-07</td></tr>
+<tr><td class="id-cell">S-08</td><td>The source course is deleted before execution</td><td>The administrator attempts to continue or confirm</td><td>The flow terminates with an error; no new course or sessions are created</td><td>TC-08</td></tr>
+<tr><td class="id-cell">S-09</td><td>The administrator has a valid duplication selection</td><td>They reach review and then cancel without confirming</td><td>The review accurately describes the proposed course and included sessions; cancellation creates no data</td><td>TC-09</td></tr>
+<tr><td class="id-cell">S-10</td><td>A request to execute duplication lacks the required permission</td><td>The request is submitted directly to the server</td><td>The server rejects it; no new course or sessions are created</td><td>TC-10</td></tr>
+<tr><td class="id-cell">S-11</td><td>A source course has configuration, sessions and learner history</td><td>Duplication completes or partially succeeds</td><td>Source course and related source records remain unchanged; learner registrations, attendance and historical completion data are not copied</td><td>TC-11</td></tr>
+<tr><td class="id-cell">S-12</td><td>The administrator has confirmed duplication</td><td>A timeout or connection loss occurs before the result is known</td><td>Do not infer that no data was created. Reconciliation, messaging and retry criteria are pending OI-07.</td><td>TC-12 · Blocked</td></tr>
+<tr><td class="id-cell">S-13</td><td>The parent course is created and at least one session is requested</td><td>Every requested session fails</td><td>Course disposition, reporting and recovery criteria are pending OI-06.</td><td>TC-13 · Blocked</td></tr>
+<tr><td class="id-cell">S-14</td><td>Course size, session count and load are specified</td><td>Duplication performance is measured under the agreed conditions</td><td>Acceptance threshold and test conditions are pending OI-04.</td><td>TC-14 · Blocked</td></tr>
+<tr><td class="id-cell">S-15</td><td>The administrator selected sessions and returns to change the duplication mode</td><td>They proceed to review again</td><td>The selection must be validated against the current mode. Whether prior selections are restored or reset is pending OI-05.</td><td>TC-15</td></tr>
+<tr><td class="id-cell">S-16</td><td>The source course is of an ineligible course type</td><td>A user attempts to initiate duplication</td><td>The capability is not available for that course type; the operation is not executed</td><td>TC-16</td></tr>
+<tr><td class="id-cell">S-17</td><td>An authorised administrator views an eligible existing course</td><td>They select Duplicate</td><td>The duplication stepper opens</td><td>TC-17</td></tr>
+<tr><td class="id-cell">S-18</td><td>A previously selected session becomes unavailable during selection</td><td>The system updates selection eligibility</td><td>The invalid selection is excluded and an inline explanation is shown; an invalid subset cannot progress</td><td>TC-18</td></tr>
+</tbody></table></div>
   </section>
 
   <section data-portfolio-view="view-formal-example-system-modelling" data-portfolio-title="formal-example: System modelling">
@@ -428,32 +438,39 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-formal-example-traceability-matrix" data-portfolio-title="formal-example: Traceability matrix">
     <h2><span class="sec-num">§12</span>Traceability matrix</h2>
-    <table>
-      <thead><tr><th>Requirement</th><th>Business rule</th><th>Use case</th><th>Scenario</th></tr></thead>
-      <tbody>
-        <tr><td class="id-cell">FR-01</td><td class="id-cell">BR-03 · BR-04</td><td>UC-01</td><td>S-01 · S-05</td></tr>
-        <tr><td class="id-cell">FR-02</td><td class="id-cell">BR-01 · BR-04</td><td>UC-01</td><td>S-01 · S-02 · S-03</td></tr>
-        <tr><td class="id-cell">FR-03</td><td class="id-cell">BR-01</td><td>UC-01</td><td>S-02</td></tr>
-        <tr><td class="id-cell">FR-04</td><td class="id-cell">BR-02</td><td>UC-01</td><td>S-01 · S-02</td></tr>
-        <tr><td class="id-cell">FR-05</td><td class="id-cell">BR-02 · BR-05</td><td>UC-01</td><td>S-01 · S-02 · S-03</td></tr>
-        <tr><td class="id-cell">FR-06</td><td class="id-cell">BR-05</td><td>UC-01 (EF-04)</td><td>S-04</td></tr>
-      </tbody>
-    </table>
+<p>Coverage for all six functional and four non-functional requirements in this example. UC-01 is the common use case. Test identifiers refer to the proposed test designs in §10, not executed test results. A linked open issue identifies an unresolved part of coverage; a mapping is not proof of acceptance.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">Requirement</th><th scope="col">Related rules / constraints</th><th scope="col">Scenarios (UC-01)</th><th scope="col">Acceptance criteria</th><th scope="col">Planned tests</th><th scope="col">Open issues</th></tr></thead><tbody>
+<tr><td class="id-cell">FR-01</td><td>BR-03 · BR-04 · CON-01</td><td>S-05 · S-07 · S-08 · S-16 · S-17</td><td>AC-05 · AC-08 · AC-09 · AC-13 · AC-14</td><td>TC-05 · TC-07 · TC-08 · TC-16 · TC-17</td><td>—</td></tr>
+<tr><td class="id-cell">FR-02</td><td>BR-01 · BR-04 · CON-03</td><td>S-01 · S-02 · S-03 · S-15</td><td>AC-01 · AC-02 · AC-03 · AC-12</td><td>TC-01 · TC-02 · TC-03 · TC-15</td><td>OI-05</td></tr>
+<tr><td class="id-cell">FR-03</td><td>BR-01 · CON-03</td><td>S-02 · S-06 · S-15 · S-18</td><td>AC-02 · AC-07 · AC-12 · AC-15</td><td>TC-02 · TC-06 · TC-15 · TC-18</td><td>OI-01 · OI-05</td></tr>
+<tr><td class="id-cell">FR-04</td><td>FR-02 · FR-03 · CON-03</td><td>S-06 · S-07 · S-08 · S-15 · S-18</td><td>AC-07 · AC-08 · AC-09 · AC-12 · AC-15</td><td>TC-06 · TC-07 · TC-08 · TC-15 · TC-18</td><td>OI-01 · OI-05</td></tr>
+<tr><td class="id-cell">FR-05</td><td>CON-03 · FR-04</td><td>S-01 · S-02 · S-03 · S-09 · S-12</td><td>AC-01 · AC-02 · AC-03 · AC-10</td><td>TC-01 · TC-02 · TC-03 · TC-09 · TC-12</td><td>OI-02 · OI-07</td></tr>
+<tr><td class="id-cell">FR-06</td><td>BR-05 · FR-05</td><td>S-04 · S-12 · S-13</td><td>AC-04</td><td>TC-04 · TC-12 · TC-13</td><td>OI-03 · OI-06 · OI-07</td></tr>
+<tr><td class="id-cell">NFR-01</td><td>Performance objective</td><td>S-14</td><td>—</td><td>TC-14</td><td>OI-04 — test blocked</td></tr>
+<tr><td class="id-cell">NFR-02</td><td>BR-05 · FR-06</td><td>S-04 · S-12 · S-13</td><td>AC-04</td><td>TC-04 · TC-12 · TC-13</td><td>OI-03 · OI-06 · OI-07</td></tr>
+<tr><td class="id-cell">NFR-03</td><td>BR-03 · CON-01</td><td>S-05 · S-07 · S-10</td><td>AC-05 · AC-08 · AC-11</td><td>TC-05 · TC-07 · TC-10</td><td>—</td></tr>
+<tr><td class="id-cell">NFR-04</td><td>BR-01 · BR-02 · CON-04</td><td>S-01 · S-04 · S-11</td><td>AC-01 · AC-04 · AC-06</td><td>TC-01 · TC-04 · TC-11</td><td>—</td></tr>
+</tbody></table></div>
   </section>
 
   <section data-portfolio-view="view-formal-example-acceptance-criteria" data-portfolio-title="formal-example: Acceptance criteria">
     <h2><span class="sec-num">§13</span>Acceptance criteria</h2>
-    <table>
-      <thead><tr><th>ID</th><th>Given</th><th>When</th><th>Then</th></tr></thead>
-      <tbody>
-        <tr><td class="id-cell">AC-01</td><td>Authorised administrator views a course</td><td>Confirms duplication with all sessions</td><td>New course created with all sessions; source unchanged</td></tr>
-        <tr><td class="id-cell">AC-02</td><td>Administrator selects subset mode</td><td>Selects a subset and confirms</td><td>Only selected sessions present in the new course</td></tr>
-        <tr><td class="id-cell">AC-03</td><td>Administrator selects course only</td><td>Confirms in the review step</td><td>New course created with no sessions</td></tr>
-        <tr><td class="id-cell">AC-04</td><td>Administrator initiates duplication; one session fails</td><td>The system processes all sessions</td><td>Course created; warning lists the failed session</td></tr>
-        <tr><td class="id-cell">AC-05</td><td>User without permissions</td><td>Attempts to initiate duplication</td><td>System blocks with an error; no data created</td></tr>
-        <tr><td class="id-cell">AC-06</td><td>Any administrator completes a duplication</td><td>The operation is confirmed</td><td>All source course fields remain unchanged</td></tr>
-      </tbody>
-    </table>
+<p>Verifiable conditions for the documented behaviour. No criterion is treated as passed. Final criteria for unresolved behaviour and performance must be agreed before the relevant planned tests can be completed.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Scenario</th><th scope="col">Given</th><th scope="col">When</th><th scope="col">Then</th></tr></thead><tbody>
+<tr><td class="id-cell">AC-01</td><td>S-01</td><td>An authorised administrator views an eligible course with multiple eligible sessions</td><td>They confirm duplication with all sessions</td><td>A new independent course contains all requested sessions; the source is unchanged</td></tr>
+<tr><td class="id-cell">AC-02</td><td>S-02</td><td>An authorised administrator views a course with multiple eligible sessions</td><td>They select a subset and confirm</td><td>Only the selected sessions appear in the new course</td></tr>
+<tr><td class="id-cell">AC-03</td><td>S-03</td><td>An authorised administrator views a course with sessions</td><td>They select course only and confirm</td><td>The new course contains the copied configuration but no sessions</td></tr>
+<tr><td class="id-cell">AC-04</td><td>S-04</td><td>A parent course is created and multiple sessions are requested</td><td>At least one session succeeds and at least one fails</td><td>The course and successful sessions remain; a warning identifies the failed sessions</td></tr>
+<tr><td class="id-cell">AC-05</td><td>S-05</td><td>A user lacks course management permission</td><td>They attempt to initiate duplication</td><td>The operation is blocked; no new data is created</td></tr>
+<tr><td class="id-cell">AC-06</td><td>S-11</td><td>A source course has configuration, sessions and learner history</td><td>Duplication completes or partially succeeds</td><td>Source course and related source records remain unchanged; learner registrations, attendance and historical completion data are not copied</td></tr>
+<tr><td class="id-cell">AC-07</td><td>S-06</td><td>The selection is invalid, including subset mode with no eligible selection</td><td>The administrator attempts to proceed to review, or confirms a selection that fails final validation</td><td>Specific validation errors are shown; progression or execution is blocked; no course or sessions are created</td></tr>
+<tr><td class="id-cell">AC-08</td><td>S-07</td><td>An authorised administrator has reached review but their permission is revoked before execution</td><td>They confirm</td><td>The server rejects the operation; no new course or sessions are created</td></tr>
+<tr><td class="id-cell">AC-09</td><td>S-08</td><td>The source course is deleted before execution</td><td>The administrator attempts to continue or confirm</td><td>The flow terminates with an error; no new course or sessions are created</td></tr>
+<tr><td class="id-cell">AC-10</td><td>S-09</td><td>The administrator has a valid duplication selection</td><td>They reach review and then cancel without confirming</td><td>The review accurately describes the proposed course and included sessions; cancellation creates no data</td></tr>
+<tr><td class="id-cell">AC-11</td><td>S-10</td><td>A request to execute duplication lacks the required permission</td><td>The request is submitted directly to the server</td><td>The server rejects it; no new course or sessions are created</td></tr>
+<tr><td class="id-cell">AC-12</td><td>S-15</td><td>The administrator selected sessions and returns to change the duplication mode</td><td>They proceed to review again</td><td>The selection must be validated against the current mode. Whether prior selections are restored or reset is pending OI-05.</td></tr>
+<tr><td class="id-cell">AC-13</td><td>S-16</td><td>The source course is of an ineligible course type</td><td>A user attempts to initiate duplication</td><td>The capability is not available for that course type; the operation is not executed</td></tr>
+<tr><td class="id-cell">AC-14</td><td>S-17</td><td>An authorised administrator views an eligible existing course</td><td>They select Duplicate</td><td>The duplication stepper opens</td></tr>
+<tr><td class="id-cell">AC-15</td><td>S-18</td><td>A previously selected session becomes unavailable during selection</td><td>The system updates selection eligibility</td><td>The invalid selection is excluded and an inline explanation is shown; an invalid subset cannot progress</td></tr>
+</tbody></table></div><p><strong>Outstanding acceptance criteria:</strong> OI-01 to OI-07 must be resolved for the affected behaviour or performance targets; in particular TC-12, TC-13 and TC-14 are blocked. AC-12 verifies revalidation of the current selection, not the unresolved restoration/reset policy.</p>
   </section>
 
   <section data-portfolio-view="view-formal-example-risks" data-portfolio-title="formal-example: Risks">
@@ -461,7 +478,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <table>
       <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead>
       <tbody>
-        <tr><td>Data inconsistency from partial duplication</td><td>Medium</td><td>High</td><td>FR-06: explicit warning; missing sessions can be added manually</td></tr>
+        <tr><td>Data inconsistency from partial duplication</td><td>Medium</td><td>High</td><td>FR-06: preserve successful records and report failed sessions; follow-up recovery requires agreement</td></tr>
         <tr><td>Accidental modification of the source course</td><td>Low</td><td>High</td><td>NFR-04: integrity verification on all source fields post-duplication</td></tr>
         <tr><td>Performance degradation on courses with many sessions</td><td>Medium</td><td>Medium</td><td>NFR-01: load testing at the upper range of expected session counts</td></tr>
         <tr><td>Undefined eligibility of archived sessions</td><td>TBD — Not assessed</td><td>Medium</td><td>Open issue OI-01: product decision required before development</td></tr>
@@ -471,15 +488,15 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-formal-example-open-issues" data-portfolio-title="formal-example: Open issues">
     <h2><span class="sec-num">§15</span>Open issues</h2>
-    <table>
-      <thead><tr><th>ID</th><th>Issue</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td class="id-cell">OI-01</td><td>Should archived sessions be eligible for selection and duplication?</td><td>Open</td></tr>
-        <tr><td class="id-cell">OI-02</td><td>Should the duplicated course name be editable in the review step, or auto-assigned?</td><td>Open</td></tr>
-        <tr><td class="id-cell">OI-03</td><td>On partial failure, should the created course be in draft or published state?</td><td>Open</td></tr>
-        <tr><td class="id-cell">OI-04</td><td>What is the measurable performance threshold for NFR-01, and under what course size, session count, and load conditions?</td><td>Open</td></tr>
-      </tbody>
-    </table>
+<p class="guide">Portfolio review: the additional scenarios and open issues below make the specification more explicit. They are illustrative test designs, not executed tests or a record of additional historical product decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Issue</th><th scope="col">Related requirements</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><td class="id-cell">OI-01</td><td>Should archived sessions be eligible for selection and duplication?</td><td>FR-03 · FR-04</td><td>Open</td></tr>
+<tr><td class="id-cell">OI-02</td><td>Should the duplicated course name be editable in the review step, or auto-assigned?</td><td>FR-05</td><td>Open</td></tr>
+<tr><td class="id-cell">OI-03</td><td>After partial success, should the created course be in draft or published state?</td><td>FR-06 · NFR-02</td><td>Open</td></tr>
+<tr><td class="id-cell">OI-04</td><td>What is the measurable performance threshold, and under what course size, session count and concurrent load?</td><td>NFR-01</td><td>Open</td></tr>
+<tr><td class="id-cell">OI-05</td><td>When returning to a previously selected duplication mode, should eligible prior selections be restored or reset?</td><td>FR-02 · FR-03 · FR-04</td><td>Open</td></tr>
+<tr><td class="id-cell">OI-06</td><td>If the parent course is created but every requested session fails, should the course be retained, removed or handled through another recovery path? This includes a single requested session that fails.</td><td>FR-06 · BR-05 · NFR-02</td><td>Open</td></tr>
+<tr><td class="id-cell">OI-07</td><td>How should the system reconcile an unknown execution outcome, communicate status and prevent unintended duplicate creation on retry?</td><td>FR-05 · FR-06 · NFR-02</td><td>Open</td></tr>
+</tbody></table></div>
   </section>
 
   <div class="related">
