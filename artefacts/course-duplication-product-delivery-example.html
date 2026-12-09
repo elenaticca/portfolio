@@ -351,7 +351,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
         <div class="req-row"><div class="req-label">Description</div><div class="req-val">When the subset mode is active, step 2 displays all sessions of the source course with individual checkboxes.</div></div>
         <div class="req-row"><div class="req-label">UI behaviour</div><div class="req-val">Checkbox list showing name, date, location, and instructor per session, with a select all / deselect all control. "Next" is enabled only when at least one session is selected.</div></div>
         <div class="req-row"><div class="req-label">Validation</div><div class="req-val">At least one session must be selected. Sessions that are unavailable at the time the list loads are shown but disabled, so they cannot be selected.</div></div>
-        <div class="req-row"><div class="req-label">Edge cases</div><div class="req-val">No sessions available → empty state with an explanatory message. A session that was selectable but becomes unavailable during selection → its selection is invalidated and the session is excluded, with an inline explanation. Unavailable-at-load and becomes-unavailable-mid-flow are distinct states; archived sessions are treated separately (see §11).</div></div>
+        <div class="req-row"><div class="req-label">Edge cases</div><div class="req-val">No sessions available → empty state with an explanatory message. A session that was selectable but becomes unavailable during selection → its selection is invalidated and the session is excluded, with an inline explanation. A session that is unavailable when the list loads is different from one that becomes unavailable during selection. Archived sessions are treated separately (see §11).</div></div>
         <div class="req-row"><div class="req-label">Acceptance</div><div class="req-val"><em>Given</em> the administrator is in step 2 and the course has available sessions · <em>When</em> they select a subset · <em>Then</em> only the selected sessions are included</div></div>
       </div>
     </div>
@@ -369,7 +369,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </div>
   </section>
 
-  <section><h3>FR-06 · Handle partial duplication</h3><p>If the course is created and at least one requested session succeeds while another fails, preserve the created course and successful sessions, and identify failed sessions in a warning (AC-04). If every requested session fails, the course disposition and recovery behaviour remain open (OI-06). This is not a guarantee of automatic retry or transactional recovery.</p><h3>Quality constraints</h3><p>Server-side permission checks and source-data integrity are mandatory. Successful records must be preserved after partial session failure. The performance target is not yet agreed. Before approval, define a measurable threshold, course size, session count and load conditions.</p><p>FR-01–FR-06 and NFR-01–NFR-04 use the same IDs as the formal adaptation, which contains the shared acceptance criteria and traceability matrix. The additional coverage describes planned verification, not executed tests.</p></section>
+  <section><h3>FR-06 · Handle partial duplication</h3><p>If the course is created and at least one requested session succeeds while another fails, preserve the created course and successful sessions, and identify failed sessions in a warning (AC-04). If every requested session fails, the decision on what to do with the course and how to recover remains open (OI-06). This is not a guarantee of automatic retry or transactional recovery.</p><h3>Quality constraints</h3><p>Server-side permission checks and source-data integrity are mandatory. Successful records must be preserved after partial session failure. The performance target is not yet agreed. Before approval, define a measurable threshold, course size, session count and load conditions.</p><p>FR-01–FR-06 and NFR-01–NFR-04 use the same IDs as the formal adaptation, which contains the shared acceptance criteria and traceability matrix. The additional coverage describes planned verification, not executed tests.</p></section>
   <section data-portfolio-view="view-product-example-business-rules" data-portfolio-title="product-example: Business rules">
     <h2><span class="sec-num">07</span>Business rules</h2>
     <table>
@@ -409,8 +409,8 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
         <tr><td>Partial success (course created, some sessions succeed and some fail)</td><td>Per BR-05, the course remains created; successfully duplicated sessions are kept and a warning lists the sessions that were not copied</td></tr>
         <tr><td>Session unavailable during selection</td><td>Session is excluded from the selection; an inline notification is shown</td></tr>
         <tr><td>Source course deleted before execution</td><td>Hard error: close the modal and show an error on the page; no new course is created</td></tr>
-        <tr><td>All requested sessions fail after parent course creation</td><td>Course disposition and recovery behaviour are not yet agreed (OI-06). Do not classify this as ordinary partial success.</td></tr>
-        <tr><td>Timeout or uncertain execution status</td><td>The outcome may be indeterminate depending on how far execution progressed. Do not assume that no data was persisted; the recovery and retry behaviour must be agreed with Product and Engineering before implementation. Open technical and product decision (OI-07); no transactional guarantee is assumed.</td></tr>
+        <tr><td>All requested sessions fail after parent course creation</td><td>What to do with the course and how to recover are not yet agreed (OI-06). Do not classify this as ordinary partial success.</td></tr>
+        <tr><td>Timeout or uncertain execution status</td><td>The outcome may be unknown, depending on how far the operation progressed. Do not assume that no data was saved. Agree recovery and retry behaviour with Product and Engineering before implementation. Open technical and product decision (OI-07); no transactional guarantee is assumed.</td></tr>
       </tbody>
     </table>
   </section>
@@ -423,7 +423,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
       <li>Session selection: partial, full, and none attempted</li>
       <li>Validation: valid data, invalid data, unavailable sessions</li>
       <li>Partial success: some requested sessions succeed and some fail; verify retained records and the reported failures.</li>
-      <li>Pending decisions: all requested sessions fail (OI-06); timeout and reconciliation (OI-07); performance threshold (OI-04); restoration of selection state (OI-05).</li>
+      <li>Pending decisions: all requested sessions fail (OI-06); timeout and checking the execution outcome (OI-07); performance threshold (OI-04); restoration of selection state (OI-05).</li>
       <li>Negative checks: invalid selection, final validation, direct unauthorised execution, revoked permission, ineligible course type and cancellation.</li>
       <li>Concurrency: source course deleted while the flow is open</li>
       <li>UI states: loading, error, success, empty, partial warning</li>
@@ -440,7 +440,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 <tr><td class="id-cell">OI-04</td><td>What is the measurable performance threshold, and under what course size, session count and concurrent load?</td><td>NFR-01</td></tr>
 <tr><td class="id-cell">OI-05</td><td>When returning to a previously selected duplication mode, should eligible prior selections be restored or reset?</td><td>FR-02 · FR-03 · FR-04</td></tr>
 <tr><td class="id-cell">OI-06</td><td>If the parent course is created but every requested session fails, should the course be retained, removed or handled through another recovery path? This includes a single requested session that fails.</td><td>FR-06 · BR-05 · NFR-02</td></tr>
-<tr><td class="id-cell">OI-07</td><td>How should the system reconcile an unknown execution outcome, communicate status and prevent unintended duplicate creation on retry?</td><td>FR-05 · FR-06 · NFR-02</td></tr>
+<tr><td class="id-cell">OI-07</td><td>How should the system check what happened when the outcome is unknown, report the status and prevent unintended duplicates if the user retries?</td><td>FR-05 · FR-06 · NFR-02</td></tr>
 </tbody></table></div>
   </section>
 
