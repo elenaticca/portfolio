@@ -226,9 +226,9 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
   <section data-portfolio-view="view-product-example-overview" data-portfolio-title="product-example: Overview">
     <h2><span class="sec-num">01</span>Overview</h2>
     <h3>Goal</h3>
-    <p>Allow platform administrators to duplicate a scheduled training course, optionally including its associated sessions — all of them or a selected subset — removing the need to reconfigure recurring programmes by hand.</p>
+    <p>Allow platform administrators to duplicate a scheduled training course, either without sessions, with all sessions or with a selected subset. This removes the need to reconfigure recurring programmes manually.</p>
     <h3>Problem statement</h3>
-    <p>When an administrator needs a new course similar to an existing one, they must recreate all settings and sessions from scratch. No duplication capability exists for this course type, unlike other course types already supported by the platform. The result is operational inefficiency, error risk, and wasted configuration time.</p>
+    <p>Administrators creating a course based on an existing one must recreate its settings and sessions manually. Other course types support duplication, but this type does not. The extra work takes time and increases the risk of configuration errors.</p>
     <h3>Expected business value</h3>
     <ul>
       <li>Reduced course setup time for administrators</li>
@@ -369,7 +369,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     </div>
   </section>
 
-  <section><h3>FR-06 · Handle partial duplication</h3><p>If the course is created and at least one requested session succeeds while another fails, preserve the created course and successful sessions, and identify failed sessions in a warning (AC-04). If every requested session fails, the course disposition and recovery behaviour remain open (OI-06). This is not a guarantee of automatic retry or transactional recovery.</p><h3>Quality constraints</h3><p>Server-side permission checks and source-data integrity are mandatory. Successful records must be preserved after partial session failure. Performance remains unbaselined: a measurable threshold, course size, session count and load conditions require agreement before approval.</p><p>Requirement identifiers FR-01–FR-06 and NFR-01–NFR-04 correspond to the formal adaptation, which contains the shared acceptance criteria and traceability matrix. The additional coverage is proposed for verification, not evidence of test execution.</p></section>
+  <section><h3>FR-06 · Handle partial duplication</h3><p>If the course is created and at least one requested session succeeds while another fails, preserve the created course and successful sessions, and identify failed sessions in a warning (AC-04). If every requested session fails, the course disposition and recovery behaviour remain open (OI-06). This is not a guarantee of automatic retry or transactional recovery.</p><h3>Quality constraints</h3><p>Server-side permission checks and source-data integrity are mandatory. Successful records must be preserved after partial session failure. The performance target is not yet agreed. Before approval, define a measurable threshold, course size, session count and load conditions.</p><p>FR-01–FR-06 and NFR-01–NFR-04 use the same IDs as the formal adaptation, which contains the shared acceptance criteria and traceability matrix. The additional coverage describes planned verification, not executed tests.</p></section>
   <section data-portfolio-view="view-product-example-business-rules" data-portfolio-title="product-example: Business rules">
     <h2><span class="sec-num">07</span>Business rules</h2>
     <table>
@@ -433,7 +433,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-product-example-open-questions" data-portfolio-title="product-example: Open questions">
     <h2><span class="sec-num">11</span>Open questions</h2>
-<p class="guide">Portfolio review: the additional scenarios and open issues below make the specification more explicit. They are illustrative test designs, not executed tests or a record of additional historical product decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Open question</th><th scope="col">Related requirements</th></tr></thead><tbody>
+<p class="guide">Portfolio review: the additional scenarios and open issues clarify the specification. They describe planned tests, not executed tests or additional historical product decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Open question</th><th scope="col">Related requirements</th></tr></thead><tbody>
 <tr><td class="id-cell">OI-01</td><td>Should archived sessions be eligible for selection and duplication?</td><td>FR-03 · FR-04</td></tr>
 <tr><td class="id-cell">OI-02</td><td>Should the duplicated course name be editable in the review step, or auto-assigned?</td><td>FR-05</td></tr>
 <tr><td class="id-cell">OI-03</td><td>After partial success, should the created course be in draft or published state?</td><td>FR-06 · NFR-02</td></tr>
