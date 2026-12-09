@@ -276,7 +276,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <h3>Decision rationale and boundaries</h3>
     <p>The specification separates reusable course configuration from learner history. This allows administrators to reuse a programme structure without carrying registrations or completion records into a new edition.</p>
     <p>Three duplication modes provide control over how much structure is reused. On partial failure, preserving the course and successful sessions avoids discarding completed work; the corresponding obligation is to identify the missing sessions explicitly.</p>
-    <p>Archived-session eligibility, naming behaviour and the course state after partial failure remain open product decisions.</p>
+    <p>Archived-session eligibility, naming behaviour and the course state after partial failure remain open product decisions. The portfolio review also identifies unresolved selection-state, all-sessions-failed, performance and recovery behaviour.</p>
   </section>
   <section data-portfolio-view="view-duplication-scope-and-explicit-exclusions" data-portfolio-title="duplication: Scope and explicit exclusions">
     <h2><span class="sec-num">05</span>Scope and explicit exclusions</h2>
@@ -324,7 +324,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
         <tr><td class="id-cell">BR-02</td><td>Source course data remains unchanged after duplication</td><td>Data integrity and no regression for learners already enrolled</td></tr>
         <tr><td class="id-cell">BR-03</td><td>Only users with the relevant management permission may initiate duplication</td><td>Access control and data security</td></tr>
         <tr><td class="id-cell">BR-04</td><td>The capability applies only to the applicable course type</td><td>Scope boundary; other course types have separate mechanisms</td></tr>
-        <tr><td class="id-cell">BR-05</td><td>If some sessions fail, the course is still created</td><td>Prevents total loss of work; failures are surfaced rather than hidden</td></tr>
+        <tr><td class="id-cell">BR-05</td><td>If the course and some requested sessions are created successfully while others fail, preserve the successful records</td><td>Prevents total loss of work; failures are surfaced rather than hidden</td></tr>
       </tbody>
     </table>
   </section>
@@ -339,9 +339,9 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
         <tr><td class="id-cell">FR-01</td><td>An authorised administrator can initiate the duplication flow from an existing course</td></tr>
         <tr><td class="id-cell">FR-02</td><td>The administrator can choose among three duplication modes</td></tr>
         <tr><td class="id-cell">FR-03</td><td>The administrator can select a subset of sessions when that mode is active</td></tr>
-        <tr><td class="id-cell">FR-04</td><td>The system validates the selection before allowing final confirmation</td></tr>
+        <tr><td class="id-cell">FR-04</td><td>The system validates the selection before review and revalidates it before executing creation</td></tr>
         <tr><td class="id-cell">FR-05</td><td>The system presents a review summary before executing the operation</td></tr>
-        <tr><td class="id-cell">FR-06</td><td>The system completes course creation even when individual sessions fail, and reports which ones</td></tr>
+        <tr><td class="id-cell">FR-06</td><td>When some requested sessions succeed and others fail, the system preserves the created course and successful sessions and reports the failures</td></tr>
       </tbody>
     </table>
     <p>Non-functional requirements covered responsiveness under normal load, persistence of successful records after partial failures, server-side permission enforcement, and verified immutability of the source course.</p>
@@ -349,19 +349,17 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-duplication-acceptance-criteria" data-portfolio-title="duplication: Acceptance criteria">
     <h2><span class="sec-num">09</span>Acceptance criteria</h2>
-    <p>Each requirement was paired with criteria written so QA could verify them without needing to reinterpret intent.</p>
-    <table>
-      <thead>
-        <tr><th>Given</th><th>When</th><th>Then</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>An authorised administrator is viewing a course</td><td>They duplicate it with all sessions</td><td>A new course is created with all sessions; the source is unchanged</td></tr>
-        <tr><td>The administrator chooses a subset of sessions</td><td>They select some and confirm</td><td>Only the selected sessions appear in the new course</td></tr>
-        <tr><td>The administrator chooses course only</td><td>They confirm in the review step</td><td>A new course is created with no sessions</td></tr>
-        <tr><td>A user lacks the required permission</td><td>They attempt to initiate duplication</td><td>The action is blocked; no data is created</td></tr>
-        <tr><td>One session fails during creation</td><td>The system processes all sessions</td><td>The course is created; a warning identifies the failed session</td></tr>
-      </tbody>
-    </table>
+<p>Selected acceptance criteria for the documented behaviour. Additional coverage is provided in the linked formal adaptation; these examples are test designs, not results of executed tests.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Given</th><th scope="col">When</th><th scope="col">Then</th></tr></thead><tbody>
+<tr><td class="id-cell">AC-01</td><td>An authorised administrator views an eligible course with multiple eligible sessions</td><td>They confirm duplication with all sessions</td><td>A new independent course contains all requested sessions; the source is unchanged</td></tr>
+<tr><td class="id-cell">AC-02</td><td>An authorised administrator views a course with multiple eligible sessions</td><td>They select a subset and confirm</td><td>Only the selected sessions appear in the new course</td></tr>
+<tr><td class="id-cell">AC-03</td><td>An authorised administrator views a course with sessions</td><td>They select course only and confirm</td><td>The new course contains the copied configuration but no sessions</td></tr>
+<tr><td class="id-cell">AC-04</td><td>A parent course is created and multiple sessions are requested</td><td>At least one session succeeds and at least one fails</td><td>The course and successful sessions remain; a warning identifies the failed sessions</td></tr>
+<tr><td class="id-cell">AC-05</td><td>A user lacks course management permission</td><td>They attempt to initiate duplication</td><td>The operation is blocked; no new data is created</td></tr>
+<tr><td class="id-cell">AC-06</td><td>A source course has configuration, sessions and learner history</td><td>Duplication completes or partially succeeds</td><td>Source course and related source records remain unchanged; learner registrations, attendance and historical completion data are not copied</td></tr>
+<tr><td class="id-cell">AC-07</td><td>The selection is invalid, including subset mode with no eligible selection</td><td>The administrator attempts to proceed to review, or confirms a selection that fails final validation</td><td>Specific validation errors are shown; progression or execution is blocked; no course or sessions are created</td></tr>
+<tr><td class="id-cell">AC-08</td><td>An authorised administrator has reached review but their permission is revoked before execution</td><td>They confirm</td><td>The server rejects the operation; no new course or sessions are created</td></tr>
+<tr><td class="id-cell">AC-10</td><td>The administrator has a valid duplication selection</td><td>They reach review and then cancel without confirming</td><td>The review accurately describes the proposed course and included sessions; cancellation creates no data</td></tr>
+</tbody></table></div>
   </section>
 
   <section data-portfolio-view="view-duplication-edge-cases-and-partial-failure-considerations" data-portfolio-title="duplication: Edge cases and partial-failure considerations">
@@ -369,14 +367,21 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <p>Most of the analytical effort went here. The straightforward path was quick to specify; the exceptions determined whether the feature would be trustworthy.</p>
     <ul>
       <li><strong>Partial failure.</strong> If some sessions fail while others succeed, the course is still created and the administrator is told exactly which sessions were not copied. Silent failure was explicitly rejected.</li>
-      <li><strong>Permission lost mid-flow.</strong> The operation is blocked rather than half-completed.</li>
-      <li><strong>Source deleted while the flow is open.</strong> The flow terminates with a clear error and no data is created.</li>
+      <li><strong>Permission lost before execution.</strong> Final server-side authorisation must reject the operation before creating new data.</li>
+      <li><strong>Source deleted before execution.</strong> The flow terminates with a clear error and no new data is created.</li>
       <li><strong>Session becomes unavailable during selection.</strong> It is excluded and the administrator is notified inline rather than at confirmation.</li>
       <li><strong>Validation failure.</strong> Field-level errors are shown and progression is blocked before anything is created.</li>
       <li><strong>No sessions available.</strong> An explanatory empty state, rather than an empty list with no context.</li>
     </ul>
-    <h3>Open decisions raised</h3>
-    <p>Three questions were surfaced for product decision before development rather than resolved by assumption: whether archived sessions should be selectable, whether the new course name should be editable or auto-assigned, and what state a course should be in following a partial failure.</p>
+    <h3>Open decisions and verification gaps</h3><p>The first three items reflect the open product decisions documented in the case. The remaining items consolidate unresolved or newly identified specification gaps in this portfolio review; they are not claimed to have been historical decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Open question</th><th scope="col">Related requirements</th></tr></thead><tbody>
+<tr><td class="id-cell">OI-01</td><td>Should archived sessions be eligible for selection and duplication?</td><td>FR-03 · FR-04</td></tr>
+<tr><td class="id-cell">OI-02</td><td>Should the duplicated course name be editable in the review step, or auto-assigned?</td><td>FR-05</td></tr>
+<tr><td class="id-cell">OI-03</td><td>After partial success, should the created course be in draft or published state?</td><td>FR-06 · NFR-02</td></tr>
+<tr><td class="id-cell">OI-04</td><td>What is the measurable performance threshold, and under what course size, session count and concurrent load?</td><td>NFR-01</td></tr>
+<tr><td class="id-cell">OI-05</td><td>When returning to a previously selected duplication mode, should eligible prior selections be restored or reset?</td><td>FR-02 · FR-03 · FR-04</td></tr>
+<tr><td class="id-cell">OI-06</td><td>If the parent course is created but every requested session fails, should the course be retained, removed or handled through another recovery path? This includes a single requested session that fails.</td><td>FR-06 · BR-05 · NFR-02</td></tr>
+<tr><td class="id-cell">OI-07</td><td>How should the system reconcile an unknown execution outcome, communicate status and prevent unintended duplicate creation on retry?</td><td>FR-05 · FR-06 · NFR-02</td></tr>
+</tbody></table></div><p>All-sessions-failed is distinct from partial success and from failure before course creation. Recovery after an unknown outcome must not assume that nothing was persisted. The activity diagram illustrates resolved execution paths; the all-sessions-failed path remains subject to OI-06.</p>
   </section>
 
   <section data-portfolio-view="view-duplication-two-documentation-approaches" data-portfolio-title="duplication: Two documentation approaches">
