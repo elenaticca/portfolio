@@ -276,7 +276,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
     <h3>Decision rationale and boundaries</h3>
     <p>The specification separates reusable course configuration from learner history. This allows administrators to reuse a programme structure without carrying registrations or completion records into a new edition.</p>
     <p>Three duplication modes let administrators choose how much of the course to reuse. When some sessions succeed and others fail, the system preserves the course and successful sessions and explicitly reports the failed sessions.</p>
-    <p>Archived-session eligibility, course naming and the course state after partial success remain open product decisions. This portfolio review also identifies open questions about selection state, the failure of all requested sessions, performance and recovery.</p>
+    <p>Which archived sessions can be copied, how to name the new course and its state after partial success remain open product decisions. This portfolio review also identifies open questions about selection state, the failure of all requested sessions, performance and recovery.</p>
   </section>
   <section data-portfolio-view="view-duplication-scope-and-explicit-exclusions" data-portfolio-title="duplication: Scope and explicit exclusions">
     <h2><span class="sec-num">05</span>Scope and explicit exclusions</h2>
@@ -380,7 +380,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 <tr><td class="id-cell">OI-04</td><td>What is the measurable performance threshold, and under what course size, session count and concurrent load?</td><td>NFR-01</td></tr>
 <tr><td class="id-cell">OI-05</td><td>When returning to a previously selected duplication mode, should eligible prior selections be restored or reset?</td><td>FR-02 · FR-03 · FR-04</td></tr>
 <tr><td class="id-cell">OI-06</td><td>If the parent course is created but every requested session fails, should the course be retained, removed or handled through another recovery path? This includes a single requested session that fails.</td><td>FR-06 · BR-05 · NFR-02</td></tr>
-<tr><td class="id-cell">OI-07</td><td>How should the system reconcile an unknown execution outcome, communicate status and prevent unintended duplicate creation on retry?</td><td>FR-05 · FR-06 · NFR-02</td></tr>
+<tr><td class="id-cell">OI-07</td><td>How should the system check what happened when the outcome is unknown, report the status and prevent unintended duplicates if the user retries?</td><td>FR-05 · FR-06 · NFR-02</td></tr>
 </tbody></table></div><p>Failure of every requested session differs from partial success and from failure before course creation. If the outcome is unknown, the system must not assume that nothing was saved. The activity diagram shows the documented execution paths; the outcome when every session fails remains open (OI-06).</p>
   </section>
 
