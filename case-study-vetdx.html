@@ -237,6 +237,8 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
     <h2><span class="sec-num">01</span>Clinical Challenge &amp; Product Vision</h2>
     <p>Clinical information comes from different sources and stages of a patient's care: previous reports, laboratory findings, consultation notes and specialist assessments. The challenge is to bring this information together, keep track of its sources, distinguish verified information from reported information, and maintain continuity across visits and disciplines.</p>
     <p>VetDx explores a clinical workspace organised around clinical problems, starting with general veterinary medicine and oncology. Document processing and future AI assistance are intended to support clinicians, not replace their judgement.</p>
+    <h3>Why this is a product problem</h3>
+    <p>Digitising a clinical report is not enough if the clinician still has to search previous records, compare information manually and decide what can be trusted. The product challenge is to make information useful in everyday work without removing the need for professional judgement.</p>
     <h3>Expected value</h3>
     <ul><li>Less time spent entering the same information again and checking records for differences.</li><li>Better continuity of information across consultations and referrals.</li><li>Clearer evidence sources and review status for clinical information and future AI suggestions.</li></ul>
   </section>
@@ -251,11 +253,39 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
       <li>Define rules for AI-assisted reasoning and knowledge sources, including when the system should withhold suggestions and when human review is required.</li>
       <li>Plan delivery in stages, with clear points for technical and clinical validation. Use AI-assisted prototyping and check outputs against the requirements.</li>
     </ul>
+    <h3>How I work with the domain expert</h3>
+    <p>My role is to turn specialist knowledge into clear product requirements. I work with the veterinarian to understand the clinical context, identify what the software needs to support and clarify where a decision must remain with the clinician. I then translate that understanding into functional designs that can be reviewed and refined.</p>
+    <div class="vet-status">
+      <div class="box"><span class="vet-kicker">Understand</span><h4>Product discovery</h4><p>Understand the problem, the user's needs and the limits of the current process before defining a solution.</p></div>
+      <div class="box"><span class="vet-kicker">Define</span><h4>Requirements &amp; design</h4><p>Agree scope, specify expected behaviour and make assumptions, exceptions and open questions visible.</p></div>
+      <div class="box"><span class="vet-kicker">Review</span><h4>Iterative development</h4><p>Review prototypes against requirements and use domain feedback to refine the design.</p></div>
+    </div>
+    <p>These activities overlap as the product evolves. The veterinarian provides clinical expertise; my contribution is product analysis, requirements engineering and functional design.</p>
+    <h3>Key analysis challenges</h3>
+    <p>The following design questions explain the type of analysis involved. They do not describe the product's internal solution.</p>
+    <div class="split">
+      <div class="box"><h4>Information quality</h4><p>How can information from several documents be made useful without treating every statement as verified?</p></div>
+      <div class="box"><h4>Different clinical needs</h4><p>How can product scope reflect the needs of different specialists while avoiding unnecessary complexity?</p></div>
+      <div class="box"><h4>Knowledge sources</h4><p>How can the team assess whether information is relevant, authorised for use and clinically reviewed?</p></div>
+      <div class="box"><h4>AI and responsibility</h4><p>How can AI reduce repetitive work without reducing the clinician's control over clinical decisions?</p></div>
+    </div>
+    <div class="vet-focus"><p><strong>My approach:</strong> separate the business need from the proposed solution, define the limits of the system and make the expected behaviour testable. An unresolved clinical question must not become an assumed software rule.</p></div>
   </section>
 
   <section id="project-deliverables" data-portfolio-view="view-vetdx-artefacts" data-portfolio-title="vetdx: Project deliverables"><span id="artefacts" class="legacy-anchor" aria-hidden="true"></span>
     <h2><span class="sec-num">03</span>Project deliverables</h2>
     <p>My work covers process modelling, knowledge governance, requirements engineering, functional design and delivery planning. These summaries explain the purpose and structure of the deliverables. Detailed product specifications remain private.</p>
+    <div class="vet-table"><table>
+      <thead><tr><th scope="col">Deliverable</th><th scope="col">Purpose in the project</th></tr></thead>
+      <tbody>
+        <tr><td>Product scope</td><td>Make the product objectives, boundaries and priorities clear before committing to development.</td></tr>
+        <tr><td>Process models</td><td>Build a shared understanding of clinical work and identify the responsibilities of the software and the clinician.</td></tr>
+        <tr><td>Requirements specification</td><td>Describe expected behaviour, business rules, exceptions and acceptance criteria.</td></tr>
+        <tr><td>Source register</td><td>Support decisions about the relevance, review status and permitted use of knowledge sources.</td></tr>
+        <tr><td>Traceability and validation scenarios</td><td>Connect requirements to their purpose and define how the expected behaviour can be checked.</td></tr>
+        <tr><td>Functional prototype</td><td>Make proposed interactions easier to review with the domain expert before further development.</td></tr>
+      </tbody>
+    </table></div>
     <div class="rel-grid">
       <a class="rel-card" href="#clinical-workflow-modelling" data-portfolio-click="click-vetdx-workflows" data-portfolio-title="Click: VetDx / workflows"><div class="rel-eyebrow">Process modelling</div><h4>Clinical Workflow Modelling</h4><p>Conceptual model and design objectives.</p></a>
       <a class="rel-card" href="#knowledge-and-source-register" data-portfolio-click="click-vetdx-sources" data-portfolio-title="Click: VetDx / sources"><div class="rel-eyebrow">Knowledge governance</div><h4>Knowledge &amp; Source Register</h4><p>Register structure and review principles.</p></a>
@@ -275,6 +305,8 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
       <div class="vet-down" aria-hidden="true">↓</div>
       <div class="vet-node">Documentation and follow-up<br><small>Continuity of care</small></div>
     </figure>
+    <h3>From domain understanding to functional requirements</h3>
+    <p>Process modelling helps me distinguish clinical work from software behaviour. It also helps me identify which requirements need clinical input and which concern general software quality. I use this distinction to avoid turning a specific clinical practice into a general product assumption.</p>
     <p>Detailed process models, exception paths and information lifecycle specifications are not published.</p>
   </section>
 
@@ -290,6 +322,8 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
         <tr><td>Usage rights</td><td>Record whether the proposed use is authorised.</td></tr>
       </tbody>
     </table></div>
+    <h3>Availability is not authorisation</h3>
+    <p>When assessing a source, three separate questions matter: is it relevant to the intended use, is that use permitted, and has the content received the appropriate clinical review? The answers may differ. For example, a publicly accessible document is not automatically authorised for every type of reuse, and a technically accessible source is not necessarily clinically suitable.</p>
     <p>Specific references, clinical rule mappings and internal release criteria remain private. Technical implementation does not establish clinical validation.</p>
   </section>
 
@@ -303,12 +337,31 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
         <tr><td>Professional oversight</td><td>Clinical suggestions must remain subject to professional review.</td><td>Given an unreviewed suggestion, when it is displayed, then its review status is distinguishable from a clinician-confirmed decision.</td></tr>
       </tbody>
     </table></div>
+    <h3>Illustrative example: turning a need into a testable requirement</h3>
+    <p>This fictional, domain-independent example shows my approach to information quality. It does not describe VetDx functionality or reproduce an internal specification.</p>
+    <div class="box">
+      <h4>Example — reviewing imported information</h4>
+      <p><strong>Business need:</strong> Reduce manual data entry without losing accountability for changes.</p>
+      <p><strong>Analysis question:</strong> What should happen if a user identifies an error in imported information?</p>
+      <p><strong>Illustrative requirement:</strong> An authorised user must be able to correct an imported value while keeping its original source traceable.</p>
+      <p><strong>Acceptance criterion:</strong> Given an imported value, when an authorised user saves a correction, then the original source remains traceable and the correction is recorded.</p>
+      <p><strong>Verification focus:</strong> Check that the change is recorded, the source remains identifiable and an unauthorised user cannot make the correction.</p>
+    </div>
+    <p>The value of this example is the link between the business need, the required behaviour and its verification. The detailed data model and implementation are deliberately not specified.</p>
+    <h3>AI assistance &amp; human oversight</h3>
+    <p>For planned AI capabilities, I consider more than the quality of a generated answer. Requirements must also address whether supporting evidence is available, what the user can verify and which decisions require professional review. A suggestion is not a confirmed clinical decision.</p>
     <p>The full traceability matrix, internal identifiers, decision records and detailed scenarios are retained outside the public portfolio.</p>
   </section>
 
   <section id="interactive-prototype-and-ux-design" data-portfolio-view="view-vetdx-prototype" data-portfolio-title="vetdx: Interactive prototype"><span id="prototype" class="legacy-anchor" aria-hidden="true"></span>
     <h2><span class="sec-num">07</span>Interactive Prototype &amp; UX Design</h2>
     <p>I use Google Stitch to explore interface concepts, test functional assumptions and create designs that can be reviewed against the requirements. The prototype uses synthetic data and simulated interactions. It is not intended for clinical use.</p>
+    <h3>What I review in a prototype</h3>
+    <p>A prototype is a way to test the design, not proof that the software is ready for clinical use. My functional review focuses on whether users can understand the information, complete the intended task and recognise when something requires their attention. Feedback helps identify unclear requirements and possible design changes.</p>
+    <div class="split">
+      <div class="box"><h4>Functional review</h4><p>Check whether the proposed interactions reflect the requirements and support the intended task.</p></div>
+      <div class="box"><h4>Domain review</h4><p>Check with the veterinarian whether the proposed design makes sense in the clinical context.</p></div>
+    </div>
     <p>A guided demonstration may be arranged following an individual access request.</p>
     <div class="prototype-access">
       <button type="button" class="btn btn-primary" id="prototype-access-open" aria-expanded="false" aria-controls="prototype-access-form"><svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Request prototype access</button>
@@ -334,9 +387,17 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
       <div class="box"><h4>Current focus</h4><ul><li>Product discovery and requirements engineering.</li><li>Functional prototyping and technical development.</li><li>Information quality and professional oversight.</li></ul></div>
       <div class="box excl"><h4>Validation boundaries</h4><ul><li>No autonomous diagnosis or prescribing.</li><li>No operational use of unvalidated clinical rules.</li><li>Independent assessment required before use with real patients.</li></ul></div>
     </div>
+    <h3>Validation approach</h3>
+    <p>I distinguish three types of validation. They answer different questions and should not be treated as equivalent.</p>
+    <div class="vet-status">
+      <div class="box"><span class="vet-kicker">Functional</span><h4>Expected behaviour</h4><p>Does the software behave as specified, including when inputs are incomplete or invalid?</p></div>
+      <div class="box"><span class="vet-kicker">Technical</span><h4>System quality</h4><p>Does the implementation meet the relevant requirements for data integrity, access and traceability?</p></div>
+      <div class="box"><span class="vet-kicker">Clinical</span><h4>Independent review</h4><p>Are the planned clinical capabilities appropriate and reliable for their intended use? Independent validation is still required.</p></div>
+    </div>
     <h3>Proposed success measures</h3>
     <div class="vet-table"><table><thead><tr><th scope="col">Outcome</th><th scope="col">Measurement approach</th></tr></thead><tbody><tr><td>Documentation efficiency</td><td>Compare time to prepare and review a report with the existing workflow.</td></tr><tr><td>Information quality</td><td>Compare recorded information with independently checked expected values.</td></tr><tr><td>Review effort</td><td>Assess the effort needed to review and correct information.</td></tr><tr><td>Governance and safety</td><td>Assess traceability, professional oversight and how the system handles outputs that lack supporting evidence.</td></tr></tbody></table></div>
     <p>Proposed measures, not observed results or claims of clinical effectiveness.</p>
+    <div class="vet-focus"><p><strong>What this case demonstrates:</strong> my ability to work with a domain expert, define a product in an unfamiliar domain, translate needs into requirements, manage information quality and plan verification. It does not claim that the clinical product has been completed or validated.</p></div>
   </section>
 
   <div class="related"><h3>Related professional work</h3><div class="rel-grid">
