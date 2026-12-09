@@ -228,7 +228,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
   <section data-portfolio-view="view-formal-example-business-context" data-portfolio-title="formal-example: Business context">
     <h2><span class="sec-num">§1</span>Business context</h2>
     <h3>1.1 Business need</h3>
-    <p>Administrators managing recurring scheduled training programmes are currently required to recreate every new course from scratch, including all associated sessions. The process is time-consuming, error-prone, and does not scale for organisations running a high volume of programmes. The duplication capability addresses a direct and concrete operational need from administrative users.</p>
+    <p>Administrators managing recurring scheduled training programmes must recreate every new course and its sessions from scratch. This takes time, increases the risk of errors and becomes difficult to manage as programme volume grows. Duplication addresses this operational need.</p>
     <h3>1.2 Business objectives</h3>
     <ol>
       <li>Reduce the time required to configure new courses</li>
@@ -242,7 +242,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
   <section data-portfolio-view="view-formal-example-scope-definition" data-portfolio-title="formal-example: Scope definition">
     <h2><span class="sec-num">§2</span>Scope definition</h2>
     <h3>2.1 System scope</h3>
-    <p>The system in scope is the scheduled-training module of the platform, specifically course and session management. Duplication applies exclusively to the applicable course type and produces a new course fully independent from the source.</p>
+    <p>The scope covers course and session management within the scheduled-training module. Duplication applies only to the eligible course type and creates a new course independent of the source.</p>
     <h3>2.2 Scope boundaries</h3>
     <p>Out of scope: enrolments, attendance records, historical completions, and all learner-related data.</p>
   </section>
@@ -405,7 +405,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-formal-example-scenarios" data-portfolio-title="formal-example: Scenarios">
     <h2><span class="sec-num">§10</span>Scenarios</h2>
-<p class="guide">Portfolio review: the additional scenarios and open issues below make the specification more explicit. They are illustrative test designs, not executed tests or a record of additional historical product decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Given</th><th scope="col">When</th><th scope="col">Then</th><th scope="col">Planned test</th></tr></thead><tbody>
+<p class="guide">Portfolio review: the additional scenarios and open issues clarify the specification. They describe planned tests, not executed tests or additional historical product decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Given</th><th scope="col">When</th><th scope="col">Then</th><th scope="col">Planned test</th></tr></thead><tbody>
 <tr><td class="id-cell">S-01</td><td>An authorised administrator views an eligible course with multiple eligible sessions</td><td>They confirm duplication with all sessions</td><td>A new independent course contains all requested sessions; the source is unchanged</td><td>TC-01</td></tr>
 <tr><td class="id-cell">S-02</td><td>An authorised administrator views a course with multiple eligible sessions</td><td>They select a subset and confirm</td><td>Only the selected sessions appear in the new course</td><td>TC-02</td></tr>
 <tr><td class="id-cell">S-03</td><td>An authorised administrator views a course with sessions</td><td>They select course only and confirm</td><td>The new course contains the copied configuration but no sessions</td><td>TC-03</td></tr>
@@ -438,7 +438,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-formal-example-traceability-matrix" data-portfolio-title="formal-example: Traceability matrix">
     <h2><span class="sec-num">§12</span>Traceability matrix</h2>
-<p>Coverage for all six functional and four non-functional requirements in this example. UC-01 is the common use case. Test identifiers refer to the proposed test designs in §10, not executed test results. A linked open issue identifies an unresolved part of coverage; a mapping is not proof of acceptance.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">Requirement</th><th scope="col">Related rules / constraints</th><th scope="col">Scenarios (UC-01)</th><th scope="col">Acceptance criteria</th><th scope="col">Planned tests</th><th scope="col">Open issues</th></tr></thead><tbody>
+<p>The matrix covers all six functional and four non-functional requirements in this example. UC-01 is the common use case. Test IDs refer to the planned tests in §10, not executed results. Linked open issues identify unresolved coverage. A traceability link does not prove acceptance.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">Requirement</th><th scope="col">Related rules / constraints</th><th scope="col">Scenarios (UC-01)</th><th scope="col">Acceptance criteria</th><th scope="col">Planned tests</th><th scope="col">Open issues</th></tr></thead><tbody>
 <tr><td class="id-cell">FR-01</td><td>BR-03 · BR-04 · CON-01</td><td>S-05 · S-07 · S-08 · S-16 · S-17</td><td>AC-05 · AC-08 · AC-09 · AC-13 · AC-14</td><td>TC-05 · TC-07 · TC-08 · TC-16 · TC-17</td><td>—</td></tr>
 <tr><td class="id-cell">FR-02</td><td>BR-01 · BR-04 · CON-03</td><td>S-01 · S-02 · S-03 · S-15</td><td>AC-01 · AC-02 · AC-03 · AC-12</td><td>TC-01 · TC-02 · TC-03 · TC-15</td><td>OI-05</td></tr>
 <tr><td class="id-cell">FR-03</td><td>BR-01 · CON-03</td><td>S-02 · S-06 · S-15 · S-18</td><td>AC-02 · AC-07 · AC-12 · AC-15</td><td>TC-02 · TC-06 · TC-15 · TC-18</td><td>OI-01 · OI-05</td></tr>
@@ -454,7 +454,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-formal-example-acceptance-criteria" data-portfolio-title="formal-example: Acceptance criteria">
     <h2><span class="sec-num">§13</span>Acceptance criteria</h2>
-<p>Verifiable conditions for the documented behaviour. No criterion is treated as passed. Final criteria for unresolved behaviour and performance must be agreed before the relevant planned tests can be completed.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Scenario</th><th scope="col">Given</th><th scope="col">When</th><th scope="col">Then</th></tr></thead><tbody>
+<p>These criteria describe how to verify the documented behaviour. None is marked as passed. Agree final criteria for unresolved behaviour and performance before completing the relevant planned tests.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Scenario</th><th scope="col">Given</th><th scope="col">When</th><th scope="col">Then</th></tr></thead><tbody>
 <tr><td class="id-cell">AC-01</td><td>S-01</td><td>An authorised administrator views an eligible course with multiple eligible sessions</td><td>They confirm duplication with all sessions</td><td>A new independent course contains all requested sessions; the source is unchanged</td></tr>
 <tr><td class="id-cell">AC-02</td><td>S-02</td><td>An authorised administrator views a course with multiple eligible sessions</td><td>They select a subset and confirm</td><td>Only the selected sessions appear in the new course</td></tr>
 <tr><td class="id-cell">AC-03</td><td>S-03</td><td>An authorised administrator views a course with sessions</td><td>They select course only and confirm</td><td>The new course contains the copied configuration but no sessions</td></tr>
@@ -488,7 +488,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 
   <section data-portfolio-view="view-formal-example-open-issues" data-portfolio-title="formal-example: Open issues">
     <h2><span class="sec-num">§15</span>Open issues</h2>
-<p class="guide">Portfolio review: the additional scenarios and open issues below make the specification more explicit. They are illustrative test designs, not executed tests or a record of additional historical product decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Issue</th><th scope="col">Related requirements</th><th scope="col">Status</th></tr></thead><tbody>
+<p class="guide">Portfolio review: the additional scenarios and open issues clarify the specification. They describe planned tests, not executed tests or additional historical product decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Issue</th><th scope="col">Related requirements</th><th scope="col">Status</th></tr></thead><tbody>
 <tr><td class="id-cell">OI-01</td><td>Should archived sessions be eligible for selection and duplication?</td><td>FR-03 · FR-04</td><td>Open</td></tr>
 <tr><td class="id-cell">OI-02</td><td>Should the duplicated course name be editable in the review step, or auto-assigned?</td><td>FR-05</td><td>Open</td></tr>
 <tr><td class="id-cell">OI-03</td><td>After partial success, should the created course be in draft or published state?</td><td>FR-06 · NFR-02</td><td>Open</td></tr>
