@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>VetDx — Product Development Case Study | Elena Ticca</title>
-<meta name="description" content="An independent veterinary product initiative: requirements engineering, document intelligence, information governance and phased delivery."/>
+<meta name="description" content="Designing a veterinary clinical assistant to support differential diagnosis, follow-up tracking and case review. A product development case study by Elena Ticca."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=DM+Serif+Display@0;1&display=swap" rel="stylesheet"/>
@@ -228,19 +228,19 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 <main class="wrap">
   <span class="doc-ref">Independent product initiative · In development</span>
   <h1>VetDx</h1>
-  <p class="doc-class">Veterinary Clinical Information Management &amp; Decision Support</p>
+  <p class="doc-class">Veterinary Clinical Assistant</p>
   <p class="doc-class">Personal initiative in collaboration with a veterinary oncologist</p>
   <div class="section-line"></div>
   <div class="notice"><strong>Development status:</strong> Product design, technical development and functional prototyping are in progress. AI-assisted clinical reasoning is a planned capability, not clinically validated. The project is not intended for clinical use at this stage.</div>
 
   <section id="clinical-challenge-and-product-vision" data-portfolio-view="view-vetdx-problem-and-product-opportunity" data-portfolio-title="vetdx: Clinical Challenge &amp; Product Vision">
     <h2><span class="sec-num">01</span>Clinical Challenge &amp; Product Vision</h2>
-    <p>Clinical information comes from different sources and stages of a patient's care: previous reports, laboratory findings, consultation notes and specialist assessments. The challenge is to bring this information together, keep track of its sources, distinguish verified information from reported information, and maintain continuity across visits and disciplines.</p>
-    <p>VetDx explores a clinical workspace organised around clinical problems, starting with general veterinary medicine and oncology. Document processing and future AI assistance are intended to support clinicians, not replace their judgement.</p>
-    <h3>Why this is a product problem</h3>
-    <p>Digitising a clinical report is not enough if the clinician still has to search previous records, compare information manually and decide what can be trusted. The product challenge is to make information useful in everyday work without removing the need for professional judgement.</p>
+    <p>VetDx is a clinical assistant in development for veterinarians, initially focused on general practice and oncology. The aim is to support veterinarians from the first assessment through follow-up and longer-term care.</p>
+    <p>During the initial assessment, the assistant would suggest possible diagnoses for the veterinarian to review when building a differential diagnosis. It would then help track follow-up visits, compare new findings with earlier results and review which possibilities still fit the evidence. The veterinarian would decide how to interpret the findings and what to do next.</p>
+    <h3>How clinical records support decisions</h3>
+    <p>A new lab result can change how a veterinarian interprets an earlier finding. To make that comparison easier, VetDx would bring together reports, consultation notes and specialist assessments for each clinical problem. Veterinarians could check where each finding came from and whether it had been verified.</p>
     <h3>Expected value</h3>
-    <ul><li>Less time spent entering the same information again and checking records for differences.</li><li>Better continuity of information across consultations and referrals.</li><li>Clearer evidence sources and review status for clinical information and future AI suggestions.</li></ul>
+    <ul><li>A clearer view of which diagnoses are still under consideration and what has changed since the last visit.</li><li>Less time spent entering the same information again and checking records for differences.</li><li>Better continuity of information across consultations and referrals.</li><li>Clearer evidence sources and review status for clinical information and future AI suggestions.</li></ul>
   </section>
 
   <section id="my-role-and-contribution" data-portfolio-view="view-vetdx-my-role-and-contribution" data-portfolio-title="vetdx: My Role and Contribution">
@@ -301,9 +301,9 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
     <figure class="vet-figure" aria-label="Conceptual overview from clinical information through clinician assessment to documentation and follow-up">
       <div class="vet-node">Clinical information<br><small>Consultation and supporting records</small></div>
       <div class="vet-down" aria-hidden="true">↓</div>
-      <div class="vet-node primary">Clinical assessment<br><small>Professional judgement and review</small></div>
+      <div class="vet-node primary">Clinical assessment<br><small>The veterinarian reviews possible diagnoses and supporting evidence</small></div>
       <div class="vet-down" aria-hidden="true">↓</div>
-      <div class="vet-node">Documentation and follow-up<br><small>Continuity of care</small></div>
+      <div class="vet-node">Follow-up and reassessment<br><small>Track visits, document changes and review next steps</small></div>
     </figure>
     <h3>From domain understanding to functional requirements</h3>
     <p>Process modelling helps me distinguish clinical work from software behaviour. It also helps me identify which requirements need clinical input and which concern general software quality. I use this distinction to avoid turning a specific clinical practice into a general product assumption.</p>
@@ -382,7 +382,7 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 
   <section id="product-scope-and-development-status" data-portfolio-view="view-vetdx-roadmap" data-portfolio-title="vetdx: Product Scope &amp; Development Status"><span id="roadmap" class="legacy-anchor" aria-hidden="true"></span>
     <h2><span class="sec-num">08</span>Product Scope &amp; Development Status</h2>
-    <p>VetDx focuses on veterinary clinical information management and clinician-led decision support. Development and functional prototyping are ongoing. Future AI-assisted clinical capabilities require independent validation before clinical use. The detailed implementation sequence, dependencies and release plan remain private.</p>
+    <p>The clinical assistant is still in development. AI-generated suggestions for differential diagnosis are planned and require independent validation before clinical use. The detailed implementation sequence, dependencies and release plan remain private.</p>
     <div class="split">
       <div class="box"><h4>Current focus</h4><ul><li>Product discovery and requirements engineering.</li><li>Functional prototyping and technical development.</li><li>Information quality and professional oversight.</li></ul></div>
       <div class="box excl"><h4>Validation boundaries</h4><ul><li>No autonomous diagnosis or prescribing.</li><li>No operational use of unvalidated clinical rules.</li><li>Independent assessment required before use with real patients.</li></ul></div>
