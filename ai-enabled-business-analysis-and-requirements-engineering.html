@@ -257,106 +257,252 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
   .engine-grid,.method-columns{grid-template-columns:minmax(0,1fr)}
   .method-head{grid-template-columns:22px minmax(0,1fr);column-gap:8px}
 }
-</style></head>
+</style><style>
+.wf{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0 10px}
+@media(max-width:820px){.wf{grid-template-columns:1fr}}
+.wf-lane{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:18px 16px}
+.wf-lane-head h3{margin:0 0 4px;font-size:1.02rem}
+.wf-lane-head p{margin:0 0 14px;font-size:.82rem;color:var(--muted)}
+.wf-product .wf-lane-head h3{color:var(--accent)}
+.wf-enterprise .wf-lane-head h3{color:#7a4b1e}
+.wf-list{list-style:none;margin:0;padding:0}
+.wf-list li.wf-step{position:relative;padding:0;margin:0;font-size:inherit;line-height:inherit}
+.wf-list li.wf-step::before{content:none}
+.wf-step:not(:last-child)::after{content:"";position:absolute;left:15px;top:44px;bottom:-6px;width:2px;background:var(--border2)}
+.wf-step details{position:relative;z-index:1;margin-bottom:8px}
+.wf-step summary{list-style:none;display:grid;grid-template-columns:32px 1fr 18px;gap:10px;align-items:start;cursor:pointer;padding:8px 6px;border-radius:6px}
+.wf-step summary::-webkit-details-marker{display:none}
+.wf-step summary:hover{background:var(--surface2)}
+.wf-step summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wf-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;background:var(--surface);border:1.5px solid var(--accent-dim);color:var(--accent)}
+.wf-enterprise .wf-num{border-color:#a0703f;color:#7a4b1e}
+.wf-head strong{display:block;font-size:.9rem;color:var(--text)}
+.wf-head small{display:block;font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:2px}
+.wf-toggle{color:var(--muted);font-size:1rem;line-height:30px;text-align:center;transition:transform .2s}
+.wf-step details[open] .wf-toggle{transform:rotate(45deg)}
+.wf-step details[open] summary{background:var(--surface2)}
+.wf-body{margin:6px 0 6px 42px;padding:12px 14px;border-left:2px solid var(--accent-dim);background:var(--bg);border-radius:0 6px 6px 0}
+.wf-enterprise .wf-body{border-left-color:#a0703f}
+.wf-body p{font-size:.82rem;line-height:1.55;margin:0 0 8px}
+.wf-label{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.64rem;font-weight:600;color:var(--accent-dim);margin-bottom:2px}
+.wf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.wf-chip{font-size:.72rem;padding:3px 8px;border:1px solid var(--border2);border-radius:999px;background:var(--surface);color:var(--muted)}
+.wf-link a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.wf-note{font-size:.8rem;color:var(--muted)}
+</style>
+<style>
+.wf-mode{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px}
+.wf-mode-btn{font:inherit;font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--muted);cursor:pointer}
+.wf-mode-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.wf-mode-btn[data-mode="ai"][aria-pressed="true"]{background:#1f6f5c;border-color:#1f6f5c}
+.wf-mode-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wf-mode-note{font-size:.76rem;color:var(--muted);flex-basis:100%}
+.wf-aug-line{color:#1f6f5c!important;margin-top:5px!important}
+.wf-aug-line b{font-size:.64rem;letter-spacing:.05em;border:1px solid #1f6f5c;border-radius:3px;padding:0 4px;margin-right:4px}
+.wf-aug{margin:4px 0 10px;padding:10px 12px;background:#eaf4f0;border-left:2px solid #1f6f5c;border-radius:0 5px 5px 0;font-size:.82rem;line-height:1.55}
+.wf-aug .wf-label{color:#1f6f5c}
+.wf-aug em{display:block;margin-top:6px;font-size:.76rem;color:var(--muted)}
+.wf.wf-today .wf-aug,.wf.wf-today .wf-aug-line,.wf.wf-today .wf-aug-note{display:none}
+.wf-aug-note{margin:-8px 0 14px!important;font-size:.78rem!important;font-weight:600;color:#1f6f5c!important}
+.wf.wf-ai .wf-step:not(:has(.wf-aug)) summary{opacity:.55}
+</style>
+</head>
 <body>
 <nav class="top-nav"><a class="back-link" href="index.html#my-approach" data-portfolio-click="click-home-projects" data-portfolio-title="Click: Home / projects">← Back to My Approach</a><div class="breadcrumb"><a href="index.html" data-portfolio-click="click-home" data-portfolio-title="Click: Home">Portfolio</a><span>/</span><span aria-current="page">Business Analysis in Practice</span></div></nav>
 <main class="wrap">
-<span class="doc-ref">Personal methodology · Interactive case</span>
+
+<span class="doc-ref">Personal methodology · Interactive workflow</span>
 <h1>Business Analysis &amp; Requirements Engineering in Practice</h1>
-<p class="doc-class">How I investigate problems, evaluate solutions and use AI to support analysis and delivery.</p>
+<p class="doc-class">How I work from the first request to production, in product teams and in client projects.</p>
 <div class="section-line"></div>
-<p>I start with evidence and current system behaviour, then clarify the problem, evaluate alternatives and define testable requirements. The examples below draw on my product and consulting experience.</p>
-<nav class="section-nav" aria-label="Methodology topics"><a href="#discovery-and-technical-investigation" data-portfolio-click="click-methodology-framework" data-portfolio-title="Click: Working methodology / framework"><span class="topic-number" aria-hidden="true">01</span>Discovery &amp; Technical Investigation</a><a href="#solution-evaluation-and-decision-making" data-portfolio-click="click-methodology-solution-evaluation" data-portfolio-title="Click: Working methodology / solution-evaluation"><span class="topic-number" aria-hidden="true">02</span>Solution Evaluation &amp; Decision-Making</a><a href="#requirements-engineering-and-validation" data-portfolio-click="click-methodology-requirements-validation" data-portfolio-title="Click: Working methodology / requirements-validation"><span class="topic-number" aria-hidden="true">03</span>Requirements Engineering &amp; Validation</a><a href="#change-and-impact-analysis" data-portfolio-click="click-methodology-change-impact" data-portfolio-title="Click: Working methodology / change-impact"><span class="topic-number" aria-hidden="true">04</span>Change &amp; Impact Analysis</a><a href="#ai-tools-and-workflow-automation" data-portfolio-click="click-methodology-tools" data-portfolio-title="Click: Working methodology / tools"><span class="topic-number" aria-hidden="true">05</span>Tools &amp; AI in Practice</a><a href="#interactive-business-analysis-case" data-portfolio-click="click-methodology-sandbox" data-portfolio-title="Click: Working methodology / sandbox"><span class="topic-number" aria-hidden="true">06</span>Interactive Change &amp; Impact Analysis</a></nav>
-<section id="discovery-and-technical-investigation" data-portfolio-view="view-methodology-framework" data-portfolio-title="methodology: Discovery &amp; Technical Investigation"><span id="framework" class="legacy-anchor" aria-hidden="true"></span><h2><span class="sec-num">01</span>Discovery &amp; Technical Investigation</h2>
-<p>At Docebo, I grouped feedback, support tickets and Pendo/SQL usage data in FigJam. At Eustema, I ran workshops to understand legal-office processes and regulatory constraints.</p><p><strong>Output:</strong> An agreed problem statement, evidence and AS-IS process.</p>
-</section>
-<section id="solution-evaluation-and-decision-making" data-portfolio-view="view-methodology-solution-evaluation" data-portfolio-title="methodology: Solution Evaluation &amp; Decision-Making"><span id="solution-evaluation" class="legacy-anchor" aria-hidden="true"></span><h2><span class="sec-num">02</span>Solution Evaluation &amp; Decision-Making</h2>
-<p>I check existing behaviour and workarounds before proposing new development. I compare options with Product, Design and Engineering, recommend MVP scope and document trade-offs. Product Management owns final product priorities.</p><p><strong>Output:</strong> Decision rationale, scope, exclusions and proposed delivery increments.</p>
-</section>
-<section id="requirements-engineering-and-validation" data-portfolio-view="view-methodology-requirements-validation" data-portfolio-title="methodology: Requirements Engineering &amp; Validation"><span id="requirements-validation" class="legacy-anchor" aria-hidden="true"></span><h2><span class="sec-num">03</span>Requirements Engineering &amp; Validation</h2>
-<p>I specify functional, technical and quality requirements, including workflows, API interactions, permissions, exceptions and acceptance criteria. I review them with engineering, design and QA, or obtain client approval in consulting.</p><p><strong>Output:</strong> Requirements, models, decision links, test scenarios and unresolved questions.</p>
-</section>
-<section id="change-and-impact-analysis" data-portfolio-view="view-methodology-change-impact" data-portfolio-title="methodology: Change &amp; Impact Analysis"><span id="change-impact" class="legacy-anchor" aria-hidden="true"></span><h2><span class="sec-num">04</span>Change &amp; Impact Analysis</h2>
-<p>When scope changes, I identify affected rules, requirements and tests. I preserve valid decisions and validate changes with their owners.</p><p><strong>Output:</strong> Impact assessment and targeted updates.</p>
-</section>
-<section id="ai-tools-and-workflow-automation" data-portfolio-view="view-methodology-tools" data-portfolio-title="methodology: Tools &amp; AI in Practice"><span id="tools" class="legacy-anchor" aria-hidden="true"></span><h2><span class="sec-num">05</span>Tools &amp; AI in Practice</h2>
-<p>Tools I have used, by context.</p><div class="table-scroll"><table><thead><tr><th>Context</th><th>Tools and application</th></tr></thead><tbody><tr><td>Docebo</td><td>Internal enterprise AI assistant for historical investigation and requirement drafts; Jira, Confluence, Productboard, Zendesk, Pendo, FigJam, SQL and API logs.</td></tr><tr><td>Eustema</td><td>Postman for API validation; SQL and database mapping for migration verification; BPMN/UML for modelling and specification.</td></tr><tr><td>Independent projects</td><td>ChatGPT, Claude, Perplexity and NotebookLM for research, drafting and review; Google Stitch for prototyping; GitHub for versioning.</td></tr></tbody></table></div><p>I verify AI outputs against original sources. Approval and domain validation remain with people. Confidential data stays in approved services.</p>
-</section>
-<section id="interactive-business-analysis-case" data-portfolio-view="view-methodology-sandbox" data-portfolio-title="methodology: Interactive Change &amp; Impact Analysis"><span id="sandbox" class="legacy-anchor" aria-hidden="true"></span><h2><span class="sec-num">06</span>Interactive Change &amp; Impact Analysis</h2>
-<div id="workbench">
-<p class="case-label">Fictional case · Document management</p>
-<p class="case-request">“We need a way for administrators to permanently delete documents we no longer use.”</p>
-<h3>What I would clarify first</h3>
-<p>Do users need a shorter active list or permanent deletion? Archiving solves the first problem. This case also requires removing duplicate files that consume storage.</p>
-<h3>My recommendation</h3>
-<p>Keep archiving available and allow permanent deletion only for eligible documents. Recheck case links and retention holds when deletion is requested.</p>
-<div class="case-grid">
-<div class="case-item"><h4>R01 · Deletion rule</h4>
-<p>Only an authorised administrator can delete a document. Block deletion if the document is on hold or linked to an open case.</p>
-<p><strong>Test T01</strong> · Verify deletion with and without a retention hold for an authorised administrator and unlinked document.</p></div>
-<div class="case-item"><h4>R02 · Audit rule</h4>
-<p>Record every deletion attempt, including the user, document ID, time and outcome.</p>
-<p><strong>Test T02</strong> · Verify all four audit fields for allowed and blocked attempts.</p></div>
+<p>I start from evidence, check what the system already supports and define scope before writing requirements. AI helps me with research, drafting and consistency checks; I remain responsible for decisions and validation.</p>
+<nav class="section-nav" aria-label="Methodology topics"><a href="#how-i-work"><span class="topic-number" aria-hidden="true">01</span>Workflow</a><a href="#ai-tools-and-workflow-automation"><span class="topic-number" aria-hidden="true">02</span>AI tools I use</a><a href="#experience-at-docebo"><span class="topic-number" aria-hidden="true">03</span>Experience at Docebo</a></nav>
+<section id="how-i-work" data-portfolio-view="view-methodology-framework" data-portfolio-title="methodology: How I work"><span id="discovery-and-technical-investigation" class="legacy-anchor" aria-hidden="true"></span><span id="framework" class="legacy-anchor" aria-hidden="true"></span><h2><span class="sec-num">01</span>How I work: two delivery models</h2>
+<p>The same discipline, two delivery models. In product work, requirements come out of discovery with the product trio; in consulting, they come out of client sessions and are formally signed off. Select a step to see what I do, with whom, the tools and the output. Switch to the AI-augmented view to see where AI changes the work, and where it doesn’t.</p>
+<div class="wf-mode" role="group" aria-label="Workflow view" hidden>
+<button type="button" class="wf-mode-btn" data-mode="today" aria-pressed="true">How I worked</button>
+<button type="button" class="wf-mode-btn" data-mode="ai" aria-pressed="false">AI-augmented</button>
 </div>
-<div class="policy">
-<p class="case-label">Policy change</p>
-<p>The records team now requires a current retention classification before a document can be deleted. What happens if the classification has expired?</p>
-<details id="change"><summary>Apply the new rule and compare results</summary>
-<p><strong>One requirement changes.</strong> The policy changes eligibility, not permissions or audit rules.</p>
-<p>Compare an authorised administrator deleting a document not linked to an open case.</p>
-<div class="sample" hidden id="controls">
-<label>Retention classification<select id="classification"><option value="expired">Expired</option><option value="current">Current</option><option value="missing">Missing</option><option value="unknown">Cannot be verified</option></select></label>
-<label><input type="checkbox" id="hold"> Document is on hold</label>
+<div class="wf" id="wf">
+<div class="wf-lane wf-product"><div class="wf-lane-head"><h3>Product · B2B SaaS</h3><p>Discovery with the product trio, monthly releases, gradual rollout</p><p class="wf-aug-note">AI as I used it at Docebo.</p></div><ol class="wf-list"><li class="wf-step"><details>
+<summary><span class="wf-num">1</span><span class="wf-head"><strong>Need intake</strong><small>A product opportunity from research, or a specific customer request prioritised by the VP.</small><small class="wf-aug-line"><b>AI</b> One AI agent across Jira, Confluence, Zendesk and Productboard finds related requests and documentation.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Capture the need in Jira, the single source of truth, and collect the first evidence: customer tickets, customer context and usage data.</p>
+<p><span class="wf-label">With</span>Product Manager, VP, Customer Success</p>
+<p><span class="wf-label">Output</span>A qualified need, ready for discovery</p>
+<div class="wf-aug"><span class="wf-label">AI used at Docebo</span>Instead of searching tool by tool, an AI agent integrated with Jira, Confluence, Zendesk and Productboard retrieves related requests, previous decisions, customer tickets and existing documentation in one place.<em>Human review: every output is checked against the sources before it is shared or approved.</em></div><div class="wf-chips"><span class="wf-chip">Jira</span><span class="wf-chip">Zendesk</span><span class="wf-chip">Pendo</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">2</span><span class="wf-head"><strong>Discovery with the product trio</strong><small>Analyse the need with Product, Design and Engineering.</small><small class="wf-aug-line"><b>AI</b> Transcripts give draft notes; needs are checked against data and feedback in minutes.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>With the Product Manager, Design, the Engineering Manager and team leaders, analyse the need: options, design and technical constraints, and whether existing capabilities already cover it. Verify assumptions with Pendo checks and data extractions, and prepare previews by editing the product’s HTML in the browser.</p>
+<p><span class="wf-label">With</span>Product Manager, Designer, Engineering Manager, team leaders</p>
+<p><span class="wf-label">Output</span>Chosen direction, constraints and open decisions</p>
+<p class="wf-link"><a href="#solution-necessity-check">Solution Necessity Check →</a></p><div class="wf-aug"><span class="wf-label">AI used at Docebo</span>Meeting transcription gives a first draft of notes and decisions. The agent helps verify the business need against usage data, feedback and existing documentation, so the trio discusses evidence instead of searching for it.<em>Human review: every output is checked against the sources before it is shared or approved.</em></div><div class="wf-chips"><span class="wf-chip">Teams / Zoom / Meet</span><span class="wf-chip">FigJam</span><span class="wf-chip">Figma</span><span class="wf-chip">Browser DevTools</span><span class="wf-chip">Pendo</span><span class="wf-chip">SQL</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">3</span><span class="wf-head"><strong>Requirements &amp; release plan</strong><small>Turn discovery outcomes into testable requirements and release stages.</small><small class="wf-aug-line"><b>AI</b> First drafts of requirements, use cases and scenarios; constraints surfaced early.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Write functional, non-functional and technical requirements, business rules, permissions and Gherkin acceptance criteria based on the discovery outcomes. Define the MVP and the increments that follow, within the monthly value-release rules and fixed release dates.</p>
+<p><span class="wf-label">With</span>Written by me, based on the discovery outcomes</p>
+<p><span class="wf-label">Output</span>Product delivery specification, MVP and release stages</p>
+<p><span class="wf-label">AI support</span>Company AI assistant for drafting requirements, scenarios and UML; about 50% less preparation time, review included</p><p class="wf-link"><a href="./artefacts/product-delivery-specification-template.html">Product delivery template →</a></p><div class="wf-aug"><span class="wf-label">AI used at Docebo</span>Drafts of requirements, use cases and scenarios are ready in minutes, together with possible constraints, edge cases and open questions to bring to the table, instead of starting from a blank page.<em>Human review: every output is checked against the sources before it is shared or approved.</em></div><div class="wf-chips"><span class="wf-chip">Confluence</span><span class="wf-chip">Jira</span><span class="wf-chip">Draw.io</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">4</span><span class="wf-head"><strong>End of discovery</strong><small>Close discovery with an agreed scope.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Confirm scope, exclusions, MVP and release stages with the product trio before the work enters delivery.</p>
+<p><span class="wf-label">With</span>Product trio</p>
+<p><span class="wf-label">Output</span>Approved scope, ready for engineering</p>
+<p class="wf-link"><a href="./case-study-course-session-duplication.html">See a real example: Course &amp; Session Duplication →</a></p><div class="wf-chips"><span class="wf-chip">Confluence</span><span class="wf-chip">Jira</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">5</span><span class="wf-head"><strong>Engineering review</strong><small>Engineering breaks the scope down into epics and tasks.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>The Engineering Manager creates epics and tasks. I clarify expected behaviour, edge cases and API details during refinement, and keep requirements and tickets traceable.</p>
+<p><span class="wf-label">With</span>Engineering Manager, team leaders, developers</p>
+<p><span class="wf-label">Output</span>Refined backlog linked to requirements</p>
+<div class="wf-chips"><span class="wf-chip">Jira</span><span class="wf-chip">Confluence</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">6</span><span class="wf-head"><strong>Development &amp; validation</strong><small>Keep what is built aligned with what was agreed.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Review designs against requirements, assess scope changes, investigate defects and integration issues through payloads and logs, and support Quality Engineers during functional validation.</p>
+<p><span class="wf-label">With</span>Developers, Designers, Quality Engineers</p>
+<p><span class="wf-label">Output</span>Validated increment</p>
+<div class="wf-chips"><span class="wf-chip">Jira</span><span class="wf-chip">Figma</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">7</span><span class="wf-head"><strong>Release &amp; communication</strong><small>Monthly releases on fixed dates, communicated in advance when needed.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Work with technical writers on documentation and release notes. Breaking changes or special conditions trigger pre-communications to customers. Features are published in Productboard for Product Management and Marketing.</p>
+<p><span class="wf-label">With</span>Product Manager, Technical Writers, Marketing</p>
+<p><span class="wf-label">Output</span>Release notes, customer communications, published features</p>
+<div class="wf-chips"><span class="wf-chip">Productboard</span><span class="wf-chip">Jira</span><span class="wf-chip">Confluence</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">8</span><span class="wf-head"><strong>Gradual rollout</strong><small>Large features go live step by step, with rollback.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Enable large features on selected platforms and customers first, then progressively on all others, keeping a rollback path given the number of users affected. Feedback and adoption data feed the next discovery.</p>
+<p><span class="wf-label">With</span>Engineering, Product Manager</p>
+<p><span class="wf-label">Output</span>Feature live for all customers; new evidence for the next cycle</p>
+<div class="wf-chips"><span class="wf-chip">Pendo</span><span class="wf-chip">Zendesk</span></div>
+</div></details></li></ol></div>
+<div class="wf-lane wf-enterprise"><div class="wf-lane-head"><h3>Enterprise · IT consulting</h3><p>Client sessions, formal sign-off, test → UAT → production</p><p class="wf-aug-note">An approach I would apply today.</p></div><ol class="wf-list"><li class="wf-step"><details>
+<summary><span class="wf-num">1</span><span class="wf-head"><strong>Kick-off workshop</strong><small>Introduce the project and agree how requirements will be collected.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Run an introductory workshop with the client: objectives, stakeholders, scope and the plan for the requirements sessions.</p>
+<p><span class="wf-label">With</span>Client, project manager, architect</p>
+<p><span class="wf-label">Output</span>Agreed objectives and session plan</p>
+<div class="wf-chips"><span class="wf-chip">In person</span><span class="wf-chip">Video conference</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">2</span><span class="wf-head"><strong>Requirements sessions</strong><small>Sessions with the client and end users on processes and needs.</small><small class="wf-aug-line"><b>AI</b> Transcription replaces handwritten notes; minutes start from a draft.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Reconstruct work processes, needs and constraints with the client and end users, and model AS-IS and TO-BE flows. Every meeting produces minutes that the client approves one by one.</p>
+<p><span class="wf-label">With</span>Client stakeholders, end users</p>
+<p><span class="wf-label">Output</span>Client-approved meeting minutes, process models</p>
+<div class="wf-aug"><span class="wf-label">An approach I would apply today</span>Instead of handwritten notes retyped into text files, transcription produces a draft of the minutes with decisions and open points, which I check and complete before sending them for client approval.<em>Human review: every output is checked against the sources before it is shared or approved.</em></div><div class="wf-chips"><span class="wf-chip">Word</span><span class="wf-chip">Draw.io</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">3</span><span class="wf-head"><strong>Requirements specification</strong><small>Translate the approved minutes into requirements.</small><small class="wf-aug-line"><b>AI</b> Requirements and scenarios drafted from approved minutes; constraints flagged early.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Write the requirements from the approved minutes, in the client’s document format or, if they have none, the company template: functionality, business rules, roles and permissions, system behaviour and interface details. Technical parts refer to the architect’s documentation.</p>
+<p><span class="wf-label">With</span>Architect (technical documentation)</p>
+<p><span class="wf-label">Output</span>Formal requirements specification</p>
+<p class="wf-link"><a href="./artefacts/formal-requirements-specification-template.html">Formal requirements template →</a></p><div class="wf-aug"><span class="wf-label">An approach I would apply today</span>Requirements, use cases and scenarios are drafted from the approved minutes, with constraints and inconsistencies flagged early, ready to discuss with the architect and the client.<em>Human review: every output is checked against the sources before it is shared or approved.</em></div><div class="wf-chips"><span class="wf-chip">Word</span><span class="wf-chip">Excel</span><span class="wf-chip">Draw.io</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">4</span><span class="wf-head"><strong>Requirements acceptance</strong><small>Formal sign-off by the client.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Review the specification with the client and obtain formal acceptance before development starts. Later changes go through change requests.</p>
+<p><span class="wf-label">With</span>Client</p>
+<p><span class="wf-label">Output</span>Signed-off requirements baseline</p>
+<div class="wf-chips"><span class="wf-chip">Word</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">5</span><span class="wf-head"><strong>Development planning</strong><small>Phases aligned with the project plan and deadlines.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Agree development phases with the architect and team leader according to the project plan and deadlines. Large developments are split into several phases; a project can last a year.</p>
+<p><span class="wf-label">With</span>Architect, team leader</p>
+<p><span class="wf-label">Output</span>Development plan and phases</p>
+<div class="wf-chips"><span class="wf-chip">Jira</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">6</span><span class="wf-head"><strong>Test environment release</strong><small>First release to the test environment.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Prepare the test plan in the client’s or the company’s format, run functional testing on the test environment and follow defects through resolution with the developers.</p>
+<p><span class="wf-label">With</span>Developers</p>
+<p><span class="wf-label">Output</span>Tested release, defects resolved</p>
+<div class="wf-chips"><span class="wf-chip">Word</span><span class="wf-chip">Excel</span><span class="wf-chip">Jira</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">7</span><span class="wf-head"><strong>UAT &amp; approval</strong><small>The client tests and approves.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Run user acceptance testing with the client, manage defects and change requests, and obtain approval to move forward.</p>
+<p><span class="wf-label">With</span>Client, end users</p>
+<p><span class="wf-label">Output</span>UAT approval</p>
+<div class="wf-chips"><span class="wf-chip">Jira</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">8</span><span class="wf-head"><strong>Pre-production &amp; training</strong><small>Final checks; user training can start here.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Release to pre-production for final verification. End-user training can already start in pre-production, together with client-specific documentation.</p>
+<p><span class="wf-label">With</span>Client, end users</p>
+<p><span class="wf-label">Output</span>Trained users, documentation</p>
+<div class="wf-chips"><span class="wf-chip">Word</span></div>
+</div></details></li>
+<li class="wf-step"><details>
+<summary><span class="wf-num">9</span><span class="wf-head"><strong>Production &amp; support</strong><small>Go-live and post-production support.</small></span><span class="wf-toggle" aria-hidden="true">+</span></summary>
+<div class="wf-body">
+<p><span class="wf-label">What I do</span>Coordinate the production release and provide post-go-live support.</p>
+<p><span class="wf-label">With</span>Client, development team</p>
+<p><span class="wf-label">Output</span>Live solution and support</p>
+<div class="wf-chips"><span class="wf-chip">Jira</span></div>
+</div></details></li></ol></div>
 </div>
-<noscript><p>In this example, the classification has expired and the document is not on hold.</p></noscript>
-<div aria-live="polite" aria-atomic="true">
-<div class="case-grid">
-<div class="case-item"><h4>Before · R01</h4><p>Check the administrator’s permissions, retention holds and links to open cases.</p><p class="outcome" id="before">T01 · Deletion allowed</p></div>
-<div class="case-item revised"><h4>After · R01 revised</h4><p>Keep all existing checks. Also block deletion if the classification is missing, expired or cannot be verified.</p><p class="outcome" id="after" data-blocked="true">T01 · Deletion blocked</p></div>
-</div>
-<p id="reason">The classification has expired. Only the revised rule blocks deletion.</p>
-</div>
-<p class="case-foot"><strong>R02 and T02 · Unchanged</strong> · Keep the audit rule approved; rerun T02 under both rules to verify the correct outcome.</p>
-</details>
-</div>
-</div>
+<p class="wf-note">Stages can overlap: discovery findings, delivery feedback and change requests feed back into analysis.</p>
+<span id="solution-evaluation-and-decision-making" class="legacy-anchor" aria-hidden="true"></span>
+<h3 id="solution-necessity-check"><span id="solution-check" class="legacy-anchor" aria-hidden="true"></span>Solution Necessity Check</h3><p>Before defining a new feature, I establish whether the need is real, whether existing capabilities can address it and whether additional development is justified.</p><div class="necessity" data-portfolio-view="view-methodology-solution-check" data-portfolio-title="methodology: Solution Necessity Check" role="group" aria-label="Solution necessity check">
+<div class="necessity-start">New business need or change request</div><div class="necessity-arrow" aria-hidden="true">↓</div>
+<div class="necessity-row"><div class="necessity-question"><span class="method-index">EVIDENCE</span><strong>Is the problem supported by sufficient evidence?</strong></div><div class="necessity-branch"><span class="necessity-branch-label">No →</span><div><strong>Investigate further</strong><small>Gather evidence, clarify the need and review it again.</small></div></div></div>
+<div class="necessity-path">Yes <span aria-hidden="true">↓</span></div>
+<div class="necessity-row"><div class="necessity-question"><span class="method-index">EXISTING CAPABILITIES</span><strong>Can the need be met without new development?</strong></div><div class="necessity-branch"><span class="necessity-branch-label">Yes →</span><div><strong>Reuse or configure</strong><small>Validate the existing solution or acceptable workaround.</small></div></div></div>
+<div class="necessity-path">No <span aria-hidden="true">↓</span></div>
+<div class="necessity-row"><div class="necessity-question"><span class="method-index">VALUE &amp; FEASIBILITY</span><strong>Is new development justified and feasible?</strong></div><div class="necessity-branch"><span class="necessity-branch-label">No →</span><div><strong>Defer or decline</strong><small>Explain the rationale, record the decision and revisit if conditions change.</small></div></div></div>
+<div class="necessity-path">Yes <span aria-hidden="true">↓</span></div>
+<div class="necessity-end">Agree scope, MVP and delivery stages</div></div>
+
+<h3>Working principles</h3><ul><li>Start with the problem and investigate the current system before defining a solution.</li><li>Prefer reuse or configuration when it meets the need; justify development through evidence, value and feasibility.</li><li>Keep source evidence, AI suggestions and approved decisions separate.</li><li>Review requirements with the decision owners and delivery teams.</li><li>When something changes, review only the affected requirements and tests, without silently changing approved content.</li></ul>
 </section>
-<section id="expected-value-and-human-oversight" data-portfolio-view="view-methodology-value" data-portfolio-title="methodology: Expected value &amp; human oversight"><span id="value" class="legacy-anchor" aria-hidden="true"></span><h2>Expected Value &amp; Human Oversight</h2>
-<p>At Docebo, I estimate the internal AI assistant halved preparation time for selected deliverables, including review and validation. This is not a measured team-wide gain. The interactive case is a simulation, not an enterprise deployment.</p>
+<section id="ai-tools-and-workflow-automation" data-portfolio-view="view-methodology-tools" data-portfolio-title="methodology: AI Tools"><span id="tools" class="legacy-anchor" aria-hidden="true"></span><h2><span class="sec-num">02</span>AI tools I use</h2>
+<p>Only tools I have actually used, and where.</p>
+<div class="table-scroll"><table><thead><tr><th>Activity</th><th>Tool</th><th>Where</th><th>Control</th></tr></thead><tbody><tr><td>Meeting capture &amp; synthesis</td><td>Teams / Zoom / Meet transcription and AI summaries</td><td>Professional</td><td>Decisions and actions verified before sharing</td></tr><tr><td>Requirements preparation</td><td>Company AI assistant: analysis of historical information, drafts of requirements, use cases, scenarios and UML</td><td>Docebo</td><td>Reviewed and validated before use; about 50% less preparation time on selected deliverables</td></tr><tr><td>Research &amp; benchmarking</td><td>ChatGPT / Claude / Perplexity</td><td>Personal projects</td><td>Sources checked; AI summaries not treated as facts</td></tr><tr><td>Knowledge discovery</td><td>NotebookLM</td><td>Personal projects</td><td>Citations checked against the original sources</td></tr><tr><td>Functional prototyping</td><td>Google Stitch</td><td>Personal projects (VetDx)</td><td>Interactions reviewed against requirements</td></tr><tr><td>Workflow automation</td><td>n8n</td><td>Personal projects (experimental)</td><td>Deterministic checks only; no changes without approval</td></tr><tr><td>Versioning &amp; traceability</td><td>GitHub</td><td>Personal projects</td><td>Changes recorded and reviewed</td></tr></tbody></table></div>
+<p><strong>Automation boundary.</strong> Code can check IDs, links, required fields and versions. Meaning, context and conflicts need human review with the decision owners; confidential material never goes to an unapproved AI service.</p>
+</section>
+<section id="experience-at-docebo" data-portfolio-view="view-methodology-value" data-portfolio-title="methodology: Experience at Docebo"><span id="expected-value-and-human-oversight" class="legacy-anchor" aria-hidden="true"></span><span id="value" class="legacy-anchor" aria-hidden="true"></span><h2><span class="sec-num">03</span>Experience at Docebo</h2>
+<p>I used the company's AI assistant to analyse historical information and prepare requirements, scenarios and diagrams. For selected deliverables, I estimate that this reduced preparation time by around 50%, including review and validation.</p>
+
 </section>
 <div class="related"><h3>Related professional work</h3><div class="rel-grid"><a class="rel-card" href="case-study-course-session-duplication.html" data-portfolio-click="click-duplication" data-portfolio-title="Click: Course and Session Duplication"><div class="rel-eyebrow">Professional case study</div><h4>Course and Session Duplication</h4><p>Functional analysis, rules and acceptance criteria.</p></a><a class="rel-card" href="case-study-vetdx.html" data-portfolio-click="click-vetdx" data-portfolio-title="Click: VetDx"><div class="rel-eyebrow">Independent product initiative</div><h4>VetDx</h4><p>Designing a veterinary clinical assistant for differential diagnosis and follow-up.</p></a></div></div>
-</main><footer>Elena Ticca · Senior Business Analyst · Requirements Engineering · Product &amp; Consulting</footer><script>
+</main><footer>Elena Ticca · Senior Business Analyst · Requirements Engineering · Product &amp; Consulting</footer>
+<script>
 (() => {
-  const change = document.getElementById('change');
-  const classification = document.getElementById('classification');
-  const hold = document.getElementById('hold');
-  function compare(status, held) {
-    // The sample fixes permissions and open-case links to isolate the policy change.
-    const before = !held;
-    const after = before && status === 'current';
-    const reason = held ? 'Both rules block deletion because the document is on hold. A current classification cannot override a hold.'
-      : after ? 'Both rules allow deletion. The classification is current and all existing checks pass.'
-      : 'The classification ' + ({expired:'has expired',missing:'is missing',unknown:'cannot be verified'})[status] + '. Only the revised rule blocks deletion.';
-    return {before, after, reason};
-  }
-  function render() {
-    const result = compare(classification.value, hold.checked);
-    for (const key of ['before','after']) {
-      const item = document.getElementById(key);
-      item.dataset.blocked = String(!result[key]);
-      item.textContent = 'T01 · Deletion ' + (result[key] ? 'allowed' : 'blocked');
-    }
-    document.getElementById('reason').textContent = result.reason;
-  }
-  for (const field of [classification, hold]) field.addEventListener('change', () => {
-    render();
-    window.portfolioTrack?.('sandbox-deletion-test','Deletion case · Test changed');
+  const wf = document.getElementById('wf');
+  const bar = document.querySelector('.wf-mode');
+  if (!wf || !bar) return;
+  const set = (mode) => {
+    wf.classList.toggle('wf-today', mode === 'today');
+    wf.classList.toggle('wf-ai', mode === 'ai');
+    bar.querySelectorAll('.wf-mode-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+  };
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('.wf-mode-btn'); if (!b) return;
+    set(b.dataset.mode);
+    window.portfolioTrack?.('workflow-mode-' + b.dataset.mode, 'Workflow view: ' + b.dataset.mode);
   });
-  document.getElementById('controls').hidden = false;
-  render();
-  change.addEventListener('toggle', () => {
-    if (change.open) window.portfolioTrack?.('sandbox-deletion-comparison','Deletion case · Comparison opened');
-  });
+  bar.hidden = false;
+  set('today');
 })();
 </script>
 </body></html>
