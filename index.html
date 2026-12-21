@@ -190,12 +190,40 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 .legacy-anchor{display:block;height:0;overflow:hidden;scroll-margin-top:100px}
 section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 @media(max-width:600px){.legacy-anchor,section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:135px}}
-</style><style>@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}</style></head>
+</style><style>@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}</style><style>
+/* Homepage: visual hierarchy and reading order */
+#case-studies-and-deliverables .wrap,#my-approach .wrap,#professional-experience .wrap,#independent-project .wrap{padding-top:64px;padding-bottom:64px}
+#case-studies-and-deliverables .section-sub,#my-approach .section-sub{margin-bottom:20px}
+#case-studies-and-deliverables .section-line,#my-approach .section-line,#professional-experience .section-line{margin:18px 0 30px}
+#my-approach .method-workflow .proj-card{max-width:none}
+.subsection-title{font-family:'DM Serif Display',serif;font-size:1.55rem;font-weight:400;line-height:1.2;color:var(--text);margin-bottom:16px}
+.method-templates,.background-credentials{margin-top:34px}
+.template-grid{align-items:stretch}
+.template-grid .proj-card{display:flex;flex-direction:column}
+.template-grid .proj-card .action-row{margin-top:auto;padding-top:18px}
+.proj-card p{font-size:.92rem;line-height:1.75}
+.proj-card li{font-size:.88rem;line-height:1.65}
+.background-intro{margin-bottom:18px}
+.exp-item{cursor:default}
+.exp-header{grid-template-columns:124px minmax(0,1fr);gap:20px}
+.exp-header>div:last-child{display:none}
+.exp-date{font-size:.82rem}
+.exp-desc{font-size:.88rem;line-height:1.65}
+.cap-val{font-size:.9rem;line-height:1.65}
+#about,#requirements-templates{scroll-margin-top:100px}
+#independent-project .wrap>h2{margin-bottom:22px}
+@media(max-width:860px){
+  #case-studies-and-deliverables .wrap,#my-approach .wrap,#professional-experience .wrap,#independent-project .wrap{padding-top:48px;padding-bottom:48px}
+  .exp-header{grid-template-columns:1fr;gap:7px;padding:18px 20px}
+  .method-templates,.background-credentials{margin-top:28px}
+}
+@media(max-width:600px){#about,#requirements-templates{scroll-margin-top:135px}.proj-card{padding:21px}}
+</style></head>
 <body>
 <header>
 <nav>
 <a class="logo" href="#top" data-portfolio-click="click-home-top" data-portfolio-title="Click: Home / top">Elena Ticca</a>
-<div class="nav-links"><a href="#case-studies-and-deliverables" data-portfolio-click="click-home-capabilities" data-portfolio-title="Click: Home / capabilities">Work</a><a href="#my-approach" data-portfolio-click="click-home-projects" data-portfolio-title="Click: Home / projects">Approach</a><a href="#professional-experience" data-portfolio-click="click-home-experience" data-portfolio-title="Click: Home / experience">Experience</a><a href="#about" data-portfolio-click="click-home-about" data-portfolio-title="Click: Home / about">About</a></div>
+<div class="nav-links"><a href="#case-studies-and-deliverables" data-portfolio-click="click-home-capabilities" data-portfolio-title="Click: Home / capabilities">Work</a><a href="#my-approach" data-portfolio-click="click-home-projects" data-portfolio-title="Click: Home / projects">How I Work</a><a href="#professional-experience" data-portfolio-click="click-home-experience" data-portfolio-title="Click: Home / experience">Experience</a><a href="#independent-project" data-portfolio-click="click-vetdx-nav" data-portfolio-title="Click: Home / VetDx">VetDx</a></div>
 </nav>
 </header>
 <main id="top">
@@ -231,13 +259,12 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 </aside>
 </div>
 </div>
-<!-- CAPABILITIES -->
 <section class="divider" id="case-studies-and-deliverables" data-portfolio-view="view-home-capabilities" data-portfolio-title="home: Projects &amp; Deliverables"><span id="capabilities" class="legacy-anchor" aria-hidden="true"></span>
 <div class="wrap">
-<h2 class="fade-up">Case Study &amp; Templates</h2>
-<p class="section-sub fade-up">An anonymised example of my professional work, alongside reusable requirements templates.</p>
+<h2 class="fade-up">Selected Work</h2>
+<p class="section-sub fade-up">An anonymised example of my professional work, from requirements analysis to release.</p>
 <div class="section-line fade-up"></div>
-<article class="proj-card fade-up" style="margin-bottom:24px">
+<article class="proj-card fade-up">
 <div class="proj-meta">Featured case study · Anonymised professional project</div>
 <h3>Course &amp; Session Duplication</h3>
 <p style="font-weight:600;color:var(--text);margin-top:4px">Requirements Engineering for a B2B SaaS Learning Platform</p>
@@ -251,7 +278,27 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 <a class="action-secondary" href="./artefacts/course-duplication-formal-requirements-adaptation.html" data-portfolio-click="click-formal-example" data-portfolio-title="Click: Formal requirements example">Formal requirements specification <span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
-<div class="proj-grid fade-up" style="margin-top:24px">
+</div>
+</section>
+<section class="divider" id="my-approach" data-portfolio-view="view-home-projects" data-portfolio-title="home: My Approach"><span id="projects" class="legacy-anchor" aria-hidden="true"></span>
+<div class="wrap">
+<h2 class="fade-up">How I Work</h2>
+<p class="section-sub fade-up">How I investigate problems, evaluate solutions and use AI to support analysis and delivery.</p>
+<div class="section-line fade-up"></div>
+<div class="method-workflow">
+<article class="proj-card fade-up" >
+<div class="proj-meta">Personal methodology · Interactive workflow</div>
+<h3>Business Analysis &amp; Requirements Engineering in Practice</h3>
+<p>My approach starts with understanding the business problem, checking existing capabilities and evaluating possible solutions before defining requirements.</p>
+<p>I use AI to support research, technical investigation, requirements preparation and consistency checks. I verify the results against the original sources and remain responsible for the quality of my analysis.</p>
+<p>An interactive workflow shows how I work in two delivery models: product discovery with Product, Design and Engineering, and client projects with formal requirements sign-off.</p>
+
+<div class="action-row"><a class="action-primary" href="./ai-enabled-business-analysis-and-requirements-engineering.html" data-portfolio-click="click-methodology" data-portfolio-title="Click: Working methodology">Explore the workflow <span class="nav-arrow" aria-hidden="true">→</span></a></div>
+</article>
+</div>
+<div class="method-templates" id="requirements-templates">
+<h3 class="subsection-title fade-up">Requirements Templates</h3>
+<div class="proj-grid template-grid fade-up">
 <article class="proj-card">
 <div class="proj-meta">Template · B2B SaaS · Agile delivery</div>
 <h3>Product Delivery Specification</h3>
@@ -282,29 +329,14 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 </article>
 </div>
 </div>
-</section>
-<section class="divider" id="my-approach" data-portfolio-view="view-home-projects" data-portfolio-title="home: My Approach"><span id="projects" class="legacy-anchor" aria-hidden="true"></span>
-<div class="wrap">
-<h2 class="fade-up">My Approach</h2>
-<p class="section-sub fade-up">How I investigate problems, evaluate solutions and use AI to support analysis and delivery.</p>
-<div class="section-line fade-up"></div>
-<div class="proj-grid">
-<article class="proj-card fade-up" style="transition-delay:60ms">
-<div class="proj-meta">Personal methodology · Interactive workflow</div>
-<h3>Business Analysis &amp; Requirements Engineering in Practice</h3>
-<p>My approach starts with understanding the business problem, checking existing capabilities and evaluating possible solutions before defining requirements.</p>
-<p>I use AI to support research, technical investigation, requirements preparation and consistency checks. I verify the results against the original sources and remain responsible for the quality of my analysis.</p>
-<p>An interactive workflow shows how I work in two delivery models: product discovery with Product, Design and Engineering, and client projects with formal requirements sign-off.</p>
-
-<div class="action-row"><a class="action-primary" href="./ai-enabled-business-analysis-and-requirements-engineering.html" data-portfolio-click="click-methodology" data-portfolio-title="Click: Working methodology">Explore the workflow <span class="nav-arrow" aria-hidden="true">→</span></a></div>
-</article>
-</div>
 </div>
 </section>
-<!-- EXPERIENCE -->
 <section class="divider" id="professional-experience" data-portfolio-view="view-home-experience" data-portfolio-title="home: Professional Experience"><span id="experience" class="legacy-anchor" aria-hidden="true"></span>
 <div class="wrap">
-<h2 class="fade-up">Professional Experience</h2>
+<h2 class="fade-up">Experience &amp; Background</h2>
+<div id="about" data-portfolio-view="view-home-about" data-portfolio-title="home: About">
+<p class="section-sub fade-up background-intro">I helped turn a client-specific solution into a configurable enterprise product and worked on the evolution of a mature global SaaS platform.</p>
+</div>
 <div class="section-line fade-up"></div>
 <div class="exp-list fade-up">
 <div class="exp-item">
@@ -348,32 +380,8 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 </div>
 </div>
 </div>
-<div class="action-row fade-up" style="margin-top:20px"><a class="action-primary" href="./Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" download data-portfolio-click="click-cv-pdf-exp" data-portfolio-title="Click: CV PDF (experience)">Full CV (PDF) <span class="nav-arrow" aria-hidden="true">→</span></a></div>
-</div>
-</section>
-
-<section class="divider" id="independent-project">
-<div class="wrap">
-<h2 class="fade-up">Independent Project</h2>
-<article class="proj-card fade-up">
-<div class="proj-meta">In development</div>
-<h3>VetDx — Veterinary Clinical AI Assistant</h3>
-<p>A clinical-support tool I am designing with a veterinary oncologist. I lead discovery and requirements, model clinical workflows and build prototypes, with a focus on tracing every clinical finding back to its source. AI-assisted features are planned and not clinically validated.</p>
-<div class="action-row"><a class="action-secondary" href="./case-study-vetdx.html" data-portfolio-click="click-vetdx" data-portfolio-title="Click: VetDx">Read more <span class="nav-arrow" aria-hidden="true">→</span></a></div>
-</article>
-</div>
-</section>
-<!-- ABOUT -->
-<section class="divider" id="about" data-portfolio-view="view-home-about" data-portfolio-title="home: About">
-<div class="wrap">
-<h2 class="fade-up">About</h2>
-<p class="section-sub fade-up">Senior Business Analyst and Requirements Engineer with about 10 years in IT consulting, enterprise software and B2B SaaS.</p>
-<p class="section-sub fade-up">In product development, I defined requirements for AI-enabled search, an in-product AI assistant and integrations on a learning platform with millions of users. In consulting, I helped turn a client-specific solution into a configurable product adopted by dozens of public-sector organisations.</p>
-<p class="section-sub fade-up">Before defining requirements, I check how people actually work, what the system already supports and where the real problem lies.</p>
-
-
-
-<div class="section-line fade-up"></div>
+<div class="background-credentials">
+<h3 class="subsection-title fade-up">Education &amp; Certifications</h3>
 <div class="caps fade-up">
 <div class="cap-row">
 <div class="cap-label" style="font-size:0.72rem;color:var(--accent-dim)">Education</div>
@@ -388,6 +396,19 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 <div class="cap-val">AI Foundations: Technical, Ethical and Cultural Dimensions · University of Urbino Carlo Bo</div>
 </div>
 </div>
+</div>
+<div class="action-row fade-up" style="margin-top:20px"><a class="action-primary" href="./Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" download data-portfolio-click="click-cv-pdf-exp" data-portfolio-title="Click: CV PDF (experience)">Full CV (PDF) <span class="nav-arrow" aria-hidden="true">→</span></a></div>
+</div>
+</section>
+<section class="divider" id="independent-project">
+<div class="wrap">
+<h2 class="fade-up">Independent Project</h2>
+<article class="proj-card fade-up">
+<div class="proj-meta">In development</div>
+<h3>VetDx — Veterinary Clinical AI Assistant</h3>
+<p>A clinical-support tool I am designing with a veterinary oncologist. I lead discovery and requirements, model clinical workflows and build prototypes, with a focus on tracing every clinical finding back to its source. AI-assisted features are planned and not clinically validated.</p>
+<div class="action-row"><a class="action-secondary" href="./case-study-vetdx.html" data-portfolio-click="click-vetdx" data-portfolio-title="Click: VetDx">Read more <span class="nav-arrow" aria-hidden="true">→</span></a></div>
+</article>
 </div>
 </section>
 </main>
