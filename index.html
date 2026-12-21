@@ -17,10 +17,10 @@ html{scroll-behavior:smooth}
   --surface:#111c31;
   --surface2:#17243d;
   --text:#edf2f7;
-  --muted:#8896b0;
+  --muted:#b3c0d6;
   --subtle:#2e3f5c;
   --accent:#dbe7ff;
-  --accent-dim:#7d95cc;
+  --accent-dim:#a5b9df;
   --border:rgba(255,255,255,0.07);
   --border2:rgba(255,255,255,0.12);
 }
@@ -144,9 +144,7 @@ h3{font-size:0.97rem;font-weight:600;margin-bottom:8px;color:var(--text)}
 
 footer{border-top:1px solid var(--border);padding:26px 48px;font-size:0.8rem;color:var(--muted);display:flex;justify-content:space-between;max-width:1100px;margin:0 auto}
 
-.fade-up{opacity:0;transform:translateY(14px);transition:opacity 560ms ease,transform 560ms ease}
-.fade-up.visible{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){.fade-up{opacity:1;transform:none;transition:none}}
+
 
 @media(max-width:860px){
   nav{padding:16px 24px}
@@ -218,28 +216,71 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
   .method-templates,.background-credentials{margin-top:28px}
 }
 @media(max-width:600px){#about,#requirements-templates{scroll-margin-top:135px}.proj-card{padding:21px}}
-</style></head>
+</style><meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Elena Ticca — Portfolio"/>
+<meta property="og:title" content="Elena Ticca | Senior Business Analyst &amp; Requirements Engineer"/>
+<meta property="og:description" content="10 years across B2B SaaS, enterprise software and IT consulting. Explore a released case study, requirements templates and my interactive workflow."/>
+<meta property="og:url" content="https://elenaticca.github.io/portfolio/"/>
+<meta property="og:image" content="https://elenaticca.github.io/portfolio/assets/portfolio-social.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Elena Ticca — Senior Business Analyst and Requirements Engineer"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="./assets/favicon.png" type="image/png"/>
+
+<style>
+/* Reading hierarchy: navigation, case outcome and supporting links */
+header{position:sticky;top:0;z-index:99}
+nav{position:relative;gap:24px;padding-top:12px;padding-bottom:12px}
+.nav-links{margin-left:auto;align-items:center}
+.nav-cv{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid #617597;border-radius:5px;color:var(--accent);font-size:.83rem;font-weight:600;white-space:nowrap;transition:background 160ms,border-color 160ms}
+.nav-cv:hover{background:var(--surface2);border-color:var(--accent)}
+.nav-cv:focus-visible,.spec-link:focus-visible,.logo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hero .action-row{gap:12px}
+.profile-loc{font-size:.86rem;color:var(--text);margin-bottom:6px}
+.profile-note{line-height:1.55;border:0;padding:0}
+.aside-contact{margin-top:18px;padding-top:16px;border-top:1px solid var(--border2)}
+.contact-link{overflow-wrap:anywhere}
+.proj-card .case-outcome{font-size:.90rem;line-height:1.55;border-left:3px solid var(--accent-dim);padding:10px 12px;margin:15px 0 15px;background:rgba(165,185,223,.075);border-radius:0 4px 4px 0;color:var(--accent)}
+.spec-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px 18px;margin-top:16px;padding-top:13px;border-top:1px solid var(--border2)}
+.spec-label{color:var(--muted);font-size:.77rem;flex-basis:100%}
+.spec-link{color:var(--accent);font-size:.85rem;text-decoration:underline;text-underline-offset:3px;display:inline-flex;gap:7px;align-items:baseline;min-height:28px}
+.spec-link:hover{color:white}
+@media(min-width:861px){.hero{padding-top:76px;padding-bottom:62px}}
+@media(max-width:860px){
+ nav{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:9px 24px}
+ .nav-links{grid-row:2;grid-column:1/-1;margin-left:0;gap:8px 18px}
+ .nav-cv{grid-row:1;grid-column:2}
+ .nav-links a{min-height:32px;display:inline-flex;align-items:center}
+ section[id],h3[id],h2[id],#about,#requirements-templates,.legacy-anchor{scroll-margin-top:135px}
+ .hero{padding-top:44px}
+}
+@media(max-width:360px){nav{padding:9px 16px}.nav-links{gap:3px 12px}.nav-links a{font-size:.75rem}.nav-cv{padding:8px 10px}.hero .action-row{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
 <body>
 <header>
 <nav>
 <a class="logo" href="#top" data-portfolio-click="click-home-top" data-portfolio-title="Click: Home / top">Elena Ticca</a>
 <div class="nav-links"><a href="#case-studies-and-deliverables" data-portfolio-click="click-home-capabilities" data-portfolio-title="Click: Home / capabilities">Work</a><a href="#my-approach" data-portfolio-click="click-home-projects" data-portfolio-title="Click: Home / projects">How I Work</a><a href="#professional-experience" data-portfolio-click="click-home-experience" data-portfolio-title="Click: Home / experience">Experience</a><a href="#independent-project" data-portfolio-click="click-vetdx-nav" data-portfolio-title="Click: Home / VetDx">VetDx</a></div>
+<a class="nav-cv" href="./Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" download="Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" data-portfolio-click="click-cv-pdf-nav" data-portfolio-title="Click: CV PDF (navigation)">Download CV</a>
 </nav>
 </header>
 <main id="top">
 <div class="hero-wrap">
 <div class="hero">
-<div class="fade-up">
+<div >
 <div class="eyebrow">Senior Business Analyst · Requirements Engineer</div>
 <h1>From the real problem to software that ships.</h1>
 <p class="hero-lead">10 years across B2B SaaS, enterprise software and IT consulting, turning complex business needs into clear, testable requirements and supporting software delivery from discovery to release.</p>
-<div class="action-row" style="margin-top:24px"><a class="action-primary" href="./case-study-course-session-duplication.html" data-portfolio-click="click-hero-case" data-portfolio-title="Click: Hero / case study">Explore the case study <span class="nav-arrow" aria-hidden="true">→</span></a></div>
+<div class="action-row" style="margin-top:24px"><a class="action-primary" href="./case-study-course-session-duplication.html" data-portfolio-click="click-hero-case" data-portfolio-title="Click: Hero / case study">Explore the case study <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" download="Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" data-portfolio-click="click-cv-pdf" data-portfolio-title="Click: CV PDF">Download CV <span class="nav-arrow" aria-hidden="true">↓</span></a></div>
 </div>
-<aside class="profile-aside fade-up" style="transition-delay:100ms">
+<aside class="profile-aside" >
 <div class="aside-section-label">Location &amp; Availability</div>
-<div class="profile-loc">Zurich, Switzerland</div>
-<p class="profile-note">EU citizen based in the Zurich area. Open to Business Analysis and Requirements Engineering opportunities across Switzerland, as well as fully remote roles with international companies.</p>
-<div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border)">
+<div class="profile-loc">Zurich, Switzerland · EU citizen</div>
+<p class="profile-note">Open to roles in Switzerland or remote work from Switzerland.</p>
+<div class="aside-contact">
 <div class="aside-section-label">Contact</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <a class="contact-link" href="mailto:elena.ticca@gmail.com">
@@ -250,10 +291,7 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 <strong>LinkedIn</strong>
               linkedin.com/in/elena-ticca-a4a04a219
             </a>
-<a class="contact-link" href="./Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" download="Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" data-portfolio-click="click-cv-pdf" data-portfolio-title="Click: CV PDF">
-<strong>CV</strong>
-              Download PDF
-            </a>
+
 </div>
 </div>
 </aside>
@@ -261,44 +299,42 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 </div>
 <section class="divider" id="case-studies-and-deliverables" data-portfolio-view="view-home-capabilities" data-portfolio-title="home: Projects &amp; Deliverables"><span id="capabilities" class="legacy-anchor" aria-hidden="true"></span>
 <div class="wrap">
-<h2 class="fade-up">Selected Work</h2>
-<p class="section-sub fade-up">An anonymised example of my professional work, from requirements analysis to release.</p>
-<div class="section-line fade-up"></div>
-<article class="proj-card fade-up">
+<h2 >Selected Work</h2>
+<p class="section-sub">An anonymised example of my professional work, from requirements analysis to release.</p>
+<div class="section-line"></div>
+<article class="proj-card">
 <div class="proj-meta">Featured case study · Anonymised professional project</div>
 <h3>Course &amp; Session Duplication</h3>
 <p style="font-weight:600;color:var(--text);margin-top:4px">Requirements Engineering for a B2B SaaS Learning Platform</p>
-<p>How can administrators reuse an existing course structure without duplicating learner records, historical data or information that should remain unique?</p>
-<p>This anonymised professional case shows how I defined the scope, business rules, permissions, system behaviour and acceptance criteria for a duplication feature, including exceptions and partial failures.</p>
-<p><strong>Outcome</strong> · Released to production. Internal testing suggested a reduction of around 50% in course setup time for recurring editions.</p>
-<p>Two specification examples illustrate how I adapt requirements documentation to different delivery environments.</p>
+<p class="case-outcome"><strong>Released to production</strong> · Around 50% less course setup time for recurring editions in internal testing.</p>
+<p>The challenge was to reuse an existing course structure without copying learner records, historical data or information that must remain unique. I defined scope, business rules, permissions, system behaviour and acceptance criteria, including exceptions and partial failures.</p>
 <div class="action-row">
 <a class="action-primary" href="./case-study-course-session-duplication.html" data-portfolio-click="click-duplication" data-portfolio-title="Click: Course and Session Duplication">Read case study <span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="action-secondary" href="./artefacts/course-duplication-product-delivery-example.html" data-portfolio-click="click-product-example" data-portfolio-title="Click: Product delivery example">Product delivery specification <span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="action-secondary" href="./artefacts/course-duplication-formal-requirements-adaptation.html" data-portfolio-click="click-formal-example" data-portfolio-title="Click: Formal requirements example">Formal requirements specification <span class="nav-arrow" aria-hidden="true">→</span></a>
+</div>
+<div class="spec-links"><span class="spec-label">Specification examples</span>
+<a class="spec-link" href="./artefacts/course-duplication-product-delivery-example.html" data-portfolio-click="click-product-example" data-portfolio-title="Click: Product delivery example">Product delivery specification <span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="spec-link" href="./artefacts/course-duplication-formal-requirements-adaptation.html" data-portfolio-click="click-formal-example" data-portfolio-title="Click: Formal requirements example">Formal requirements specification <span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
 </div>
 </section>
 <section class="divider" id="my-approach" data-portfolio-view="view-home-projects" data-portfolio-title="home: My Approach"><span id="projects" class="legacy-anchor" aria-hidden="true"></span>
 <div class="wrap">
-<h2 class="fade-up">How I Work</h2>
-<p class="section-sub fade-up">How I investigate problems, evaluate solutions and use AI to support analysis and delivery.</p>
-<div class="section-line fade-up"></div>
+<h2 >How I Work</h2>
+<p class="section-sub">How I investigate problems, evaluate solutions and use AI to support analysis and delivery.</p>
+<div class="section-line"></div>
 <div class="method-workflow">
-<article class="proj-card fade-up" >
+<article class="proj-card" >
 <div class="proj-meta">Personal methodology · Interactive workflow</div>
 <h3>Business Analysis &amp; Requirements Engineering in Practice</h3>
-<p>My approach starts with understanding the business problem, checking existing capabilities and evaluating possible solutions before defining requirements.</p>
-<p>I use AI to support research, technical investigation, requirements preparation and consistency checks. I verify the results against the original sources and remain responsible for the quality of my analysis.</p>
-<p>An interactive workflow shows how I work in two delivery models: product discovery with Product, Design and Engineering, and client projects with formal requirements sign-off.</p>
+<p>My approach covers product development and enterprise consulting, from investigating business needs and evaluating solutions to defining and validating requirements. The interactive workflow also shows how I used AI in product delivery, checking its outputs against the original sources.</p>
 
 <div class="action-row"><a class="action-primary" href="./ai-enabled-business-analysis-and-requirements-engineering.html" data-portfolio-click="click-methodology" data-portfolio-title="Click: Working methodology">Explore the workflow <span class="nav-arrow" aria-hidden="true">→</span></a></div>
 </article>
 </div>
 <div class="method-templates" id="requirements-templates">
-<h3 class="subsection-title fade-up">Requirements Templates</h3>
-<div class="proj-grid template-grid fade-up">
+<h3 class="subsection-title">Requirements Templates</h3>
+<div class="proj-grid template-grid">
 <article class="proj-card">
 <div class="proj-meta">Template · B2B SaaS · Agile delivery</div>
 <h3>Product Delivery Specification</h3>
@@ -333,12 +369,12 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 </section>
 <section class="divider" id="professional-experience" data-portfolio-view="view-home-experience" data-portfolio-title="home: Professional Experience"><span id="experience" class="legacy-anchor" aria-hidden="true"></span>
 <div class="wrap">
-<h2 class="fade-up">Experience &amp; Background</h2>
+<h2 >Experience &amp; Background</h2>
 <div id="about" data-portfolio-view="view-home-about" data-portfolio-title="home: About">
-<p class="section-sub fade-up background-intro">I helped turn a client-specific solution into a configurable enterprise product and worked on the evolution of a mature global SaaS platform.</p>
+<p class="section-sub background-intro">I helped turn a client-specific solution into a configurable enterprise product and worked on the evolution of a mature global SaaS platform.</p>
 </div>
-<div class="section-line fade-up"></div>
-<div class="exp-list fade-up">
+<div class="section-line"></div>
+<div class="exp-list">
 <div class="exp-item">
 <div class="exp-header" style="cursor:default">
 <div class="exp-date">2022–2026</div>
@@ -381,8 +417,8 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 </div>
 </div>
 <div class="background-credentials">
-<h3 class="subsection-title fade-up">Education &amp; Certifications</h3>
-<div class="caps fade-up">
+<h3 class="subsection-title">Education &amp; Certifications</h3>
+<div class="caps">
 <div class="cap-row">
 <div class="cap-label" style="font-size:0.72rem;color:var(--accent-dim)">Education</div>
 <div class="cap-val">Bachelor's Degree in Computer Engineering · Roma Tre University</div>
@@ -397,13 +433,13 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 </div>
 </div>
 </div>
-<div class="action-row fade-up" style="margin-top:20px"><a class="action-primary" href="./Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" download data-portfolio-click="click-cv-pdf-exp" data-portfolio-title="Click: CV PDF (experience)">Full CV (PDF) <span class="nav-arrow" aria-hidden="true">→</span></a></div>
+<div class="action-row" style="margin-top:20px"><a class="action-primary" href="./Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" download data-portfolio-click="click-cv-pdf-exp" data-portfolio-title="Click: CV PDF (experience)">Full CV (PDF) <span class="nav-arrow" aria-hidden="true">→</span></a></div>
 </div>
 </section>
 <section class="divider" id="independent-project">
 <div class="wrap">
-<h2 class="fade-up">Independent Project</h2>
-<article class="proj-card fade-up">
+<h2 >Independent Project</h2>
+<article class="proj-card">
 <div class="proj-meta">In development</div>
 <h3>VetDx — Veterinary Clinical AI Assistant</h3>
 <p>A clinical-support tool I am designing with a veterinary oncologist. I lead discovery and requirements, model clinical workflows and build prototypes, with a focus on tracing every clinical finding back to its source. AI-assisted features are planned and not clinically validated.</p>
@@ -417,48 +453,6 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 <span>Zurich, Switzerland · <a href="mailto:elena.ticca@gmail.com" style="color:inherit">elena.ticca@gmail.com</a></span>
 <span style="font-size:.72rem">This portfolio uses aggregate visit and interaction analytics. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:inherit">Analytics privacy</a></span>
 </footer>
-<script>
-  const fadeEls = document.querySelectorAll('.fade-up');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }
-    });
-  },{threshold:0.08,rootMargin:'0px 0px -32px 0px'});
-  fadeEls.forEach(el => observer.observe(el));
 
-  document.querySelectorAll('.exp-item').forEach((item, index) => {
-    const trigger = item.querySelector('.exp-header');
-    const detail = item.querySelector('.exp-detail');
-    if (!detail) return;
-    detail.id = `experience-detail-${index + 1}`;
-    trigger.setAttribute('role', 'button');
-    trigger.setAttribute('tabindex', '0');
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.setAttribute('aria-controls', detail.id);
-
-    const toggle = () => {
-      const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.exp-item').forEach(other => {
-        other.classList.remove('open');
-        other.querySelector('.exp-detail').style.maxHeight = null;
-        other.querySelector('.exp-header').setAttribute('aria-expanded', 'false');
-      });
-      if (!wasOpen) {
-        const names=['docebo','eustema','ns12','infoclodio'];
-        if(names[index])window.portfolioTrack?.('experience-open-'+names[index],'Experience expanded: '+names[index]);
-        item.classList.add('open');
-        detail.style.maxHeight = detail.scrollHeight + 'px';
-        trigger.setAttribute('aria-expanded', 'true');
-      }
-    };
-    trigger.addEventListener('click', toggle);
-    trigger.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggle();
-      }
-    });
-  });
-</script>
 </body>
 </html>
