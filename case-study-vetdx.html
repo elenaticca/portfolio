@@ -284,13 +284,16 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 <li>How can veterinarians trace changes to an assessment over time?</li>
 </ul>
 <p>I use the answers to define functional requirements, identify dependencies and prepare acceptance scenarios for review with the veterinarian.</p>
+<div class="note"><h3>Illustrative requirement and acceptance scenario</h3>
+<p><strong>Public example — simplified, not a production specification.</strong> When displaying information extracted from a medical document, the system should distinguish unreviewed information from veterinarian-verified findings and make its original source available for review.</p>
+<p><strong>Given</strong> an extracted finding has not been reviewed, <strong>when</strong> the veterinarian opens it, <strong>then</strong> the finding is identified as unreviewed and the source document can be inspected. If the source is missing, the interface indicates that it cannot be verified.</p></div>
   </section>
 
   <section id="interactive-prototype-and-ux-design" data-portfolio-view="view-vetdx-prototype" data-portfolio-title="vetdx: Prototype &amp; User Experience"><span id="prototype" class="legacy-anchor" aria-hidden="true"></span>
     <h2><span class="sec-num">05</span>Prototype &amp; User Experience</h2>
 <p>I use Google Stitch to explore interface designs and build functional prototypes from the requirements.</p>
 <p>Working through a task with the veterinarian helps me check how the interface presents clinical information and how users move between activities. It also helps me identify missing requirements and clarify assumptions before development continues.</p>
-<p>The current prototype uses synthetic data and simulated interactions.</p>
+<p>The current prototype uses synthetic data and simulated interactions.</p><p>The public case describes the analysis approach without exposing the full clinical model, datasets or implementation. The prototype is not a clinically validated system.</p>
     <div class="prototype-access">
       <button type="button" class="btn btn-primary" id="prototype-access-open" aria-expanded="false" aria-controls="prototype-access-form"><svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Request a guided demonstration</button>
       <form id="prototype-access-form" action="https://formspree.io/f/xyejznqd" method="POST" hidden>
@@ -312,7 +315,7 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
     <h2><span class="sec-num">06</span>Information Governance &amp; AI</h2>
 <p>Before a knowledge source can inform an AI suggestion, I need to establish whether it is relevant, whether we have permission to use it and whether it has been clinically reviewed.</p>
 <p>I created a register to track each source’s origin, version, intended use, review status and usage rights.</p>
-<p>I also define how veterinarians should be able to check the evidence behind a suggestion, distinguish it from a confirmed clinical decision and recognise when the available information is insufficient.</p>
+<p>I also define how veterinarians should be able to check the evidence behind a suggestion, distinguish it from a confirmed clinical decision and recognise when the available information is insufficient.</p><p>Before any clinical deployment, data protection, access controls, retention, responsibility for clinical decisions and applicable regulatory requirements would need to be reviewed. No regulatory compliance or clinical performance claim is made here.</p>
   </section>
 
   <section id="product-scope-and-development-status" data-portfolio-view="view-vetdx-roadmap" data-portfolio-title="vetdx: Project Status"><span id="roadmap" class="legacy-anchor" aria-hidden="true"></span>

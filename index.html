@@ -108,10 +108,10 @@ h3{font-size:0.97rem;font-weight:600;margin-bottom:8px;color:var(--text)}
 .cap-val{padding:16px 22px;font-size:0.86rem;color:var(--muted)}
 
 .exp-list{border:1px solid var(--border);border-radius:6px;overflow:hidden}
-.exp-item{background:var(--surface);border-bottom:1px solid var(--border);cursor:pointer;transition:background 180ms}
+.exp-item{background:var(--surface);border-bottom:1px solid var(--border)}
 .exp-item:last-child{border-bottom:none}
-.exp-item:hover{background:var(--surface2)}
-.exp-header{display:grid;grid-template-columns:156px 1fr 24px;align-items:center;padding:20px 22px;gap:20px}
+
+.exp-header{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:center;padding:20px 22px;gap:20px}
 .exp-date{font-size:0.77rem;color:var(--muted);line-height:1.5;font-feature-settings:'tnum'}
 .exp-role{font-weight:600;font-size:0.93rem;color:var(--text);margin-bottom:3px}
 .exp-co{font-size:0.8rem;color:var(--accent-dim);margin-bottom:4px}
@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--border);padding:26px 48px;font-size:0.8rem;col
   .about-grid{grid-template-columns:1fr}
   .cap-row{grid-template-columns:1fr}
   .cap-label{border-right:none;border-bottom:1px solid var(--border)}
-  .exp-header{grid-template-columns:1fr 24px}
+  .exp-header{grid-template-columns:minmax(0,1fr);gap:6px}
   .exp-date{grid-column:1/-1}
   .exp-detail-inner{padding:0 16px 18px}
   .proj-grid{grid-template-columns:1fr}
@@ -184,7 +184,7 @@ a.action-secondary:hover{background:var(--surface);border-color:var(--accent);co
 .deliverable-link .nav-arrow{color:var(--accent)}
 .nav-links a{color:#c0cce0;padding:5px 0;border-bottom:1px solid transparent}
 .nav-links a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-.exp-header:hover{outline:1px solid var(--border2);outline-offset:5px;border-radius:4px}
+
 @media(max-width:540px){.deliverable-grid{grid-template-columns:1fr}.action-row{gap:8px}.action-row>a{max-width:100%;white-space:normal;text-align:left;justify-content:space-between}}
 </style><script defer src="portfolio-analytics.js"></script><style>/* Keep previously shared section links working. */
 .legacy-anchor{display:block;height:0;overflow:hidden;scroll-margin-top:100px}
@@ -203,9 +203,9 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 <div class="hero">
 <div class="fade-up">
 <div class="eyebrow">Senior Business Analyst · Requirements Engineer</div>
-<h1>Understanding the problem. Defining the solution. Supporting delivery.</h1>
+<h1>From business needs to testable software requirements.</h1>
 <p class="hero-lead">I work with clients, product teams and engineers to understand business needs, explore possible solutions and define how software should behave.</p>
-<p class="hero-lead">Here you can explore examples of my work in product discovery, business analysis and requirements engineering, from the initial investigation through delivery and validation.</p>
+<p class="hero-lead">Explore a real, anonymised SaaS case: course and session duplication, with business rules, acceptance criteria and two specification examples.</p><div class="action-row"><a class="action-primary" href="./case-study-course-session-duplication.html" data-portfolio-click="click-duplication-hero" data-portfolio-title="Click: Course and Session Duplication / hero">Explore the featured case study <span class="nav-arrow" aria-hidden="true">→</span></a></div>
 <div class="chip-group" style="margin-top:24px"><span class="chip">Requirements Engineering</span><span class="chip">Business Process Analysis</span><span class="chip">Product Discovery</span><span class="chip">Functional Analysis</span><span class="chip">Systems Integration</span><span class="chip">Process Modelling</span><span class="chip">Impact Analysis</span><span class="chip">Data Migration</span></div>
 </div>
 <aside class="profile-aside fade-up" style="transition-delay:100ms">
@@ -253,7 +253,7 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 </div>
 <div class="cap-row">
 <div class="cap-label" style="font-size:0.72rem;color:var(--accent-dim)">Certifications</div>
-<div class="cap-val">Scrum Fundamentals Certified (SFC) · SCRUMstudy<br>IREB CPRE-FL — Requirements Engineering</div>
+<div class="cap-val">IREB Certified Professional for Requirements Engineering – Foundation Level (CPRE-FL)<br>Scrum Fundamentals Certified (SFC) · SCRUMstudy</div>
 </div>
 <div class="cap-row">
 <div class="cap-label" style="font-size:0.72rem;color:var(--accent-dim)">Further training</div>
@@ -281,22 +281,7 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 <a class="action-secondary" href="./artefacts/course-duplication-formal-requirements-adaptation.html" data-portfolio-click="click-formal-example" data-portfolio-title="Click: Formal requirements example">Formal requirements specification <span class="nav-arrow" aria-hidden="true">→</span></a>
 </div>
 </article>
-<article class="proj-card fade-up" style="margin-bottom:24px">
-<div class="proj-meta">Independent product initiative · In development</div>
-<h3>VetDx — Veterinary Clinical Assistant</h3>
-<p>I’m designing VetDx with a veterinary oncologist. The assistant would suggest possible diagnoses for veterinarians to consider, help them track follow-up visits and support their review of each case as new findings emerge.</p>
-<p>I lead product discovery, define requirements, model clinical workflows and build functional prototypes. A key part of my work is making it easy for veterinarians to check clinical information against its original source.</p>
-<p><strong>Project status</strong> · Product design and functional prototyping are in progress. AI-assisted clinical reasoning is a planned capability and has not been clinically validated.</p>
-<div class="chip-group"><span class="chip">Product Discovery</span><span class="chip">Requirements Engineering</span><span class="chip">Document Intelligence</span><span class="chip">Information Governance</span><span class="chip">AI Governance</span></div>
-<div class="action-row"><a class="action-primary" href="./case-study-vetdx.html" data-portfolio-click="click-vetdx" data-portfolio-title="Click: VetDx">Explore public case study <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./case-study-vetdx.html#interactive-prototype-and-ux-design" data-portfolio-click="click-vetdx-prototype" data-portfolio-title="Click: VetDx / prototype"><svg class="nav-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Request a guided demonstration</a></div>
-<p style="margin-top:22px">Inside the case study</p>
-<div class="deliverable-grid">
-<a class="deliverable-link" href="./case-study-vetdx.html#clinical-workflow-modelling" data-portfolio-click="click-vetdx-workflows" data-portfolio-title="Click: VetDx / workflows"><span><strong>Clinical Workflow</strong><small>From initial assessment to follow-up</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="deliverable-link" href="./case-study-vetdx.html#requirements-engineering-and-traceability" data-portfolio-click="click-vetdx-traceability" data-portfolio-title="Click: VetDx / traceability"><span><strong>Requirements Engineering</strong><small>Questions that shape the requirements</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="deliverable-link" href="./case-study-vetdx.html#knowledge-and-source-register" data-portfolio-click="click-vetdx-sources" data-portfolio-title="Click: VetDx / sources"><span><strong>Information Governance &amp; AI</strong><small>Source checks and clinical review</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-<a class="deliverable-link" href="./case-study-vetdx.html#product-scope-and-development-status" data-portfolio-click="click-vetdx-roadmap" data-portfolio-title="Click: VetDx / roadmap"><span><strong>Project Status</strong><small>Development and clinical validation</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-</div>
-</article>
+
 <h3 class="fade-up" style="margin:28px 0 12px;font-size:1.12rem;color:var(--text)">Core Capabilities</h3>
 <div class="caps fade-up">
 <div class="cap-row">
@@ -354,6 +339,23 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 </div>
 </article>
 </div>
+
+<article class="proj-card fade-up" style="margin-top:24px">
+<div class="proj-meta">Independent project · 2026–present</div>
+<h3>VetDx — Veterinary Clinical Assistant</h3>
+<p>I’m designing VetDx with a veterinary oncologist. The assistant would suggest possible diagnoses for veterinarians to consider, help them track follow-up visits and support their review of each case as new findings emerge.</p>
+<p>I lead product discovery, define requirements, model clinical workflows and build functional prototypes. A key part of my work is making it easy for veterinarians to check clinical information against its original source.</p>
+<p><strong>Project status</strong> · Product design and functional prototyping are in progress. AI-assisted clinical reasoning is a planned capability and has not been clinically validated.</p>
+<div class="chip-group"><span class="chip">Product Discovery</span><span class="chip">Requirements Engineering</span><span class="chip">Document Intelligence</span><span class="chip">Information Governance</span><span class="chip">AI Governance</span></div>
+<div class="action-row"><a class="action-primary" href="./case-study-vetdx.html" data-portfolio-click="click-vetdx" data-portfolio-title="Click: VetDx">Explore public case study <span class="nav-arrow" aria-hidden="true">→</span></a></div>
+<p style="margin-top:22px">Inside the case study</p>
+<div class="deliverable-grid">
+<a class="deliverable-link" href="./case-study-vetdx.html#clinical-workflow-modelling" data-portfolio-click="click-vetdx-workflows" data-portfolio-title="Click: VetDx / workflows"><span><strong>Clinical Workflow</strong><small>From initial assessment to follow-up</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#requirements-engineering-and-traceability" data-portfolio-click="click-vetdx-traceability" data-portfolio-title="Click: VetDx / traceability"><span><strong>Requirements Engineering</strong><small>Questions that shape the requirements</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#knowledge-and-source-register" data-portfolio-click="click-vetdx-sources" data-portfolio-title="Click: VetDx / sources"><span><strong>Information Governance &amp; AI</strong><small>Source checks and clinical review</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+<a class="deliverable-link" href="./case-study-vetdx.html#product-scope-and-development-status" data-portfolio-click="click-vetdx-roadmap" data-portfolio-title="Click: VetDx / roadmap"><span><strong>Project Status</strong><small>Development and clinical validation</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+</div>
+</article>
 </div>
 </section>
 <section class="divider" id="my-approach" data-portfolio-view="view-home-projects" data-portfolio-title="home: My Approach"><span id="projects" class="legacy-anchor" aria-hidden="true"></span>
@@ -374,7 +376,7 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 <li><strong style="color:var(--text);font-weight:600">Solution Evaluation &amp; Decision-Making</strong> — Challenging assumptions, evaluating alternatives and defining scope.</li>
 <li><strong style="color:var(--text);font-weight:600">Requirements Engineering &amp; Validation</strong> — Translating decisions into clear, testable requirements.</li>
 <li><strong style="color:var(--text);font-weight:600">Change &amp; Impact Analysis</strong> — Managing evolving requirements, dependencies and traceability.</li>
-<li><strong style="color:var(--text);font-weight:600">AI Tools &amp; Workflow Automation</strong> — Integrating AI assistance into the analysis and delivery lifecycle.</li>
+<li><strong style="color:var(--text);font-weight:600">Tools &amp; AI in Practice</strong> — Tools actually used in professional and independent project work.</li>
 <li><strong style="color:var(--text);font-weight:600">Interactive Change &amp; Impact Analysis</strong> — Compare what changes and what stays valid when a new rule applies.</li>
 </ul>
 <div class="action-row"><a class="action-primary" href="./ai-enabled-business-analysis-and-requirements-engineering.html" data-portfolio-click="click-methodology" data-portfolio-title="Click: Working methodology">Explore methodology <span class="nav-arrow" aria-hidden="true">→</span></a><a class="action-secondary" href="./ai-enabled-business-analysis-and-requirements-engineering.html#interactive-business-analysis-case" data-portfolio-click="click-methodology-sandbox" data-portfolio-title="Click: Working methodology / sandbox">Explore the deletion case <span class="nav-arrow" aria-hidden="true">→</span></a></div>
@@ -389,95 +391,12 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
 <p class="section-sub fade-up">Experience across SaaS products, configurable enterprise platforms and client-facing digital transformation projects.</p>
 <div class="section-line fade-up"></div>
 <div class="exp-list fade-up">
-<div class="exp-item">
-<div class="exp-header">
-<div class="exp-date">2022–2026</div>
-<div>
-<div class="exp-role">Product Business Analyst · Docebo</div>
-<div class="exp-co">B2B SaaS · LMS / E-learning · Global product</div>
-<div class="exp-desc">Product discovery · Requirements engineering · Platform integrations</div>
+<div class="exp-item"><div class="exp-header" style="cursor:default"><div class="exp-date">2022–2026</div><div><div class="exp-role">Product Business Analyst · Docebo Inc.</div><div class="exp-co">B2B SaaS · LMS · Product discovery, requirements engineering and platform integrations</div></div></div></div>
+<div class="exp-item"><div class="exp-header" style="cursor:default"><div class="exp-date">2018–2022</div><div><div class="exp-role">IT Business Analyst · Eustema SpA</div><div class="exp-co">LegalTech · Public sector · Configurable products, client delivery and data migration</div></div></div></div>
+<div class="exp-item"><div class="exp-header" style="cursor:default"><div class="exp-date">2018</div><div><div class="exp-role">IT Business Analyst | IT Consultant · NS12 SpA / Almaviva SpA</div><div class="exp-co">Transportation &amp; Real Estate · Requirements engineering, system modelling and validation</div></div></div></div>
+<div class="exp-item"><div class="exp-header" style="cursor:default"><div class="exp-date">2016–2017</div><div><div class="exp-role">Application Support Analyst · Infoclodio SRL</div><div class="exp-co">ERP &amp; legal business applications · Configuration and functional support</div></div></div></div>
 </div>
-<div class="exp-plus">+</div>
-</div>
-<div class="exp-detail">
-<div class="exp-detail-inner">
-<ul>
-<li>Led requirements engineering for a global learning management system, including AI-powered search, classroom and virtual training, and third-party integrations.</li>
-<li>Used customer feedback, support tickets and usage data from Pendo and SQL queries to assess whether existing features could meet customer needs.</li>
-<li>Introduced a shared discovery process in FigJam to help product managers, designers and engineers compare solutions and agree on what to include in the first release.</li>
-<li>Created a standard requirements template, wrote scenarios in Gherkin and linked customer requests to requirements and development tasks.</li>
-<li>Worked with engineers to define API requirements and assess how changes would affect customers. Investigated complex integration issues with developers and external providers.</li>
-<li>Built dashboards for all product teams so managers and senior leaders could track progress, dependencies and release dates.</li>
-<li>Used the company’s AI assistant to analyse historical data and draft requirements, use cases and UML diagrams. I checked the results against the original sources.</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="exp-item">
-<div class="exp-header">
-<div class="exp-date">2018–2022</div>
-<div>
-<div class="exp-role">IT Business Analyst · Eustema</div>
-<div class="exp-co">LegalTech · Enterprise software · Public sector</div>
-<div class="exp-desc">Product development · Client discovery · Solution delivery</div>
-</div>
-<div class="exp-plus">+</div>
-</div>
-<div class="exp-detail">
-<div class="exp-detail-inner">
-<ul>
-<li>Helped turn a client-specific solution into a configurable product adopted by several public sector organisations.</li>
-<li>Conducted interviews and workshops with clients to understand operational needs, analyse regulatory requirements and redesign existing business processes.</li>
-<li>Translated business needs into functional and technical specifications, defining business rules, user roles and permissions. Managed requirements reviews and formal client approval.</li>
-<li>Analysed recurring customer requests and compared competing solutions to identify opportunities for product development.</li>
-<li>Defined integration requirements and tested APIs using Postman. For data migrations, mapped source and target database fields, defined transformation rules and reviewed SQL queries to validate migrated data.</li>
-<li>Coordinated and supported two Business Analysts, working with the software architect and team leader to prioritise development activities and allocate workloads across projects.</li>
-<li>Prepared and conducted user acceptance tests with clients, coordinated production releases, developed client-specific documentation and delivered end-user training and post-launch support.</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="exp-item">
-<div class="exp-header">
-<div class="exp-date">2018</div>
-<div>
-<div class="exp-role">IT Business Analyst · NS12</div>
-<div class="exp-co">Transportation &amp; Real Estate · Digital Transformation</div>
-<div class="exp-desc">Requirements engineering · New solution development · Technical coordination</div>
-</div>
-<div class="exp-plus">+</div>
-</div>
-<div class="exp-detail">
-<div class="exp-detail-inner">
-<ul>
-<li>Analysed business processes and defined functional and technical requirements for new software solutions in transportation and real estate.</li>
-<li>Modelled workflows, data flows and system interactions, working with frontend and backend developers to define application behaviour and integration requirements.</li>
-<li>Conducted functional testing, investigated discrepancies between expected and actual system behaviour and supported developers in resolving defects.</li>
-<li>Prepared compliance documentation, RACI matrices and a technical guide for incident management in transportation infrastructure projects.</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="exp-item">
-<div class="exp-header">
-<div class="exp-date">2016–2017</div>
-<div>
-<div class="exp-role">Application Support Analyst · Infoclodio</div>
-<div class="exp-co">ERP &amp; Legal Business Applications</div>
-<div class="exp-desc">Functional application support · Configuration · Issue analysis</div>
-</div>
-<div class="exp-plus">+</div>
-</div>
-<div class="exp-detail">
-<div class="exp-detail-inner">
-<ul>
-<li>Provided functional support for ERP and legal software, configured applications to meet customer needs and supported users in their daily work.</li>
-<li>Investigated issues reported by users and worked with technical teams to identify their causes and resolve application problems.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
+<div class="action-row" style="margin-top:20px"><a class="action-primary" href="./Elena_Ticca_CV_Business_Analyst_Requirements_Engineer.pdf" download data-portfolio-click="click-cv-experience" data-portfolio-title="Click: Download CV / Professional Experience">Download CV (PDF) <span class="nav-arrow" aria-hidden="true">→</span></a></div>
 </div>
 </section>
 
@@ -496,38 +415,6 @@ section[id],h3[id],h2[id],div[id].engine-grid{scroll-margin-top:100px}
   },{threshold:0.08,rootMargin:'0px 0px -32px 0px'});
   fadeEls.forEach(el => observer.observe(el));
 
-  document.querySelectorAll('.exp-item').forEach((item, index) => {
-    const trigger = item.querySelector('.exp-header');
-    const detail = item.querySelector('.exp-detail');
-    detail.id = `experience-detail-${index + 1}`;
-    trigger.setAttribute('role', 'button');
-    trigger.setAttribute('tabindex', '0');
-    trigger.setAttribute('aria-expanded', 'false');
-    trigger.setAttribute('aria-controls', detail.id);
-
-    const toggle = () => {
-      const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.exp-item').forEach(other => {
-        other.classList.remove('open');
-        other.querySelector('.exp-detail').style.maxHeight = null;
-        other.querySelector('.exp-header').setAttribute('aria-expanded', 'false');
-      });
-      if (!wasOpen) {
-        const names=['docebo','eustema','ns12','infoclodio'];
-        if(names[index])window.portfolioTrack?.('experience-open-'+names[index],'Experience expanded: '+names[index]);
-        item.classList.add('open');
-        detail.style.maxHeight = detail.scrollHeight + 'px';
-        trigger.setAttribute('aria-expanded', 'true');
-      }
-    };
-    trigger.addEventListener('click', toggle);
-    trigger.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggle();
-      }
-    });
-  });
 </script>
 </body>
 </html>

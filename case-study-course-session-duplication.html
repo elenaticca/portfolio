@@ -257,6 +257,8 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
       <li>Defined acceptance criteria to support development and testing</li>
       <li>Surfaced open decisions that required product input before implementation</li>
     </ul>
+    <h3>Analysis outcome</h3>
+    <p>The resulting specification defined the duplication scope, reusable configuration, exclusions, permission checks, failure handling and planned acceptance tests. The release status and measured business impact are not documented in this anonymised portfolio reconstruction.</p>
   </section>
 
   <section data-portfolio-view="view-duplication-analysis-approach" data-portfolio-title="duplication: Analysis approach">
@@ -344,7 +346,14 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
         <tr><td class="id-cell">FR-06</td><td>When some requested sessions succeed and others fail, the system preserves the created course and successful sessions and reports the failures</td></tr>
       </tbody>
     </table>
-    <p>Non-functional requirements address performance under normal load, retention of successful records after partial success, server-side permission checks and protection of the source course from changes.</p>
+    <h3>Non-functional requirements</h3>
+    <p>The same requirement IDs are used in both specification examples. The performance target remains pending agreement; the other criteria describe expected behaviour, not evidence from executed tests.</p>
+    <table><thead><tr><th scope="col">ID</th><th scope="col">Quality requirement</th></tr></thead><tbody>
+      <tr><td class="id-cell">NFR-01</td><td>Performance: define and agree a measurable duplication time threshold, course size, session count and concurrent load before approval (OI-04).</td></tr>
+      <tr><td class="id-cell">NFR-02</td><td>Reliability: preserve the created course and successful sessions after partial success and identify failures. All-sessions-failed and unknown-outcome recovery are still open (OI-06 and OI-07).</td></tr>
+      <tr><td class="id-cell">NFR-03</td><td>Security: enforce the existing management permission server-side before execution.</td></tr>
+      <tr><td class="id-cell">NFR-04</td><td>Data integrity: the source course and related source records must remain unchanged after duplication.</td></tr>
+    </tbody></table>
   </section>
 
   <section data-portfolio-view="view-duplication-acceptance-criteria" data-portfolio-title="duplication: Acceptance criteria">
@@ -358,6 +367,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
 <tr><td class="id-cell">AC-06</td><td>A source course has configuration, sessions and learner history</td><td>Duplication completes or partially succeeds</td><td>Source course and related source records remain unchanged; learner registrations, attendance and historical completion data are not copied</td></tr>
 <tr><td class="id-cell">AC-07</td><td>The selection is invalid, including subset mode with no eligible selection</td><td>The administrator attempts to proceed to review, or confirms a selection that fails final validation</td><td>Specific validation errors are shown; progression or execution is blocked; no course or sessions are created</td></tr>
 <tr><td class="id-cell">AC-08</td><td>An authorised administrator has reached review but their permission is revoked before execution</td><td>They confirm</td><td>The server rejects the operation; no new course or sessions are created</td></tr>
+<tr><td class="id-cell">AC-09</td><td>The source course is deleted before execution</td><td>The administrator attempts to continue or confirm</td><td>The flow terminates with an error; no new course or sessions are created</td></tr>
 <tr><td class="id-cell">AC-10</td><td>The administrator has a valid duplication selection</td><td>They reach review and then cancel without confirming</td><td>The review accurately describes the proposed course and included sessions; cancellation creates no data</td></tr>
 </tbody></table></div>
   </section>
@@ -373,7 +383,7 @@ a.back-link:hover{border-color:var(--accent);background:#e9edf6}
       <li><strong>Validation failure.</strong> Field-level errors are shown and progression is blocked before anything is created.</li>
       <li><strong>No sessions available.</strong> An explanatory empty state, rather than an empty list with no context.</li>
     </ul>
-    <h3>Open decisions and verification gaps</h3><p>The first three items reflect the open product decisions documented in the case. The remaining items are unresolved or newly identified gaps from this portfolio review, not additional historical decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Open question</th><th scope="col">Related requirements</th></tr></thead><tbody>
+    <h3>Open decisions and verification gaps</h3><p>OI-01 to OI-03 reflect the open product decisions documented in the original analysis. OI-04 to OI-07 are verification or recovery gaps identified during the portfolio review. The case is an anonymised reconstruction, not an approved release specification; unknown historical resolutions are not presented as decisions.</p><div style="overflow-x:auto"><table><thead><tr><th scope="col">ID</th><th scope="col">Open question</th><th scope="col">Related requirements</th></tr></thead><tbody>
 <tr><td class="id-cell">OI-01</td><td>Should archived sessions be eligible for selection and duplication?</td><td>FR-03 · FR-04</td></tr>
 <tr><td class="id-cell">OI-02</td><td>Should the duplicated course name be editable in the review step, or auto-assigned?</td><td>FR-05</td></tr>
 <tr><td class="id-cell">OI-03</td><td>After partial success, should the created course be in draft or published state?</td><td>FR-06 · NFR-02</td></tr>
